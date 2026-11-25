@@ -7,7 +7,5 @@ __pycache__/
 *.pyc
 # 编辑器个人设置
 .vscode/
-# 暂时不上传 B
-warehouse_b.sdf
 # Virtual environment
 .venv/
