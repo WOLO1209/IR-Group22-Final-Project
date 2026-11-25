@@ -1,89 +1,6 @@
-"""
-Serialized coordinator behind the thermal shadow supervisor (no rclpy).
-
-It turns validated /thermal/observations, /thermal/rays and /odom messages,
-plus the ROS (simulation) time and a steady time supplied by the caller, into
-advisory events of the accepted hazard_awareness policy, for three persistent
-policy instances (DETECTION, MOTION, MOTION_DIRECTION) that share one
-PolicyConfig. Every call is one serialized event: one ROS time is captured by
-the caller and used as the decision time for all three modes. The supervisor
-has no motion authority; nothing here commands the robot.
-
-Join (one decision opportunity per observation; a ray frame alone never makes one)
-- Observations and ray frames are keyed by their exact acquisition stamp.
-  Either may arrive first. Early ray frames wait in a small cache
-  (max_early_rays, oldest dropped and counted, early_ray_ttl_sec); admitted
-  observations wait in a bounded queue (max_pending_observations).
-- An observation is finalized once, in increasing stamp order, when it is
-  ready: its ray frame was matched or found inconsistent, it is empty (no rays
-  needed), its stamp became ambiguous, or its steady-time join deadline
-  (admission + join_timeout_sec) has passed. The deadline is inclusive: at
-  steady >= deadline the entry has expired. Expiry is checked before any
-  input is handled, so a ray arriving at or after the deadline is late and
-  can no longer be joined. A ready observation behind an earlier unready one
-  waits for it, at most until that one's deadline (head of line).
-- The join wait never grants freshness: the policy judges the age of the
-  acquisition stamp at the decision time, which is the ROS time of the event
-  that finalizes it. A frame also waits (within its deadline) while the ROS
-  clock is unavailable or behind its stamp; if the deadline passes first it is
-  dropped and counted.
-- Rays are used only if the whole ray frame is consistent with the
-  observation: frames (ray_frame, camera_frame), exact stamp, image size,
-  array length, region indices 0..n-1, exact centroids and boundary flags,
-  finite origins and unit directions (hazard_perception CameraRay). Otherwise
-  every direction is unavailable; nothing is salvaged. A positive observation
-  without usable rays is still finalized (outcome no_rays, rays_inconsistent,
-  ambiguous or capacity), so the first two modes keep the opportunity.
-- Duplicates: an identical repeat of a pending or finalized observation (or
-  ray frame) is ignored and counted. A conflicting second observation or ray
-  frame for a pending stamp is counted: conflicting observations are discarded
-  without a policy vote, conflicting rays disable direction only. Observations at or before
-  the finalized watermark (late or duplicate) and rays for finalized stamps are counted and
-  ignored; they never rewind or amend the policy. A stamp more than
-  future_tolerance_ns ahead of the ROS time is rejected and does not touch
-  the watermark.
-- Buffer pressure: when a new observation finds the queue full, the oldest
-  pending observation is finalized at once without directions (outcome
-  capacity) rather than erased; it is dropped (and counted) only if the clock
-  cannot finalize it yet.
-
-Odometry
-- nav_msgs/Odometry is validated (frames odom -> base_link, stamp, finite
-  planar position and twist, unit quaternion) and kept in a short history in
-  sorted stamp order: a repeated or already superseded usable stamp is rejected and
-  counted, so a delayed message never replaces newer motion. A stamp more
-  than future_tolerance_ns ahead of ROS time is rejected; a sample slightly
-  ahead is kept but used only once ROS time reaches it.
-- At finalization, among samples already received and stamped at or before the
-  decision time: acquisition motion is the sample nearest the acquisition
-  stamp (tie: the earlier); decision motion is the newest. The policy decides
-  whether they are aligned. Missing motion is passed as None, never invented.
-- Each newly usable sample triggers one tick of all three policies with that
-  sample (its own stamp, used once). If a clock advance makes several samples
-  usable together, only the newest represents current motion.
-
-Time and sessions
-- The first event with an available ROS time starts session 1. A decrease of
-  ROS time (or a clock-source change reported by the caller) starts a new
-  session: policies, queues, ray cache, odometry, watermark and preview
-  bookkeeping are cleared first and a SESSION_START event (no-evidence advice
-  for each mode) is published. An old sensor stamp alone is never a reset.
-- Housekeeping (a steady timer in the node) expires joins, issues previews,
-  ticks when the earliest expiry or freshness boundary is due, and publishes a
-  heartbeat tick every heartbeat_period_sec of steady time, but only when ROS
-  time has advanced: a frozen clock produces no events.
-- Ticks that change no mode's advice are processed and traced but not
-  published. Everything that changes evidence, recommendation, reasons,
-  source time, representative region or expiry (onsets, downgrades, expiries
-  and renewals) is published for all three modes.
-
-Previews: an observation still waiting preview_after_sec after admission, and
-fresh and positive at that ROS time, is previewed once with policy.provisional().
-Only modes that return a result are published (PROVISIONAL); the preview does
-not vote, change state, count as an opportunity or start an episode.
-"""
+"""Serialized join of observations, rays and odometry for the three shadow policies (no rclpy)."""
 from collections import deque
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 import math
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
@@ -118,6 +35,11 @@ TICK = 3
 PROVISIONAL = 4
 EVENT_NAMES = {SESSION_START: 'session_start', FINALIZED: 'finalized', TICK: 'tick',
                PROVISIONAL: 'provisional'}
+
+TRACE_FORMAT = 2
+# R6.2 traces have no metadata; they were recorded with current-motion
+# freshness equal to the 50 ms acquisition alignment.
+LEGACY_POLICY_CONFIG = PolicyConfig(current_motion_freshness_ns=50_000_000)
 
 # Join outcomes of a finalized frame.
 MATCHED = 'matched'
@@ -327,6 +249,29 @@ def _motion(values) -> Optional[MotionSample]:
     return None if values is None else MotionSample(*values)
 
 
+def trace_config(records) -> PolicyConfig:
+    """Return the PolicyConfig a trace was recorded with (legacy if it has no metadata)."""
+    metas = [r for r in records if r.get('t') == 'meta']
+    if not metas:
+        return LEGACY_POLICY_CONFIG
+    if len(metas) != 1 or records[0] is not metas[0]:
+        raise ValueError('a trace must have exactly one metadata record, first')
+    if metas[0].get('format') != TRACE_FORMAT:
+        raise ValueError(f'unsupported trace format {metas[0].get("format")!r}')
+    try:
+        meta = metas[0]
+        if set(meta['policy']) != set(asdict(PolicyConfig())):
+            raise ValueError('incomplete or unknown policy fields')
+        if set(meta['settings']) != set(asdict(CoordinatorSettings())):
+            raise ValueError('incomplete or unknown coordinator settings')
+        CoordinatorSettings(**meta['settings'])
+        if meta['modes'] != [m.value for m in MODES]:
+            raise ValueError('unexpected comparison modes')
+        return PolicyConfig(**meta['policy'])
+    except (KeyError, TypeError, ValueError) as error:
+        raise ValueError(f'unusable recorded policy config: {error}') from None
+
+
 def replay_trace(records, config: Optional[PolicyConfig] = None) -> List[str]:
     """
     Re-run the policies on a supervisor trace; return mismatches (empty if exact).
@@ -334,8 +279,15 @@ def replay_trace(records, config: Optional[PolicyConfig] = None) -> List[str]:
     Each 'event' record carries the normalized policy inputs it used (frame
     regions, clipping and directions, the motion samples and the decision time),
     so the processed order can be replayed without the original messages.
+    The recorded config is used; an explicit config must equal it (ValueError
+    otherwise). Re-running other settings is a sensitivity calculation, not a
+    replay: its tick schedule would differ from the recorded one.
     """
-    policies = {m: ReassessmentPolicy(m, config) for m in MODES}
+    records = list(records)
+    recorded = trace_config(records)
+    if config is not None and config != recorded:
+        raise ValueError(f'explicit config {config} differs from the recorded {recorded}')
+    policies = {m: ReassessmentPolicy(m, recorded) for m in MODES}
     problems = []
     for record in records:
         if record.get('t') != 'event':
@@ -400,15 +352,23 @@ def _material(d: Decision):
 
 
 class ShadowCoordinator:
-    """Three persistent policies behind one serialized join; see the module docstring."""
+    """Three persistent policies behind one serialized join."""
 
     def __init__(self, settings: Optional[CoordinatorSettings] = None,
                  config: Optional[PolicyConfig] = None,
-                 trace: Optional[Callable[[Dict[str, Any]], None]] = None):
+                 trace: Optional[Callable[[Dict[str, Any]], None]] = None,
+                 metadata: Optional[Dict[str, Any]] = None):
         self.settings = settings or CoordinatorSettings()
         self.config = config or PolicyConfig()
         self.policies = {m: ReassessmentPolicy(m, self.config) for m in MODES}
         self._trace = trace
+        if trace is not None:
+            if metadata and set(metadata).intersection({'t', 'format', 'policy', 'settings',
+                                                       'modes'}):
+                raise ValueError('caller metadata conflicts with the trace header')
+            trace({'t': 'meta', 'format': TRACE_FORMAT, 'policy': asdict(self.config),
+                   'settings': asdict(self.settings), 'modes': [m.value for m in MODES],
+                   **(metadata or {})})
         self.counts: Dict[str, int] = {}
         self.diagnostics: List[Tuple[str, str]] = []  # (key, text), drained by the node
         self.sequence = 0

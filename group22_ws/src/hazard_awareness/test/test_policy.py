@@ -512,6 +512,10 @@ def test_provisional_monitor_casts_no_vote():
     {'max_yaw_rate_radps': -0.1},
     {'maintenance_half_angle_rad': math.pi / 2},
     {'max_heading_change_rad': math.inf},
+    {'current_motion_freshness_ns': True},
+    {'current_motion_freshness_ns': 0},
+    {'current_motion_freshness_ns': -1},
+    {'current_motion_freshness_ns': 75e6},
 ])
 def test_invalid_configuration_is_rejected(changes):
     with pytest.raises(ValueError):
@@ -584,17 +588,95 @@ def test_delayed_fresh_frame_cannot_count_expired_vote():
 
 
 @pytest.mark.parametrize('mode', [Mode.MOTION, Mode.MOTION_DIRECTION])
-def test_odometry_has_an_independent_inclusive_alignment_boundary(mode):
+def test_odometry_has_an_independent_inclusive_freshness_boundary(mode):
     p = ReassessmentPolicy(mode)
-    started = _two(p, centred())
-    assert started.expires_at_ns == ms(170) + 1
-    assert p.on_tick(ms(170)).recommendation is REQ
-    assert p.provisional(ms(171), ms(171), 1).recommendation is MON
-    expired = p.on_tick(ms(170) + 1)
+    started = _two(p, centred())  # decided at 120 ms with the 120 ms sample
+    assert started.expires_at_ns == ms(120 + 75) + 1
+    assert p.on_tick(ms(195)).recommendation is REQ
+    assert p.provisional(ms(196), ms(196), 1).recommendation is MON
+    expired = p.on_tick(ms(195) + 1)
     assert expired.recommendation is MON and Reason.MOTION_UNAVAILABLE in expired.reasons
     assert expired.evidence is Evidence.FRESH_POSITIVE and not expired.episode_onset
-    assert p.on_tick(ms(175), moving(175)).recommendation is MON
+    assert p.on_tick(ms(196), moving(196)).recommendation is MON  # cannot bridge the lapse
     assert step(p, 200, centred()).recommendation is MON
+
+
+def test_config_keeps_positional_meanings_and_separates_the_two_tolerances():
+    config = PolicyConfig(300_000_000, 50_000_000)
+    assert (config.max_age_ns, config.motion_alignment_ns,
+            config.current_motion_freshness_ns) == (ms(300), ms(50), ms(75))
+
+
+def _second(mode, now_ns, acq, dec):
+    """Second qualifying frame (acquired at 100 ms) decided at now_ns."""
+    p = ReassessmentPolicy(mode)
+    step(p, 0, centred())
+    return p.on_frame(now_ns, frame(100, centred()), acq, dec)
+
+
+@pytest.mark.parametrize('mode', [Mode.MOTION, Mode.MOTION_DIRECTION])
+@pytest.mark.parametrize('acq_ns, now_ns, aligned', [
+    (ms(50), ms(120), True),  # 50 ms before acquisition: inclusive
+    (ms(50) - 1, ms(120), False),  # 50 ms + 1 ns before
+    (ms(150), ms(150), True),  # 50 ms after acquisition, already available
+    (ms(150) + 1, ms(160), False),
+])
+def test_acquisition_alignment_is_inclusive_at_50_ms(mode, acq_ns, now_ns, aligned):
+    d = _second(mode, now_ns, MotionSample(acq_ns, 0.0, 0.0, 0.0, 0.3, 0.0),
+                MotionSample(now_ns, 0.0, 0.0, 0.0, 0.3, 0.0))
+    assert (d.recommendation is REQ) is aligned
+    assert (Reason.MOTION_UNAVAILABLE in d.reasons) is not aligned
+
+
+@pytest.mark.parametrize('mode', [Mode.MOTION, Mode.MOTION_DIRECTION])
+@pytest.mark.parametrize('now_ns, fresh', [(ms(175), True), (ms(175) + 1, False)])
+def test_current_motion_freshness_is_inclusive_at_75_ms(mode, now_ns, fresh):
+    sample = MotionSample(ms(100), 0.0, 0.0, 0.0, 0.3, 0.0)
+    d = _second(mode, now_ns, sample, sample)
+    assert (d.recommendation is REQ) is fresh
+    if fresh:
+        assert d.expires_at_ns == ms(175) + 1 and d.expires_at_ns > now_ns
+    else:
+        assert Reason.MOTION_UNAVAILABLE in d.reasons
+    assert _second(Mode.DETECTION, now_ns, sample, sample).expires_at_ns == ms(400)
+
+
+@pytest.mark.parametrize('mode', [Mode.MOTION, Mode.MOTION_DIRECTION])
+def test_a_sample_can_be_current_but_too_far_from_acquisition(mode):
+    # The 140 ms sample is 65 ms old at 205 ms (current) but 60 ms from the 200 ms frame.
+    sample = moving(140)
+    ticked, framed = ReassessmentPolicy(mode), ReassessmentPolicy(mode)
+    for p in (ticked, framed):
+        assert _two(p, centred()).episode_onset
+        assert p.on_tick(ms(140), sample).expires_at_ns == ms(215) + 1
+    kept = ticked.on_tick(ms(205), sample)
+    assert kept.recommendation is REQ  # still valid as current motion
+    ended = framed.on_frame(ms(205), frame(200, centred()), sample, sample)
+    assert ended.recommendation is MON
+    assert ended.reasons == (Reason.MOTION_UNAVAILABLE, Reason.REQUEST_ENDED)
+
+
+@pytest.mark.parametrize('mode', [Mode.MOTION, Mode.MOTION_DIRECTION])
+@pytest.mark.parametrize('sample, reason', [
+    (MotionSample(ms(150), 0.045, 0.0, 0.0, 0.0, 0.0), Reason.MOTION_STOPPED),
+    (moving(150, w=0.5), Reason.MOTION_TURNING)])
+def test_processed_stop_or_turn_revokes_inside_the_previous_freshness(mode, sample, reason):
+    p = ReassessmentPolicy(mode)
+    assert _two(p, centred()).expires_at_ns == ms(195) + 1  # 120 ms sample still fresh
+    d = p.on_tick(ms(150), sample)
+    assert d.recommendation is MON and d.reasons == (reason, Reason.REQUEST_ENDED)
+
+
+def test_renewal_is_capped_by_thermal_freshness_and_never_extends_detection():
+    motion, detection = ReassessmentPolicy(Mode.MOTION), ReassessmentPolicy(Mode.DETECTION)
+    for p in (motion, detection):
+        _two(p, centred())  # source 100 ms: thermal evidence expires at 400 ms
+    for t in range(150, 380, 50):
+        assert motion.on_tick(ms(t), moving(t)).expires_at_ns == min(ms(t + 75) + 1, ms(400))
+    assert motion.on_tick(ms(380), moving(380)).expires_at_ns == ms(400)
+    assert detection.on_tick(ms(380), moving(380)).expires_at_ns == ms(400)
+    assert motion.on_tick(ms(400), moving(400)).recommendation is NO
+    assert detection.on_tick(ms(400)).recommendation is NO
 
 
 def test_duplicate_with_current_stop_can_revoke_but_never_vote():

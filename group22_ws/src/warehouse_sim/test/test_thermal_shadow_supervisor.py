@@ -295,7 +295,7 @@ def test_onset_and_renewed_expiry_reach_a_separate_subscriber(rig):
     ticks = [m for m in r.received if m.event_kind == ThermalHazardAdvisory.EVENT_TICK
              and m.mode == 'motion' and m.decision_time_ns == 250 * MS]
     assert ticks and ticks[-1].recommendation == 'request_reassessment'
-    assert ticks[-1].expires_at_ns == 300 * MS + 1  # renewed by the 250 ms odometry
+    assert ticks[-1].expires_at_ns == 325 * MS + 1  # renewed by the 250 ms odometry
     assert ticks[-1].decision_motion_time_ns == 250 * MS
 
 
@@ -324,6 +324,12 @@ def test_trace_file_replays_and_records_publication_times(rig, tmp_path):
     r.node.destroy_node()
     records = [json.loads(line) for line in path.read_text().splitlines()]
     assert coordinator.replay_trace(records) == []
+    meta = records[0]
+    assert meta['t'] == 'meta' and meta['policy']['current_motion_freshness_ns'] == 75 * MS
+    assert meta['policy']['motion_alignment_ns'] == 50 * MS
+    assert meta['node'] == {'housekeeping_period_sec': 0.02, 'use_sim_time': True,
+                            'advisory_topic': '/hazard_awareness/advisory',
+                            'advisory_qos_depth': 30, 'input_qos_depth': 20}
     published = {rec['seq'] for rec in records if rec.get('t') == 'event' and rec['published']}
     assert published == {rec['seq'] for rec in records if rec.get('t') == 'pub'}
     with pytest.raises(FileExistsError):

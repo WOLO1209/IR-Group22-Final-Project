@@ -20,34 +20,8 @@ from warehouse_sim.thermal_shadow_coordinator import (
     ShadowCoordinator,
 )
 
-# Shadow supervisor (R6.2): runs the three hazard_awareness comparison policies
-# (DETECTION, MOTION, MOTION_DIRECTION) on the live thermal observations, the
-# calibrated rays and measured wheel odometry, and publishes their advice. It
-# has NO motion authority: it publishes only advisories, subscribes only to its
-# three sensor inputs and the clock, and creates no service or action clients.
-# Join, odometry, session and publication rules: thermal_shadow_coordinator.py.
-#
-# - Inputs: thermal/observations, thermal/rays, odom (all relative, so they can
-#   be remapped) and the ROS clock. Never /cmd_vel, images, RGB detections,
-#   discovery outputs, simulator state, hazard poses, maps or navigation.
-# - Output: hazard_awareness/advisory (ThermalHazardAdvisory), reliable,
-#   volatile, keep last ADVISORY_QOS_DEPTH: no latching of old advice.
-# - One single-threaded executor serializes every callback. Each callback (and
-#   each steady housekeeping tick) reads the ROS time once; that is the decision
-#   time of everything it produces.
-# - Clock: with use_sim_time, the ROS time counts as unavailable until a /clock
-#   message has been received (a received time of zero is valid). A backward
-#   ROS time starts a new session; a clock-source change does too.
-# - Liveness: while ROS time advances, a heartbeat TICK is published at least
-#   every heartbeat_period_sec of steady time. A frozen clock produces nothing
-#   (no manufactured time); a throttled warning reports it. A consumer that
-#   sees no advisory for longer than about twice that period while /clock
-#   advances has lost the supervisor; if /clock is frozen too, simulation time
-#   has stalled.
-# - Trace: opt-in JSON Lines at trace_path (absolute, must not exist), buffered,
-#   flushed every 2 s and at shutdown. It records every input with its outcome,
-#   every event (published or not) with its policy inputs and decisions, and the
-#   ROS time right after each publication. replay_trace() re-runs it.
+# Shadow supervisor: runs the three hazard_awareness policies on live thermal inputs and
+# odometry and publishes advisories only; it has no motion authority.
 
 ADVISORY_TOPIC = 'hazard_awareness/advisory'
 ADVISORY_QOS_DEPTH = 30  # ten events of three modes
@@ -115,10 +89,15 @@ class ThermalShadowSupervisor(Node):
                 raise ValueError(f'trace_path must be absolute, not {trace_path!r}')
             self._trace_file = open(trace_path, 'x', encoding='utf-8', buffering=1 << 16)
         self._last_flush = time.monotonic()
-        self.coordinator = ShadowCoordinator(
-            settings, trace=self._write_trace if self._trace_file else None)
-
         self._use_sim_time = self.get_parameter('use_sim_time').value
+        self.coordinator = ShadowCoordinator(
+            settings, trace=self._write_trace if self._trace_file else None,
+            metadata={'node': {'housekeeping_period_sec': period,
+                               'use_sim_time': self._use_sim_time,
+                               'advisory_topic': self.resolve_topic_name(ADVISORY_TOPIC),
+                               'advisory_qos_depth': ADVISORY_QOS_DEPTH,
+                               'input_qos_depth': INPUT_QOS_DEPTH}})
+
         self._clock_seen = not self._use_sim_time
         self._last_logged = {}
 

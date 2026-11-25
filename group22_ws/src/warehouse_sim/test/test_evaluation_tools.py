@@ -176,8 +176,8 @@ def test_every_driver_that_takes_an_output_is_listed():
     takes_output = {name for name in os.listdir(EVALUATION) if name.endswith('.py') and any(
         marker in open(os.path.join(EVALUATION, name)).read()
         for marker in ("'w')", 'output_path(', 'savez'))}
-    # score.py is run by hand, outside run_trial.sh (see evaluation/README.md).
-    takes_output -= {'outputs.py', 'gzsim.py', 'score.py', 'check_rays.py'}
+    # score.py and shadow_summary.py are run by hand, outside run_trial.sh (evaluation/README.md).
+    takes_output -= {'outputs.py', 'gzsim.py', 'score.py', 'check_rays.py', 'shadow_summary.py'}
     assert takes_output <= set(outputs.DRIVER_OUTPUTS), takes_output - set(outputs.DRIVER_OUTPUTS)
     for name in outputs.DRIVER_OUTPUTS:
         with open(os.path.join(EVALUATION, name)) as f:
@@ -201,7 +201,7 @@ DRIVER_ARGS = {  # output = the sentinel; inputs are disposable copies too
     'live_check.py': ['{root}/results/live'],
     'rec.py': ['20', '{root}/results/live'],
     'spawn_acceptance.py': ['a', '{sentinel}'],
-    'shadow_trial.py': ['centred', '{sentinel}'],
+    'shadow_trial.py': ['{root}/scenarios/shadow_dev.json', 'dev_centred', '{sentinel}'],
 }
 
 

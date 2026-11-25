@@ -1,18 +1,5 @@
-# Output-path guard for the evaluation drivers (validation tooling only).
-#
-# The protected folder is this evaluation/ folder (scripts, scenarios and the
-# retained results). Every supported driver
-# resolves its output argument(s) with output_path() before any simulator work
-# and opens output files with open_output(), which checks again; run_trial.sh
-# runs `outputs.py OUT_DIR DRIVER [ARGS...]` before it starts a launch.
-#
-# A path is rejected if it resolves inside this folder: absolute or relative
-# (to the current directory), after normalising '..' and resolving symlinks in
-# every existing component (os.path.realpath; a dangling symlink is followed
-# to its target). Reading scenarios is unaffected. This protects the folder from
-# these drivers' own output arguments; it is not a sandbox for
-# arbitrary programs (another script, a hard link or a race can still write
-# there), and drivers not listed in DRIVER_OUTPUTS get only the OUT_DIR check.
+# Output-path guard for the evaluation drivers: outputs resolving inside evaluation/ are
+# refused (exit 2). It guards the drivers' own output arguments; it is not a sandbox.
 import os
 import sys
 
@@ -25,7 +12,7 @@ DRIVER_OUTPUTS = {
     'discovery_trial.py': (1,),     # SCENARIO.json OUT.json
     'live_check.py': (0,),          # OUT_DIR [EXPECTED_THRESHOLD]
     'rec.py': (1,),                 # DURATION OUT_DIR
-    'shadow_trial.py': (1,),        # SCENARIO OUT.json
+    'shadow_trial.py': (2,),        # SCENARIOS.json TRIAL_ID OUT.json
     'spawn_acceptance.py': (1,),    # SESSION OUT.json
 }
 

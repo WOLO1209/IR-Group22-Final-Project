@@ -65,23 +65,38 @@ distribution are estimates, not measured detection rates.
 
 ## Thermal shadow trials
 
-Use a fresh default Warehouse A launch per scenario, with no other motion
-publisher. From a sourced build, with R5_OVERLAY and E as above:
+Each trial is one fresh default Warehouse A launch at the trial's start pose,
+with the supervisor enabled and the driver as the only motion publisher.
+Scenario files hold the frozen scoring rules and the trials:
+`scenarios/shadow_dev.json` (development) and `scenarios/r64_protocol.json`
+(frozen R6.4 protocol with 18 trials in the specified run order).
+From a sourced build, with R5_OVERLAY and E as above:
 
 ```bash
-D=$(mktemp -d)
-bash "$E/run_trial.sh" "$D" "random_hazards:=false hazard_discovery:=false thermal_shadow_supervisor:=true shadow_trace_path:=$D/trace.jsonl" shadow_trial.py centred "$D/driver.json"
+SC=$E/scenarios/shadow_dev.json; T=dev_centred; D=$(mktemp -d)
+P=$(python3 -c "import json; s=json.load(open('$SC'))['trials']['$T']['start']; print(f\"x:={s['x']} y:={s['y']} yaw:={s['yaw']}\")")
+bash "$E/run_trial.sh" "$D" "random_hazards:=false hazard_discovery:=false thermal_shadow_supervisor:=true shadow_trace_path:=$D/trace.jsonl $P" shadow_trial.py "$SC" "$T" "$D/driver.json"
+python3 "$E/shadow_summary.py" "$SC" "$D/trace.jsonl" "$D/driver.json" "$D/report.json"
+python3 "$E/shadow_summary.py" --aggregate AGGREGATE.json RUN1/report.json RUN2/report.json ...
+python3 "$E/shadow_summary.py" --segments SEGMENTS.json TRACE.jsonl [DRIVER.json]
 ```
 
-Repeat in a new output directory with `offaxis`. The driver owns test motion
-and records a verified fixture, segment marks (command times) and advisory
-receipts. Check the measured odometry and rays in the supervisor trace before
-classifying a segment. Count FINALIZED/TICK onsets, clip request intervals at
-their exact expiries, and exclude previews. Receipt time, local publish time
-and simulation decision time are distinct. These are development scenarios.
+The scorer writes only to the named JSON file, which must lie outside this
+folder. A trial report exits 1 when the trial is invalid. `--segments`
+summarises policy-time requests per driver segment and also reads R6.2 traces.
 
-With the overlay sourced, run
-`python3 "$E/shadow_summary.py" "$D/trace.jsonl" "$D/driver.json"`
-to check replay and summarize policy-time request durations by segment. These
-durations span decision times, clipped at expiry and the end of the recording;
-they are not downstream receipt durations.
+The driver records segment marks (command times), the observer /clock,
+advisory receipts, the robot's world pose from Gazebo's SceneBroadcaster (a
+separate recorder process) and the verified fixture. `shadow_summary.py`
+checks the trace (metadata, chain, replay with the recorded config), the
+fixture, pauses, complete receipt groups, pose coverage and trajectory
+conformance, then scores delivered and policy-time request intervals for each
+mode. The primary endpoint maps complete-group receipt to the first observer
+/clock callback at or after completion. The sensitivity analysis uses the
+callback at or before completion. Both estimates can lag simulator time.
+Request intervals are clipped at expiry,
+supersession and the capture end, against the positive pre-entry window or the
+fixed negative window. Invalid trials keep their reasons; misses and missing
+inputs are outcomes. These measure advice delivered before scripted
+approaches on unchanged trajectories, not what would happen if the robot
+obeyed it; the 1.0 m zone is an evaluator convention, not a safety distance.

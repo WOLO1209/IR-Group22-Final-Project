@@ -6,11 +6,14 @@ import pytest
 
 pytest.importorskip('hazard_awareness')
 
-from hazard_awareness import (  # noqa: E402,I100
+from dataclasses import asdict  # noqa: E402,I100
+
+from hazard_awareness import (  # noqa: E402
     Evidence,
     Mode,
     MotionSample,
     Observation,
+    PolicyConfig,
     Reason,
     ReassessmentPolicy,
     Recommendation,
@@ -19,6 +22,7 @@ from hazard_awareness import (  # noqa: E402,I100
 from warehouse_sim.thermal_shadow_coordinator import (  # noqa: E402
     CoordinatorSettings,
     FINALIZED,
+    LEGACY_POLICY_CONFIG,
     motion_from_odometry,
     PROVISIONAL,
     replay_trace,
@@ -84,9 +88,10 @@ def odom(ns, v=0.3, w=0.0, x=None, y=0.0, yaw=0.0, frame='odom', child='base_lin
 class Rig:
     """A coordinator, its trace and a controllable steady clock."""
 
-    def __init__(self, **settings):
+    def __init__(self, config=None, **settings):
         self.trace = []
-        self.c = ShadowCoordinator(CoordinatorSettings(**settings), trace=self.trace.append)
+        self.c = ShadowCoordinator(CoordinatorSettings(**settings), config,
+                                   trace=self.trace.append)
         self.steady = 100.0
         self.events = []
 
@@ -461,17 +466,46 @@ def test_yaw_is_derived_from_the_quaternion_and_wraps():
     assert sample.yaw_rad == pytest.approx(-math.pi + 0.01)
 
 
-@pytest.mark.parametrize('decision_offset, motion_ok', [(50 * MS, True), (50 * MS + 1, False)])
-def test_odometry_alignment_is_inclusive_at_50_ms(decision_offset, motion_ok):
+@pytest.mark.parametrize('early_ns, motion_ok', [(50 * MS, True), (50 * MS - 1, False)])
+def test_acquisition_alignment_is_inclusive_at_50_ms(early_ns, motion_ok):
+    # Nearest available sample to the 100 ms frame: early_ns (50 ms or 50 ms + 1 ns
+    # before it) rather than the 151 ms one; the 151 ms sample is current.
+    rig = Rig()
+    rig.tick(0)
+    rig.odom(odom(early_ns), early_ns)
+    rig.odom(odom(151 * MS), 151 * MS)
+    o = obs(100 * MS, CENTRED)
+    rig.obs(o, 160 * MS)
+    (event,) = [e for e in rig.rays(rays(o, 0.0), 160 * MS) if e.kind == FINALIZED]
+    assert (event.acquisition_motion.stamp_ns, event.decision_motion.stamp_ns) == (
+        early_ns, 151 * MS)
+    reasons = by_mode(event)[Mode.MOTION].reasons
+    assert (Reason.MOTION_UNAVAILABLE not in reasons) is motion_ok
+
+
+@pytest.mark.parametrize('decision_offset, motion_ok', [(75 * MS, True), (75 * MS + 1, False)])
+def test_current_motion_freshness_is_inclusive_at_75_ms(decision_offset, motion_ok):
     rig = Rig()
     rig.tick(0)
     rig.odom(odom(100 * MS), 100 * MS)
     o = obs(100 * MS, CENTRED)
     rig.obs(o, 100 * MS + decision_offset)
-    event = [e for e in rig.rays(rays(o, 0.0), 100 * MS + decision_offset)
-             if e.kind == FINALIZED][0]
+    (event,) = [e for e in rig.rays(rays(o, 0.0), 100 * MS + decision_offset)
+                if e.kind == FINALIZED]
+    assert event.acquisition_motion == event.decision_motion  # the same 100 ms sample
     reasons = by_mode(event)[Mode.MOTION].reasons
     assert (Reason.MOTION_UNAVAILABLE not in reasons) is motion_ok
+
+
+def test_a_current_sample_too_far_from_acquisition_is_not_acquisition_motion():
+    rig = Rig()
+    rig.tick(0)
+    rig.odom(odom(40 * MS), 40 * MS)  # 70 ms old at 110 ms: current; 60 ms from the frame
+    (event,) = rig.frame(100 * MS, CENTRED, delay=10 * MS)
+    assert event.acquisition_motion.stamp_ns == event.decision_motion.stamp_ns == 40 * MS
+    for mode in (Mode.MOTION, Mode.MOTION_DIRECTION):
+        assert by_mode(event)[mode].reasons == (Reason.MOTION_UNAVAILABLE,)
+    assert by_mode(event)[Mode.DETECTION].reasons == (Reason.PERSISTENCE_PENDING,)
 
 
 def _active_request(rig):
@@ -485,11 +519,11 @@ def _active_request(rig):
 def test_motion_request_lapses_at_the_first_invalid_nanosecond():
     rig = Rig()
     last = _active_request(rig)
-    # Last odometry at 200 ms: motion support ends at min(200+300, 200+50+1) ms.
-    assert by_mode(last)[Mode.MOTION].expires_at_ns == 250 * MS + 1
+    # Last odometry at 200 ms: motion support ends at min(200+300, 200+75+1) ms.
+    assert by_mode(last)[Mode.MOTION].expires_at_ns == 275 * MS + 1
     assert by_mode(last)[Mode.DETECTION].expires_at_ns == 500 * MS
-    assert rig.tick(250 * MS) == []  # still valid at the inclusive boundary
-    (event,) = rig.tick(250 * MS + 1)
+    assert rig.tick(275 * MS) == []  # still valid at the inclusive boundary
+    (event,) = rig.tick(275 * MS + 1)
     assert event.kind == TICK
     d = by_mode(event)
     assert d[Mode.DETECTION].recommendation is REQ
@@ -498,34 +532,59 @@ def test_motion_request_lapses_at_the_first_invalid_nanosecond():
         assert d[mode].reasons == (Reason.MOTION_UNAVAILABLE, Reason.REQUEST_ENDED)
 
 
-def test_20_hz_odometry_processed_after_its_stamp_cannot_sustain_a_motion_request():
-    # Support ends at stamp + 50 ms + 1 ns, so with a 50 ms period any processing
-    # latency after the next stamp lapses the request first (policy: expiry before
-    # renewal). This is the accepted semantics; the live run measures the latency.
+@pytest.mark.parametrize('processed_ns, renewed', [(275 * MS, True), (275 * MS + 1, False)])
+def test_renewal_on_either_side_of_expiry(processed_ns, renewed):
+    # 20 Hz odometry processed up to 25 ms after its stamp renews the request; one
+    # nanosecond later the prior expiry is processed first and the sample cannot bridge it.
     rig = Rig()
-    last = _active_request(rig)
-    assert recs(last) == (REQ, REQ, REQ)
-    (event,) = rig.odom(odom(250 * MS), 250 * MS + 1_000_001)
-    assert recs(event) == (REQ, MON, MON)
-    assert by_mode(event)[Mode.MOTION].reasons == (Reason.MOTION_UNAVAILABLE,
-                                                   Reason.REQUEST_ENDED)
+    _active_request(rig)
+    (event,) = rig.odom(odom(250 * MS), processed_ns)
+    d = by_mode(event)[Mode.MOTION]
+    if renewed:
+        assert recs(event) == (REQ, REQ, REQ) and d.expires_at_ns == 325 * MS + 1
+    else:
+        assert recs(event) == (REQ, MON, MON)
+        assert d.reasons == (Reason.MOTION_UNAVAILABLE, Reason.REQUEST_ENDED)
 
 
 def test_late_odometry_cannot_bridge_an_expired_motion_request():
     rig = Rig()
     _active_request(rig)
-    rig.tick(260 * MS)  # lapsed
-    rig.odom(odom(255 * MS), 261 * MS)  # forward again, but after the lapse
+    rig.tick(280 * MS)  # lapsed at 275 ms + 1 ns
+    rig.odom(odom(270 * MS), 281 * MS)  # forward and still fresh, but after the lapse
     assert by_mode(rig.events[-1])[Mode.MOTION].recommendation is MON
 
 
-def test_each_new_odometry_sample_renews_the_published_expiry():
+def test_each_new_odometry_sample_renews_the_published_expiry_from_its_own_stamp():
     rig = Rig()
     _active_request(rig)
-    (event,) = rig.odom(odom(250 * MS), 250 * MS)
+    (event,) = rig.odom(odom(250 * MS), 260 * MS)  # processed 10 ms late
     assert event.kind == TICK and event.decision_motion.stamp_ns == 250 * MS
-    assert by_mode(event)[Mode.MOTION].expires_at_ns == 300 * MS + 1
+    assert by_mode(event)[Mode.MOTION].expires_at_ns == 325 * MS + 1  # not 335 ms
     assert by_mode(event)[Mode.MOTION].recommendation is REQ
+
+
+@pytest.mark.parametrize('v, w, reason', [(0.0, 0.0, Reason.MOTION_STOPPED),
+                                          (0.3, 0.5, Reason.MOTION_TURNING)])
+def test_processed_stop_or_turn_revokes_immediately(v, w, reason):
+    rig = Rig()
+    _active_request(rig)  # the 200 ms sample would support the request until 275 ms
+    (event,) = rig.odom(odom(250 * MS, v=v, w=w, x=0.06), 251 * MS)
+    assert recs(event) == (REQ, MON, MON)
+    for mode in (Mode.MOTION, Mode.MOTION_DIRECTION):
+        assert by_mode(event)[mode].reasons == (reason, Reason.REQUEST_ENDED)
+
+
+def test_complete_odometry_loss_expires_at_the_exact_bound_on_a_later_tick():
+    rig = Rig()
+    last = _active_request(rig)
+    o = obs(300 * MS, CENTRED)  # frames continue, odometry has stopped
+    events = rig.obs(o, 305 * MS) + rig.rays(rays(o, 0.0), 305 * MS)
+    (event,) = [e for e in events if e.kind in (TICK, FINALIZED)][:1]
+    assert event.decisions[0].decision_time_ns == 305 * MS  # notified after the bound
+    assert by_mode(last)[Mode.MOTION].expires_at_ns == 275 * MS + 1  # credit ends exactly
+    assert recs(event) == (REQ, MON, MON)
+    assert Reason.REQUEST_ENDED in by_mode(event)[Mode.MOTION].reasons
 
 
 def test_thermal_evidence_expires_at_300_ms_during_source_loss_with_odometry_flowing():
@@ -691,6 +750,48 @@ def test_trace_replays_exactly_and_records_every_input():
     first = next(r for r in tampered if r.get('kind') == 'finalized')
     first['regions'] = [[True, None]]
     assert replay_trace(tampered)
+
+
+def _late_odometry_stream(rig):
+    rig.tick(0)
+    drive(rig, 200, (100, 200))
+    rig.odom(odom(250 * MS), 260 * MS)  # 10 ms late: lapses only with 50 ms freshness
+    rig.frame(300 * MS, CENTRED, delay=5 * MS)
+
+
+def test_trace_records_the_effective_config_and_replays_with_it():
+    rig = Rig(join_timeout_sec=0.2)
+    _late_odometry_stream(rig)
+    meta = rig.trace[0]
+    assert meta['t'] == 'meta' and meta['format'] == 2
+    assert meta['policy'] == asdict(PolicyConfig())
+    assert meta['policy']['current_motion_freshness_ns'] == 75 * MS
+    assert meta['settings']['join_timeout_sec'] == 0.2
+    assert meta['modes'] == [m.value for m in MODES]
+    assert replay_trace(rig.trace) == [] and replay_trace(rig.trace, PolicyConfig()) == []
+    with pytest.raises(ValueError, match='differs from the recorded'):
+        replay_trace(rig.trace, LEGACY_POLICY_CONFIG)
+    with pytest.raises(ValueError, match='exactly one metadata record'):
+        replay_trace(rig.trace + [meta])
+
+
+def test_headerless_r62_trace_replays_with_the_legacy_50_50_300_settings():
+    assert (LEGACY_POLICY_CONFIG.motion_alignment_ns,
+            LEGACY_POLICY_CONFIG.current_motion_freshness_ns,
+            LEGACY_POLICY_CONFIG.max_age_ns) == (50 * MS, 50 * MS, 300 * MS)
+    legacy, current = Rig(LEGACY_POLICY_CONFIG), Rig()
+    for rig in (legacy, current):
+        _late_odometry_stream(rig)
+    headerless = legacy.trace[1:]  # the R6.2 format had no metadata record
+    assert replay_trace(headerless) == []
+    with pytest.raises(ValueError):
+        replay_trace(headerless, PolicyConfig())
+    late = [e for e in legacy.events if e.kind == TICK and e.decision_motion is not None
+            and e.decision_motion.stamp_ns == 250 * MS]
+    assert recs(late[0]) == (REQ, MON, MON)  # the R6.2 fragmentation, faithfully replayed
+    (renewal,) = [e for e in current.events if e.kind == TICK and e.decision_motion
+                  is not None and e.decision_motion.stamp_ns == 250 * MS]
+    assert recs(renewal) == (REQ, REQ, REQ)
 
 
 def test_previous_published_sequence_exposes_suppressed_ticks_versus_loss():

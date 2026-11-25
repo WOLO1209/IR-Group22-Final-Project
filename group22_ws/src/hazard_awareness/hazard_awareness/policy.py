@@ -1,94 +1,4 @@
-"""
-Advisory thermal reassessment policy (pure Python: no ROS, Gazebo, NumPy or OpenCV).
-
-One ``ReassessmentPolicy`` instance serves one session in one comparison mode.
-It turns finalized thermal frames, measured motion and the passage of time into
-an advisory ``Decision``: NO_REQUEST, MONITOR or REQUEST_REASSESSMENT. Nothing
-here commands the robot; NO_REQUEST says nothing about clearance.
-
-Usage (all times are integer simulation nanoseconds on one clock)::
-
-    policy = ReassessmentPolicy(Mode.MOTION_DIRECTION)
-    frame = Observation(source_time_ns=1_000_000_000, regions=(
-        RegionSummary(index=0, horizontally_clipped=False, direction=(1.0, 0.0, 0.0)),))
-    decision = policy.on_frame(1_020_000_000, frame, acquisition_motion, decision_motion)
-    decision = policy.on_tick(1_150_000_000, latest_motion)   # time passes, no frame
-    policy.reset()                                             # new session
-
-Inputs, as the ROS adapter (R6.2) must supply them
----------------------------------------------------
-- ``Observation``: one *finalized* frame, passed to ``on_frame`` exactly once.
-  ``source_time_ns`` is the image acquisition stamp. Regions are the frame's
-  regions in message order (``index`` 0..n-1, a position in this frame only,
-  never an identity). ``horizontally_clipped`` is True when the bounding box
-  touches the left or right image edge (``bbox_x == 0`` or
-  ``bbox_x + bbox_width == image_width``); top/bottom contact is not reported.
-  ``direction`` is the matched ray's unit direction in base_link (REP 103:
-  x forward, y left) for that region, or None when no consistent ray frame
-  was joined for the observation (missing calibration or TF, mismatched
-  count, order or dimensions). A positive frame without directions is still
-  valid evidence.
-- ``MotionSample``: one odometry message (``/odom``, frame odom, child
-  base_link): its header stamp, planar pose of base_link in odom, signed
-  forward speed (twist.linear.x, m/s) and yaw rate (twist.angular.z, rad/s).
-  ``acquisition_motion`` is the sample nearest the frame's acquisition time;
-  ``decision_motion`` is the newest sample at the decision time. Pass None
-  when no sample is available; never substitute ``/cmd_vel``.
-
-Provisional reporting: before the ray join finishes, ``provisional`` may report
-MONITOR for a fresh positive frame. It never changes state and casts no vote;
-the frame is then finalized once with ``on_frame``. A frame is never amended.
-
-Semantics (exact; see ``PolicyConfig`` for defaults and units)
----------------------------------------------------------------
-- Freshness: an accepted observation is evidence for decision times in the
-  half-open interval [source_time_ns, source_time_ns + max_age_ns).
-  ``expires_at_ns`` is the first time it no longer counts. A source stamp after
-  the decision time is rejected and does not move the watermark.
-- Ordering: only a frame strictly newer than every accepted frame is a new
-  decision opportunity. Duplicates (equal stamp) and older frames are rejected
-  without voting; elapsed time and current motion still apply. Decision times must not
-  decrease; after a clock
-  reset or any backward jump the caller must ``reset()`` (a decreasing decision
-  time raises ValueError). An old source stamp is never treated as a reset.
-- Motion: a sample is usable when it is finite and aligned: for acquisition,
-  ``|stamp - source_time| <= motion_alignment_ns`` and not after the decision
-  time; for the decision, ``decision_time - motion_alignment_ns <= stamp <=
-  decision_time``, and not before the acquisition sample. It is forward when
-  ``forward_speed_mps > min_forward_speed_mps`` and ``|yaw_rate_radps| <=
-  max_yaw_rate_radps``.
-- Qualifying frame: a fresh, positive frame that meets the mode's condition
-  (see ``Mode``). Directional regions are considered together; at most one
-  vote per frame.
-- Persistence: entry needs a qualifying current frame and ``required_votes``
-  still-fresh entry votes among the last ``window_frames`` accepted opportunities whose
-  source times are within ``persistence_span_ns`` of the current one.
-  Opportunities are accepted frames only; a tick never adds an opportunity.
-- Hysteresis (MOTION_DIRECTION): a region can start a request only within
-  ``entry_half_angle_rad``. While a request is active, each new frame must
-  qualify within ``maintenance_half_angle_rad`` to keep it. Every asserted
-  request is supported by its current frame.
-- Episode: ``episode_onset`` is True on the decision that enters
-  REQUEST_REASSESSMENT. Any exit (an unsupporting frame, an empty or stale
-  frame, expiry, or revocation by motion) clears the vote window, so re-entry
-  needs ``required_votes`` new entry votes.
-- Ticks: ``on_tick`` reports the standing advice. It can expire it, and a
-  supplied decision-time motion sample can revoke an active request or renew
-  its odometry validity within the source age budget. Call on_tick on odometry
-  arrivals, including between camera frames. An active motion-mode request
-  lapses at the earlier of thermal expiry and odometry stamp + alignment + 1 ns
-  (alignment is inclusive). A sample arriving after lapse cannot bridge the gap.
-  Ticks never vote or promote. A stateless provisional result is a preview only;
-  serialize calls in decision-time order, and score finalized/tick outputs only.
-- ``reset()``: clears votes, the active request, the standing advice, the
-  stamp watermark and the decision clock.
-
-Limits: the endpoint motion checks and the age bound only limit when an
-acquisition-time bearing is reused. They do not establish the path between the
-samples or bound parallax for a source of unknown range. No range, position,
-identity, track, risk or safety boundary is inferred. A vertically clipped
-centroid may itself be shifted. Brightness and region size are ignored.
-"""
+"""Advisory thermal reassessment policy (pure Python); nothing here commands the robot."""
 from collections import deque
 from dataclasses import dataclass, replace
 import enum
@@ -169,7 +79,8 @@ class PolicyConfig:
     # Evidence age budget, all modes (ns). 3 camera periods: tolerates one lost
     # frame and the ray join delay; a stalled camera stream expires within 0.3 s.
     max_age_ns: int = 300_000_000
-    # Odometry alignment (ns): one 20 Hz odometry period.
+    # Acquisition alignment (ns): one 20 Hz odometry period between the frame's
+    # acquisition stamp and the sample that describes motion at acquisition.
     motion_alignment_ns: int = 50_000_000
     # Forward-motion deadband (m/s); the drive's limit is 0.5 m/s.
     min_forward_speed_mps: float = 0.05
@@ -191,10 +102,16 @@ class PolicyConfig:
     required_votes: int = 2
     window_frames: int = 3
     persistence_span_ns: int = 300_000_000
+    # Current-motion freshness (ns): the maximum age, at the decision time, of
+    # the sample that describes current motion. 1.5 odometry periods, so one
+    # 20 Hz sample processed shortly after its successor's stamp is not a gap.
+    # Separate from motion_alignment_ns (last field, so positional meanings of
+    # the fields above are unchanged).
+    current_motion_freshness_ns: int = 75_000_000
 
     def __post_init__(self):
         for name in ('max_age_ns', 'motion_alignment_ns', 'persistence_span_ns',
-                     'required_votes', 'window_frames'):
+                     'required_votes', 'window_frames', 'current_motion_freshness_ns'):
             value = getattr(self, name)
             if type(value) is not int or value <= 0:
                 raise ValueError(f'{name} must be a positive int, not {value!r}')
@@ -469,7 +386,7 @@ class ReassessmentPolicy:
     # -- internals ------------------------------------------------------------
 
     def _motion_expiry(self, motion):
-        return motion.stamp_ns + self.config.motion_alignment_ns + 1
+        return motion.stamp_ns + self.config.current_motion_freshness_ns + 1
 
     def _advance_clock(self, decision_time_ns):
         _require_time('decision_time_ns', decision_time_ns)
@@ -566,12 +483,13 @@ class ReassessmentPolicy:
                   sample.yaw_rate_radps)
         if not all(_finite(v) for v in values):
             return 'unavailable'
-        tolerance = self.config.motion_alignment_ns
         if sample.stamp_ns > decision_time_ns:
             return 'unavailable'  # from the future
-        if aligned_to == 'acquisition' and abs(sample.stamp_ns - reference_ns) > tolerance:
+        if aligned_to == 'acquisition' and \
+                abs(sample.stamp_ns - reference_ns) > self.config.motion_alignment_ns:
             return 'unavailable'
-        if aligned_to == 'decision' and decision_time_ns - sample.stamp_ns > tolerance:
+        if aligned_to == 'decision' and \
+                decision_time_ns - sample.stamp_ns > self.config.current_motion_freshness_ns:
             return 'unavailable'  # too old to count as current
         if abs(sample.yaw_rate_radps) > self.config.max_yaw_rate_radps:
             return 'turning'

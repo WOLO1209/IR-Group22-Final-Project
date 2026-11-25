@@ -1,0 +1,281 @@
+{
+ "version": 1,
+ "purpose": "R6.3 development trials (not held-out)",
+ "rules": {
+  "zone_radius_m": 1.0,
+  "clearance_margin_m": 0.3,
+  "lookahead_s": 3.0,
+  "positive_window_s": [
+   -3.0,
+   -0.5
+  ],
+  "late_window_s": [
+   -0.5,
+   1.0
+  ],
+  "negative_window_duration_s": 2.5,
+  "inside_hold_s": 0.5,
+  "warmup_guard_s": 1.0,
+  "end_guard_s": 1.0,
+  "max_pose_gap_s": 0.1,
+  "path_tolerance_m": 0.3,
+  "heading_tolerance_deg": 15.0,
+  "max_clock_stall_s": 1.0,
+  "obstacle_clearance_m": 0.33,
+  "max_receipt_clock_uncertainty_s": 0.02
+ },
+ "trials": {
+  "dev_centred": {
+   "family": "direct_approach",
+   "label": "positive",
+   "start": {
+    "x": -4.0,
+    "y": 0.0,
+    "yaw": 0.0
+   },
+   "fixture": {
+    "x": -0.5,
+    "y": 0.0,
+    "kelvin": 473.15
+   },
+   "segments": [
+    {
+     "label": "cold",
+     "s": 2.0
+    },
+    {
+     "label": "create_fixture"
+    },
+    {
+     "label": "stationary",
+     "s": 1.5
+    },
+    {
+     "label": "advance",
+     "s": 13.5,
+     "v": 0.2
+    },
+    {
+     "label": "stop",
+     "s": 1.5
+    },
+    {
+     "label": "turn",
+     "s": 1.0,
+     "w": 0.5
+    },
+    {
+     "label": "stop_after_turn",
+     "s": 1.5
+    }
+   ],
+   "window": {
+    "kind": "entry"
+   },
+   "continuity": {
+    "segment": "advance",
+    "from_s": 1.0,
+    "until": "entry"
+   }
+  },
+  "dev_offaxis": {
+   "family": "off_axis_pass",
+   "label": "negative",
+   "start": {
+    "x": -5.0,
+    "y": -1.4,
+    "yaw": 0.0
+   },
+   "fixture": {
+    "x": -0.5,
+    "y": 0.0,
+    "kelvin": 473.15
+   },
+   "segments": [
+    {
+     "label": "cold",
+     "s": 2.0
+    },
+    {
+     "label": "create_fixture"
+    },
+    {
+     "label": "stationary",
+     "s": 1.0
+    },
+    {
+     "label": "pass",
+     "s": 10.0,
+     "v": 0.25
+    },
+    {
+     "label": "stop",
+     "s": 1.0
+    }
+   ],
+   "window": {
+    "kind": "fixed",
+    "segment": "pass",
+    "offset_s": 2.0
+   }
+  },
+  "dev_curvature": {
+   "family": "development",
+   "label": "diagnostic",
+   "start": {
+    "x": -4.5,
+    "y": -0.6,
+    "yaw": 0.1489
+   },
+   "fixture": {
+    "x": -0.5,
+    "y": 0.0,
+    "kelvin": 473.15
+   },
+   "segments": [
+    {
+     "label": "cold",
+     "s": 2.0
+    },
+    {
+     "label": "create_fixture"
+    },
+    {
+     "label": "stationary",
+     "s": 1.0
+    },
+    {
+     "label": "straight",
+     "s": 3.0,
+     "v": 0.2
+    },
+    {
+     "label": "gentle_arc",
+     "s": 2.0,
+     "v": 0.2,
+     "w": 0.1
+    },
+    {
+     "label": "sharp_arc",
+     "s": 1.5,
+     "v": 0.2,
+     "w": -0.35
+    },
+    {
+     "label": "straight_2",
+     "s": 2.0,
+     "v": 0.2
+    },
+    {
+     "label": "stop",
+     "s": 1.5
+    },
+    {
+     "label": "turn_in_place",
+     "s": 1.5,
+     "w": 0.5
+    },
+    {
+     "label": "stop_2",
+     "s": 1.5
+    }
+   ],
+   "window": {
+    "kind": "none"
+   }
+  },
+  "dev_curved": {
+   "family": "curved_approach",
+   "label": "positive",
+   "start": {
+    "x": -4.0,
+    "y": 1.0,
+    "yaw": -0.2094
+   },
+   "fixture": {
+    "x": -2.425,
+    "y": 0.117,
+    "kelvin": 473.15
+   },
+   "segments": [
+    {
+     "label": "cold",
+     "s": 2.0
+    },
+    {
+     "label": "create_fixture"
+    },
+    {
+     "label": "stationary",
+     "s": 1.5
+    },
+    {
+     "label": "straight",
+     "s": 2.0,
+     "v": 0.25,
+     "w": 0.0
+    },
+    {
+     "label": "bend",
+     "s": 6.0,
+     "v": 0.25,
+     "w": -0.15
+    },
+    {
+     "label": "final",
+     "s": 3.0,
+     "v": 0.25,
+     "w": 0.0
+    },
+    {
+     "label": "stop",
+     "s": 1.5
+    }
+   ],
+   "window": {
+    "kind": "entry"
+   }
+  },
+  "dev_turn": {
+   "family": "turn_in_place",
+   "label": "negative",
+   "start": {
+    "x": -3.2,
+    "y": -1.2,
+    "yaw": -0.7854
+   },
+   "fixture": {
+    "x": -1.0,
+    "y": -1.2,
+    "kelvin": 473.15
+   },
+   "segments": [
+    {
+     "label": "cold",
+     "s": 2.0
+    },
+    {
+     "label": "create_fixture"
+    },
+    {
+     "label": "stationary",
+     "s": 1.5
+    },
+    {
+     "label": "turn",
+     "s": 3.93,
+     "w": 0.4
+    },
+    {
+     "label": "hold",
+     "s": 3.0
+    }
+   ],
+   "window": {
+    "kind": "fixed",
+    "segment": "turn",
+    "offset_s": 0.7
+   }
+  }
+ }
+}
