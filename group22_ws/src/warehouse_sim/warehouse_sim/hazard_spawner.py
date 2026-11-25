@@ -7,6 +7,7 @@ from ament_index_python.packages import get_package_share_directory
 from geometry_msgs.msg import Pose, PoseArray
 import rclpy
 from rclpy.node import Node
+from rclpy.qos import DurabilityPolicy, QoSProfile
 
 
 class HazardSpawner(Node):
@@ -19,7 +20,9 @@ class HazardSpawner(Node):
         self.box_model = os.path.join(self.package_path, 'models', 'box', 'model.sdf')
 
         self.hazard_publisher = self.create_publisher(PoseArray, '/hazards/poses', 10)
-        self.box_publisher = self.create_publisher(PoseArray, '/boxes/poses', 10)
+        self.world = self.declare_parameter('world_name', 'warehouse_a').value
+        box_qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+        self.box_publisher = self.create_publisher(PoseArray, '/boxes/poses', box_qos)
         self.fire_hazards = []
         self.box_hazards = []
         self.fire_count = 0
@@ -35,7 +38,7 @@ class HazardSpawner(Node):
 
     def spawn_hazard(self):
 
-        self._spawn_timer.cancel()
+        self.destroy_timer(self._spawn_timer)
 
         # Random position
         x, y = random.uniform(-6.0, 6.0), random.uniform(-4.0, 4.0)
@@ -58,9 +61,9 @@ class HazardSpawner(Node):
 
         try:
             result = subprocess.run([
-                'ros2', 'run', 'ros_gz_sim', 'create', '-world', 'warehouse_a',
+                'ros2', 'run', 'ros_gz_sim', 'create', '-world', self.world,
                 '-file', model_path, '-name', name,
-                '-x', str(x), '-y', str(y), '-z', '0.0',
+                '-x', str(x), '-y', str(y), '-z', '0.075' if hazard_type == 'box' else '0.0',
             ], check=False, capture_output=True, text=True)
         finally:
             if temporary_model:
@@ -111,7 +114,7 @@ class HazardSpawner(Node):
             self._pose_array(self.fire_hazards, self.get_clock().now().to_msg()))
 
     def _publish_box_hazards(self):
-        self.hazard_publisher.publish(
+        self.box_publisher.publish(
             self._pose_array(self.box_hazards, self.get_clock().now().to_msg()))
 
 

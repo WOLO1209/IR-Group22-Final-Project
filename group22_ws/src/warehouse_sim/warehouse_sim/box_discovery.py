@@ -1,95 +1,46 @@
-"""Associate RGB box detections with spawned box poses for simulation discovery."""
-import math
-
-from geometry_msgs.msg import PoseArray
-from nav_msgs.msg import Odometry
+"""Assign simulator IDs to observed surfaces for evaluation only."""
+from geometry_msgs.msg import PointStamped, PoseArray
 import rclpy
 from rclpy.node import Node
-from sensor_msgs.msg import CameraInfo
+from rclpy.qos import DurabilityPolicy, QoSProfile
 from std_msgs.msg import String
-from vision_msgs.msg import Detection2DArray
-
-
-BEARING_TOLERANCE_RAD = 0.18
-
-
-def matched_box_indices(detections, camera_info, odom_pose, boxes):
-    """Return 1-based indices of nearest boxes aligned with detected image boxes."""
-    if not camera_info.k or len(camera_info.k) < 9:
-        return []
-    fx = camera_info.k[0]
-    cx = camera_info.k[2]
-    if fx <= 0.0:
-        return []
-
-    q = odom_pose.orientation
-    yaw = math.atan2(2.0 * (q.w * q.z + q.x * q.y),
-                     1.0 - 2.0 * (q.y * q.y + q.z * q.z))
-    # RGB lens pose from warehouse_robot/model.sdf: 0.185 m forward, 0.04 m left.
-    camera_x = odom_pose.position.x + 0.185 * math.cos(yaw) - 0.04 * math.sin(yaw)
-    camera_y = odom_pose.position.y + 0.185 * math.sin(yaw) + 0.04 * math.cos(yaw)
-
-    matches = []
-    for detection in detections.detections:
-        center_x = detection.bbox.center.position.x
-        # Image-right is robot-right, so negate the pixel bearing to use the
-        # same positive-left convention as the world-frame bearing below.
-        image_bearing = -math.atan2(center_x - cx, fx)
-        candidates = []
-        for index, (box_x, box_y) in enumerate(boxes, start=1):
-            dx, dy = box_x - camera_x, box_y - camera_y
-            box_bearing = math.atan2(dy, dx) - yaw
-            difference = math.atan2(
-                math.sin(box_bearing - image_bearing),
-                math.cos(box_bearing - image_bearing))
-            if abs(difference) < BEARING_TOLERANCE_RAD:
-                candidates.append((math.hypot(dx, dy), index))
-        if candidates:
-            matches.append(min(candidates)[1])
-    return matches
+from warehouse_sim.box_geometry import world_box_index
 
 
 class BoxDiscovery(Node):
+    """Provide the existing string-ID scoring interface separately from robot perception."""
+
     def __init__(self):
         super().__init__('box_discovery')
-        self._boxes = []
-        self._odom = None
-        self._camera_info = None
-        self._reported = set()
+        self.origin = [self.declare_parameter(key, 0.0).value
+                       for key in ('spawn_x', 'spawn_y', 'spawn_yaw')]
+        self.boxes = []
+        self.reported = set()
         self.publisher = self.create_publisher(String, '/boxes/discovered', 10)
-        self.create_subscription(PoseArray, '/boxes/poses', self._boxes_callback, 10)
-        self.create_subscription(Odometry, '/odom', self._odom_callback, 10)
-        self.create_subscription(
-            CameraInfo, '/camera/camera_info', self._camera_info_callback, 10)
-        self.create_subscription(
-            Detection2DArray, '/boxes/detections', self._detections_callback, 10)
-        self.get_logger().info('Box discovery (simulation ground truth) started')
+        qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+        self.create_subscription(PoseArray, '/boxes/poses', self.set_boxes, qos)
+        self.create_subscription(PointStamped, '/boxes/observed_surface', self.score, 10)
 
-    def _boxes_callback(self, msg: PoseArray):
-        self._boxes = [(pose.position.x, pose.position.y) for pose in msg.poses]
+    def set_boxes(self, msg):
+        """Cache the spawner's numbered list of centres in world coordinates."""
+        self.boxes = []
+        if msg.header.frame_id == 'world':
+            self.boxes = [(p.position.x, p.position.y) for p in msg.poses]
 
-    def _odom_callback(self, msg: Odometry):
-        self._odom = msg.pose.pose
-
-    def _camera_info_callback(self, msg: CameraInfo):
-        self._camera_info = msg
-
-    def _detections_callback(self, msg: Detection2DArray):
-        if self._odom is None or self._camera_info is None or not self._boxes:
+    def score(self, msg):
+        """Publish an ID once when a surface is close to exactly one known box."""
+        if msg.header.frame_id != 'odom':
             return
-        for index in matched_box_indices(
-                msg, self._camera_info, self._odom, self._boxes):
-            name = f'box_hazard_{index:03d}'
-            if name in self._reported:
-                continue
-            self._reported.add(name)
+        index = world_box_index((msg.point.x, msg.point.y), self.boxes, self.origin)
+        if index is not None and index not in self.reported:
+            self.reported.add(index)
             event = String()
-            event.data = name
+            event.data = f'box_hazard_{index:03d}'
             self.publisher.publish(event)
-            self.get_logger().info(f'BOX DETECTED: {name}')
 
 
 def main(args=None):
+    """Run the simulator scoring adapter."""
     rclpy.init(args=args)
     node = BoxDiscovery()
     try:
@@ -97,7 +48,3 @@ def main(args=None):
     finally:
         node.destroy_node()
         rclpy.shutdown()
-
-
-if __name__ == '__main__':
-    main()

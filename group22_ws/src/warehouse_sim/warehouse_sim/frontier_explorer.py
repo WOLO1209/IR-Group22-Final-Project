@@ -147,7 +147,8 @@ class FrontierExplorer(Node):
                 reached += 1
                 self.get_logger().info(f'Reached frontier approach {sent}.')
             elif (response.status == GoalStatus.STATUS_ABORTED and
-                  code in (ComputePathToPose.Result.NO_VALID_PATH,
+                  code in (FollowPath.Result.INVALID_PATH,
+                           ComputePathToPose.Result.NO_VALID_PATH,
                            ComputePathToPose.Result.GOAL_OCCUPIED)):
                 self.get_logger().warn(f'Approach unavailable (Nav2 {code}); trying elsewhere.')
             else:

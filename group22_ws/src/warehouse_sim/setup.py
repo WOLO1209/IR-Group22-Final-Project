@@ -42,6 +42,7 @@ setup(
             'fire_detection = warehouse_sim.fire_detection:main',
             'hazard_discovery = warehouse_sim.hazard_discovery:main',
             'box_detection = warehouse_sim.box_detection:main',
+            'box_localisation = warehouse_sim.box_localisation:main',
             'box_discovery = warehouse_sim.box_discovery:main',
             'thermal_ray_localisation = warehouse_sim.thermal_ray_localisation:main',
         ],

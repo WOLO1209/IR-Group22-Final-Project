@@ -4,12 +4,14 @@ from cv_bridge import CvBridge, CvBridgeError
 import numpy as np
 import rclpy
 from rclpy.node import Node
+from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import Image
 from vision_msgs.msg import (
     Detection2D,
     Detection2DArray,
     ObjectHypothesisWithPose,
 )
+from warehouse_sim.box_regions import box_regions
 
 
 class BoxDetection(Node):
@@ -18,7 +20,7 @@ class BoxDetection(Node):
         self.bridge = CvBridge()
         self.declare_parameter('min_area_px', 50.0)
         self.declare_parameter('hue_min', 5)
-        self.declare_parameter('hue_max', 30)
+        self.declare_parameter('hue_max', 22)
         self.declare_parameter('saturation_min', 35)
         self.declare_parameter('value_min', 35)
         self.declare_parameter('fill_ratio_min', 0.55)
@@ -26,7 +28,7 @@ class BoxDetection(Node):
         self.publisher = self.create_publisher(
             Detection2DArray, '/boxes/detections', 10)
         self.subscription = self.create_subscription(
-            Image, '/camera/image_raw', self.image_callback, 10)
+            Image, '/camera/image_raw', self.image_callback, qos_profile_sensor_data)
         self.frame_count = 0
         self.get_logger().info('RGB box detector started')
 
@@ -63,28 +65,9 @@ class BoxDetection(Node):
             int(self.get_parameter('hue_max').value), 255, 255,
         ], dtype=np.uint8)
         mask = cv2.inRange(hsv, lower, upper)
-        kernel = np.ones((3, 3), dtype=np.uint8)
-        mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, kernel)
-        mask = cv2.morphologyEx(
-            mask, cv2.MORPH_CLOSE, np.ones((7, 7), dtype=np.uint8))
-
-        contours, _ = cv2.findContours(
-            mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
         min_area = float(self.get_parameter('min_area_px').value)
         min_fill = float(self.get_parameter('fill_ratio_min').value)
-        for contour in contours:
-            area = cv2.contourArea(contour)
-            if area < min_area:
-                continue
-            x, y, width, height = cv2.boundingRect(contour)
-            if width <= 0 or height <= 0:
-                continue
-            aspect = width / float(height)
-            fill_ratio = area / float(width * height)
-            # Reject narrow strips and irregular regions; allow perspective distortion.
-            if not 0.25 <= aspect <= 4.0 or fill_ratio < min_fill:
-                continue
-
+        for x, y, width, height, fill_ratio in box_regions(mask, min_area, min_fill):
             detection = Detection2D()
             detection.header = header
             detection.id = 'box'

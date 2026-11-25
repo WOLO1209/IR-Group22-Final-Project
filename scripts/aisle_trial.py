@@ -20,6 +20,7 @@ from rclpy.signals import SignalHandlerOptions
 from rclpy.time import Time
 from sensor_msgs.msg import LaserScan
 from tf2_ros import Buffer, TransformException, TransformListener
+from vision_msgs.msg import Detection2DArray
 
 from aisle_box import box_present
 
@@ -125,6 +126,23 @@ def trial(node, mode, folder):
                 record("pose", stamp=t, xy=[p.pose.position.x, p.pose.position.y])
                 last_pose_stamp = t
 
+        def rgb_candidates(msg):
+            boxes = [d.bbox for d in msg.detections]
+            record("rgb_frame", stamp=stamp(msg.header), frame=msg.header.frame_id,
+                   boxes_xywh=[[b.center.position.x, b.center.position.y, b.size_x, b.size_y]
+                               for b in boxes])
+
+        def observed_box(msg):
+            record("box_surface", stamp=stamp(msg.header), frame=msg.header.frame_id,
+                   xyz=[msg.point.x, msg.point.y, msg.point.z])
+
+        def discovered_box(msg):
+            record("box_sensor_discovery", stamp=stamp(msg.header), frame=msg.header.frame_id,
+                   xyz=[msg.point.x, msg.point.y, msg.point.z])
+
+        node.create_subscription(Detection2DArray, "/boxes/detections", rgb_candidates, 10)
+        node.create_subscription(PointStamped, "/boxes/observed_surface", observed_box, 10)
+        node.create_subscription(PointStamped, "/boxes/sensor_discoveries", discovered_box, 10)
         node.create_subscription(Plan, "/plan", plan, qos_profile_sensor_data)
         node.create_subscription(LaserScan, "/scan", scan, qos_profile_sensor_data)
         wait_for(node, lambda: node.count_publishers("/plan") > 0 and scan_seen,

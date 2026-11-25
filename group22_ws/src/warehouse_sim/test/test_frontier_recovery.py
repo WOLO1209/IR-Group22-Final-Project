@@ -51,6 +51,15 @@ class FrontierRecoveryTests(unittest.TestCase):
             FrontierExplorer.explore(self.node, True, 0)
         self.assertEqual(self.node.navigate.call_count, 2)
 
+    def test_invalid_path_moves_to_another_frontier(self):
+        """Exclude the failed approach and choose again after the map refresh."""
+        invalid = SimpleNamespace(status=GoalStatus.STATUS_ABORTED, result=SimpleNamespace(
+            error_code=FollowPath.Result.INVALID_PATH, error_msg='empty controller path'))
+        self.node.navigate.side_effect = [invalid, self.success]
+        FrontierExplorer.explore(self.node, True, 2)
+        self.assertEqual(self.histories, [[], [(1., 2.)]])
+        self.node.wait_for_tf_recovery.assert_not_called()
+
     def test_one_goal_limit_counts_aborts(self):
         """A one-attempt smoke test cannot send a second goal."""
         self.node.navigate.return_value = self.failure

@@ -24,6 +24,7 @@ from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import EnvironmentVariable, LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
 
 
@@ -76,7 +77,14 @@ def spawn_and_bridge(context, world_file, robot_sdf):
         parameters=[{'use_sim_time': True}],
         output='screen',
     )
-    return [spawn, bridge]
+    hazard_spawner = Node(
+        package='warehouse_sim',
+        executable='hazard_spawner',
+        condition=IfCondition(LaunchConfiguration('spawn_hazards')),
+        parameters=[{'world_name': world_name, 'use_sim_time': True}],
+        output='screen'
+    )
+    return [spawn, bridge, hazard_spawner]
 
 
 def generate_launch_description():
@@ -107,13 +115,6 @@ def generate_launch_description():
         launch_arguments={'gz_args': ['-r ', world]}.items(),
     )
 
-    hazard_spawner = Node(
-        package='warehouse_sim',
-        executable='hazard_spawner',
-        condition=IfCondition(LaunchConfiguration('spawn_hazards')),
-        output='screen'
-    )
-
     fire_detection = Node(
         package='warehouse_sim',
         executable='fire_detection',
@@ -136,10 +137,21 @@ def generate_launch_description():
         output='screen',
     )
 
+    box_localisation = Node(
+        package='warehouse_sim',
+        executable='box_localisation',
+        parameters=[{'use_sim_time': True}],
+        output='screen',
+    )
+
     box_discovery = Node(
         package='warehouse_sim',
         executable='box_discovery',
-        parameters=[{'use_sim_time': True}],
+        condition=IfCondition(LaunchConfiguration('spawn_hazards')),
+        parameters=[{'use_sim_time': True,
+                     'spawn_x': ParameterValue(LaunchConfiguration('x'), value_type=float),
+                     'spawn_y': ParameterValue(LaunchConfiguration('y'), value_type=float),
+                     'spawn_yaw': ParameterValue(LaunchConfiguration('yaw'), value_type=float)}],
         output='screen',
     )
 
@@ -178,10 +190,10 @@ def generate_launch_description():
             function=spawn_and_bridge,
             args=[world, os.path.join(pkg_share, 'models', 'warehouse_robot', 'model.sdf')],
         ),
-        hazard_spawner,
         fire_detection,
         hazard_discovery,
         box_detection,
+        box_localisation,
         box_discovery,
         thermal_ray_localisation,
         static_tf('lidar_link', 0.0, 0.0, 0.21),
