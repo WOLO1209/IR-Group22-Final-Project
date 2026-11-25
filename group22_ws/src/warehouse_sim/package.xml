@@ -19,10 +19,13 @@
   <exec_depend>cv_bridge</exec_depend>
   <exec_depend>hazard_interfaces</exec_depend>
   <exec_depend>hazard_perception</exec_depend>
+  <exec_depend>rcl_interfaces</exec_depend>
   <exec_depend>rclpy</exec_depend>
   <exec_depend>opencv</exec_depend>
   <exec_depend>sensor_msgs</exec_depend>
   <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>gz_msgs_vendor</exec_depend>
+  <exec_depend>gz_transport_vendor</exec_depend>
   <exec_depend>nav_msgs</exec_depend>
   <exec_depend>std_msgs</exec_depend>
   <exec_depend>warehouse_hazards</exec_depend>

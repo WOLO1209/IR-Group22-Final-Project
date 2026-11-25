@@ -1,0 +1,12 @@
+{"robot": [-4.0, 0.0, 0.0], "steps": [
+ {"do": "spawn", "name": "fire_hazard_001", "K": 473.15, "x": -6.0, "y": 4.0},
+ {"do": "spawn", "name": "fire_hazard_002", "K": 473.15, "x": -6.0, "y": -4.0},
+ {"do": "wait", "sec": 2, "tag": "a_both_heating"},
+ {"do": "inject", "name": "fire_hazard_001"},
+ {"do": "wait", "sec": 6, "tag": "a_after_injected_001"},
+ {"do": "spawn", "name": "fire_hazard_003", "K": 573.15, "x": -1.0, "y": 0.0},
+ {"do": "wait", "sec": 6, "tag": "b_centred_short_of_origin"},
+ {"do": "remove", "name": "fire_hazard_003"},
+ {"do": "spawn", "name": "fire_hazard_004", "K": 573.15, "x": 0.8, "y": 0.0},
+ {"do": "wait", "sec": 6, "tag": "c_centred_beyond_origin"}
+]}

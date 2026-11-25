@@ -1,0 +1,4 @@
+{"encounters": [
+ {"id": "s_neg_drive_boxes", "set": "supplementary", "kind": "negative_moving", "robot": [-6.5, -4.0, 0.0], "sources": [], "boxes": [[-3.0, -3.3], [-1.0, -4.65], [1.0, -4.0]], "frames": 70, "drive": [0.5, 0.0]},
+ {"id": "s_neg_drive_racks", "set": "supplementary", "kind": "negative_moving", "robot": [-6.5, 0.0, 0.0], "sources": [], "boxes": [], "frames": 70, "drive": [0.5, 0.0]}
+]}

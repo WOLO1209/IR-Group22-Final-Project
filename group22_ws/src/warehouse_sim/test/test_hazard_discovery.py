@@ -49,10 +49,11 @@ class FakeDiscoveryNode:
 
     observation_callback = HazardDiscovery.observation_callback
 
-    def __init__(self, hazards=(), odom=None, camera_info=None):
+    def __init__(self, hazards=(), odom=None, camera_info=None, odom_origin=(0.0, 0.0, 0.0)):
         self._hazards = list(hazards)
         self._odom = odom
         self._camera_info = camera_info
+        self._odom_origin = odom_origin
         self._reported = set()
         self.discovery_publisher = FakePublisher()
         self.logger = RecordingLogger()
@@ -62,8 +63,9 @@ class FakeDiscoveryNode:
 
 
 def _legacy_detect_discovery(self, image):
-    # FireDetection._detect_discovery as it was before R0.1, verbatim apart
-    # from the hard-coded constants; used only as a reference implementation.
+    # FireDetection._detect_discovery as it was before R0.1, apart from the
+    # hard-coded constants and the two R5 corrections marked below; used only
+    # as a reference implementation of extraction, area gate and deduplication.
     if self._odom is None or self._camera_info is None or not self._hazards:
         return
     binary = (image > 180).astype('uint8')
@@ -72,8 +74,13 @@ def _legacy_detect_discovery(self, image):
     q = pose.orientation
     yaw = math.atan2(2.0 * (q.w * q.z + q.x * q.y),
                      1.0 - 2.0 * (q.y * q.y + q.z * q.z))
-    camera_x = pose.position.x + 0.185 * math.cos(yaw) + 0.04 * math.sin(yaw)
-    camera_y = pose.position.y + 0.185 * math.sin(yaw) - 0.04 * math.cos(yaw)
+    # R5 correction 1: odometry is relative to the spawn pose.
+    ox, oy, oyaw = self._odom_origin
+    px = ox + math.cos(oyaw) * pose.position.x - math.sin(oyaw) * pose.position.y
+    py = oy + math.sin(oyaw) * pose.position.x + math.cos(oyaw) * pose.position.y
+    yaw += oyaw
+    camera_x = px + 0.185 * math.cos(yaw) + 0.04 * math.sin(yaw)
+    camera_y = py + 0.185 * math.sin(yaw) - 0.04 * math.cos(yaw)
     fx = self._camera_info.k[0] if len(self._camera_info.k) >= 1 else 0.0
     width = self._camera_info.width or image.shape[1]
     if fx <= 0.0 or width <= 0:
@@ -83,7 +90,8 @@ def _legacy_detect_discovery(self, image):
         if area < 50:
             continue
         pixel_x = float(centroids[component][0])
-        region_bearing = math.atan2((pixel_x - (width - 1) / 2.0), fx)
+        # R5 correction 2: bearing positive to the left.
+        region_bearing = math.atan2(((width - 1) / 2.0 - pixel_x), fx)
         candidates = []
         for index, (hx, hy) in enumerate(self._hazards, start=1):
             dx, dy = hx - camera_x, hy - camera_y
@@ -127,8 +135,15 @@ AHEAD = [(5.185, -0.04)]  # straight ahead of the lens for a robot at the origin
 # --- Equivalence with the previous in-detector implementation ----------------
 
 def _random_scenario(rng):
-    yaw = rng.uniform(-math.pi, math.pi)
-    pose = _pose(rng.uniform(-3, 3), rng.uniform(-3, 3), yaw)
+    origin = (rng.uniform(-5, 5), rng.uniform(-4, 4), rng.uniform(-math.pi, math.pi))
+    odom_yaw = rng.uniform(-math.pi, math.pi)
+    pose = _pose(rng.uniform(-3, 3), rng.uniform(-3, 3), odom_yaw)
+    # World pose of the robot, used only to place hazards that should match.
+    world_x = origin[0] + math.cos(origin[2]) * pose.position.x \
+        - math.sin(origin[2]) * pose.position.y
+    world_y = origin[1] + math.sin(origin[2]) * pose.position.x \
+        + math.cos(origin[2]) * pose.position.y
+    yaw = origin[2] + odom_yaw
     choice = rng.random()
     if choice < 0.7:
         camera_info = _camera_info()
@@ -151,16 +166,15 @@ def _random_scenario(rng):
         r, c = int(rng.integers(0, HEIGHT - 1)), int(rng.integers(0, WIDTH - 1))
         image[r, c] = image[r + 1, c + 1] = 230
 
-    # Hazards near the bearing each large region would match under the existing
-    # sign convention (so matches actually occur), jittered across the
-    # tolerance, plus unrelated hazards.
-    camera_x = pose.position.x + 0.185 * math.cos(yaw) + 0.04 * math.sin(yaw)
-    camera_y = pose.position.y + 0.185 * math.sin(yaw) - 0.04 * math.cos(yaw)
+    # Hazards near the bearing each large region should match (so matches
+    # actually occur), jittered across the tolerance, plus unrelated hazards.
+    camera_x = world_x + 0.185 * math.cos(yaw) + 0.04 * math.sin(yaw)
+    camera_y = world_y + 0.185 * math.sin(yaw) - 0.04 * math.cos(yaw)
     width = camera_info.width or WIDTH  # the width the algorithm will use
     hazards = []
     for region in extract_thermal_regions(image).regions:
         if region.area_px >= 50:
-            b = math.atan2(region.centroid_xy[0] - (width - 1) / 2.0, FX)
+            b = math.atan2((width - 1) / 2.0 - region.centroid_xy[0], FX)
             b += rng.uniform(-0.2, 0.2)
             dist = rng.uniform(0.5, 8.0)
             hazards.append((camera_x + dist * math.cos(yaw + b),
@@ -168,16 +182,16 @@ def _random_scenario(rng):
     for _ in range(rng.integers(0, 3)):
         hazards.append((rng.uniform(-6, 6), rng.uniform(-4, 4)))
     rng.shuffle(hazards)
-    return pose, camera_info, hazards, image
+    return pose, camera_info, hazards, image, origin
 
 
 def test_discovery_matches_previous_implementation_on_random_scenarios():
     rng = np.random.default_rng(2201)
     events = order_differences = 0
     for _ in range(400):
-        pose, camera_info, hazards, image = _random_scenario(rng)
-        legacy = FakeDiscoveryNode(hazards, pose, camera_info)
-        new = FakeDiscoveryNode(hazards, pose, camera_info)
+        pose, camera_info, hazards, image, origin = _random_scenario(rng)
+        legacy = FakeDiscoveryNode(hazards, pose, camera_info, origin)
+        new = FakeDiscoveryNode(hazards, pose, camera_info, origin)
         for frame in (image, np.flipud(image).copy()):  # two frames: deduplication too
             _legacy_detect_discovery(legacy, frame)
             new.observation_callback(_observation_message(frame))
@@ -213,6 +227,52 @@ def test_nearest_of_several_bearing_matches_is_chosen():
     node = FakeDiscoveryNode(hazards, _pose(), _camera_info())
     node.observation_callback(_observation_message(_centred_hot_image()))
     assert node.discovery_publisher.published == ['fire_hazard_002']
+
+
+# --- R5: bearing sign and odometry frame -------------------------------------
+
+def _hot_image_at_u(u_left, width_px=10, rows=6):
+    image = np.full((HEIGHT, WIDTH), 96, dtype=np.uint8)
+    image[100:100 + rows, u_left:u_left + width_px] = 200
+    return image
+
+
+def _hazard_at_bearing(bearing, dist=3.0, camera=(0.185, -0.04)):
+    return (camera[0] + dist * math.cos(bearing), camera[1] + dist * math.sin(bearing))
+
+
+def test_off_centre_region_names_the_hazard_on_the_same_side():
+    # Region left of centre (u < 159.5) is a hazard to the robot's left (+y).
+    # The fire on the opposite side must not be named (the R5 live defect).
+    u_centroid = 40.0
+    bearing = math.atan2(159.5 - u_centroid, FX)  # about +0.41 rad
+    hazards = [_hazard_at_bearing(bearing), _hazard_at_bearing(-bearing)]
+    node = FakeDiscoveryNode(hazards, _pose(), _camera_info())
+    node.observation_callback(_observation_message(_hot_image_at_u(35)))
+    assert node.discovery_publisher.published == ['fire_hazard_001']
+
+
+def test_odometry_is_composed_with_the_spawn_pose():
+    # Robot created at world (-4, 0) facing +x; /odom still reads the origin.
+    # A fire 3 m straight ahead at world (-0.815, -0.04) is matched only once
+    # the spawn pose is applied (the R5 live defect left it undiscovered).
+    hazards = [(-0.815, -0.04)]
+    plain = FakeDiscoveryNode(hazards, _pose(), _camera_info())
+    plain.observation_callback(_observation_message(_centred_hot_image()))
+    assert plain.discovery_publisher.published == []
+    node = FakeDiscoveryNode(hazards, _pose(), _camera_info(), (-4.0, 0.0, 0.0))
+    node.observation_callback(_observation_message(_centred_hot_image()))
+    assert node.discovery_publisher.published == ['fire_hazard_001']
+
+
+def test_spawn_yaw_rotates_odometry_into_the_world_frame():
+    # Spawned at (1, 2) facing +y, then driven 1 m forward (odom x = 1).
+    # The camera is then at world (1.04, 3.185) looking along +y.
+    odom = _pose(1.0, 0.0, 0.0)
+    hazards = [(1.04, 6.185), (4.185, 1.96)]  # ahead in world, and ahead in raw odom
+    node = FakeDiscoveryNode(hazards, odom, _camera_info(), (1.0, 2.0, math.pi / 2))
+    node.observation_callback(_observation_message(_centred_hot_image()))
+    assert node.discovery_publisher.published == ['fire_hazard_001']
 
 
 # --- Missing, empty and invalid inputs ---------------------------------------
@@ -396,3 +456,13 @@ def test_discovery_over_dds(ros_context, with_detector):
             executor.shutdown()
         for node in nodes:
             node.destroy_node()
+
+
+def test_spawn_pose_parameters_default_to_the_world_origin(ros_context):
+    node = HazardDiscovery()
+    try:
+        assert node._odom_origin == (0.0, 0.0, 0.0)
+        assert [node.get_parameter(f'robot_spawn_{k}').value for k in ('x', 'y', 'yaw')] \
+            == [0.0, 0.0, 0.0]
+    finally:
+        node.destroy_node()

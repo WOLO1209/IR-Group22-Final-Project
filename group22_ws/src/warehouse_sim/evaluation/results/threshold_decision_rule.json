@@ -1,0 +1,36 @@
+{
+ "frozen_at_utc": "2026-11-24T21:18:00.892913Z",
+ "heldout_scored_before_freeze": false,
+ "score_py_sha256": "88b6c07fc2e226a4ba5478ed710cb844257b51a1a813cea3d596249ebd7011c3",
+ "plan_sha256": "ac3e8b6bb1b6054fbb05d18c3cfb57393f4ff976ff36576dc9c939dab8ca935b",
+ "measured_dev_mapping": {
+  "ambient": 96,
+  "150C": 141,
+  "175C": 149,
+  "200C": 158,
+  "225C": 166,
+  "250C": 174,
+  "300C": 191,
+  ">=400C": 224
+ },
+ "candidates": {
+  "180": "legacy (historical default)",
+  "155": "lowest detected level 156 (>= 193.4 C): covers 200 C with a 3-level (9 K) margin",
+  "145": "lowest detected level 146 (>= 163.4 C): covers 175 C with a 3-level margin",
+  "excluded_140": "would cover 150 C (level 141) by a single level / 0.05 K rounding boundary: not robust"
+ },
+ "source_match_rule": "retained region centroid inside the ground-truth projected cone bbox +-4 px (offline only)",
+ "encounter_detected": "static: >=8 of the first 10 frames after creation positive and first positive <=1.0 s after first eligible frame; moving: eligible while in view and range<=7.5 m, first positive <=1.0 s after first eligible frame and >=80% of eligible frames positive",
+ "warning_event": "frame with hot_pixel_count > 50 (unchanged detector rule)",
+ "selection_rule_dev": "highest candidate that on development detects every unobstructed pre-ignition 200 C source (reference, far, off-axis, both two-source), every unobstructed 300 C control, with 0 warning frames and 0 nuisance regions on development negatives and 0 wrong discovery names; else keep 180",
+ "selected_on_dev": "155 (180 fails the 200 C criterion; 155 and 145 pass; 155 is higher)",
+ "heldout_gate": {
+  "G1": "155 detects all 5 held-out unobstructed 200 C sources (h_ref, h_far, h_off, h_two x2) and the h_drive_200 moving pass",
+  "G2": "155 detects all 5 held-out 300 C post-ignition sources",
+  "G3": "0 warning frames at 155 in held-out negatives (h_neg_pallet, h_neg_aisle_box, h_neg_west: 30 frames; h_neg_sweep: 80 frames)",
+  "report_only": "nuisance regions, 150/175/225/250 C results, latency, area, wrong discovery names, 180 vs 145 for comparison"
+ },
+ "decision_if_gate_passes": "default hot_pixel_threshold 155 (startup parameter; 180 reproducible with hot_pixel_threshold:=180)",
+ "decision_if_gate_fails": "retain 180",
+ "note": "simulated negatives contain no warm clutter (all ambient 96), so zero false positives here does not estimate a realistic false-positive cost; the higher passing candidate is chosen to keep margin."
+}

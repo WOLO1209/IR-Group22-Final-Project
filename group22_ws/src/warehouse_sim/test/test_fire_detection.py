@@ -75,8 +75,9 @@ class FakeNode:
     image_callback = FireDetection.image_callback
     process_thermal_image = FireDetection.process_thermal_image
 
-    def __init__(self, bridge, publisher=None):
+    def __init__(self, bridge, publisher=None, threshold=fire_detection.HOT_PIXEL_THRESHOLD):
         self.bridge = bridge
+        self.hot_pixel_threshold = threshold
         self.observation_publisher = publisher if publisher is not None else FakePublisher()
         self.logger = RecordingLogger()
 
@@ -148,6 +149,38 @@ def test_valid_image_produces_observation_with_expected_regions():
 def test_original_detector_parameters_are_unchanged():
     assert fire_detection.HOT_PIXEL_THRESHOLD == 180
     assert fire_detection.MIN_HOT_PIXELS == 50
+
+
+def test_default_threshold_is_the_r5_validated_value():
+    assert fire_detection.DEFAULT_HOT_PIXEL_THRESHOLD == 155
+
+
+@pytest.mark.parametrize('threshold, level, hot, warned', [
+    (155, 158, 60, True),    # 200 C source: hot and warned at the new default
+    (155, 155, 60, False),   # strict '>': a pixel at the threshold is not hot
+    (180, 158, 60, False),   # historical setting: 200 C is not hot
+    (155, 158, 50, False),   # count rule unchanged: warning needs > 50 pixels
+])
+def test_threshold_changes_hot_pixels_but_not_the_rules(threshold, level, hot, warned):
+    node, logger = _fake_node(None)
+    node.hot_pixel_threshold = threshold
+    image = np.full((20, 20), 96, dtype=np.uint8)
+    image.reshape(-1)[:hot] = level
+    observation = node.process_thermal_image(image, 1, 'thermal_link')
+    expected_hot = hot if level > threshold else 0
+    assert observation.extraction.threshold == threshold
+    assert observation.extraction.hot_pixel_count == expected_hot
+    warning = [('warning', f'FIRE HAZARD DETECTED! Hot pixels: {expected_hot}')]
+    assert logger.records == (warning if warned else [])
+
+
+def test_launch_default_threshold_matches_the_node_default():
+    import re
+    from pathlib import Path
+
+    launch = Path(__file__).parents[1] / 'launch' / 'warehouse_robot.launch.py'
+    match = re.search(r"'thermal_threshold', default_value='(\d+)'", launch.read_text())
+    assert match and int(match.group(1)) == fire_detection.DEFAULT_HOT_PIXEL_THRESHOLD
 
 
 @pytest.mark.parametrize('sec, nanosec, expected_ns', [

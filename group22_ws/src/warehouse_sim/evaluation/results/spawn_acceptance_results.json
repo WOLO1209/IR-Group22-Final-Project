@@ -1,0 +1,1103 @@
+{
+ "about": "R5.1 live spawn acceptance, 2026-11-24, gz-sim 8.15 / Jazzy, warehouse_a (session c: warehouse_b). Driver: reproduce/spawn_acceptance.py via run_trial.sh, one fresh launch per session. observed_hazard_models: {name: [entity id, x, y]} from the ECM state service, independent of the spawner. Stalls labelled \"injected\" are SIGSTOP/SIGCONT of the gz sim server; everything else is live server behaviour.",
+ "sessions": {
+  "a": {
+   "steps": [
+    {
+     "label": "order fire",
+     "note": "",
+     "requested": [
+      "fire",
+      -1.0,
+      0.0
+     ],
+     "outcome": [
+      "created"
+     ],
+     "elapsed_s": 0.101,
+     "observed_hazard_models": {
+      "fire_hazard_001": [
+       452,
+       -1.0,
+       0.0
+      ]
+     },
+     "spawner": {
+      "fire_count": 1,
+      "box_count": 0,
+      "fire_hazards": [
+       [
+        -1.0,
+        0.0
+       ]
+      ],
+      "box_hazards": [],
+      "owned": [
+       "fire_hazard_001"
+      ],
+      "pending": null,
+      "inhibited": null,
+      "timers": 1
+     },
+     "topic_messages": [
+      [
+       "/hazards/poses",
+       [
+        [
+         -1.0,
+         0.0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "label": "order box",
+     "note": "",
+     "requested": [
+      "box",
+      2.0,
+      -3.0
+     ],
+     "outcome": [
+      "created"
+     ],
+     "elapsed_s": 0.037,
+     "observed_hazard_models": {
+      "box_hazard_001": [
+       455,
+       2.001,
+       -3.0
+      ],
+      "fire_hazard_001": [
+       452,
+       -1.0,
+       0.0
+      ]
+     },
+     "spawner": {
+      "fire_count": 1,
+      "box_count": 1,
+      "fire_hazards": [
+       [
+        -1.0,
+        0.0
+       ]
+      ],
+      "box_hazards": [
+       [
+        2.0,
+        -3.0
+       ]
+      ],
+      "owned": [
+       "box_hazard_001",
+       "fire_hazard_001"
+      ],
+      "pending": null,
+      "inhibited": null,
+      "timers": 1
+     },
+     "topic_messages": [
+      [
+       "/boxes/poses",
+       [
+        [
+         2.0,
+         -3.0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "label": "order fire",
+     "note": "",
+     "requested": [
+      "fire",
+      -1.0,
+      1.5
+     ],
+     "outcome": [
+      "created"
+     ],
+     "elapsed_s": 0.021,
+     "observed_hazard_models": {
+      "fire_hazard_002": [
+       459,
+       -1.0,
+       1.5
+      ],
+      "box_hazard_001": [
+       455,
+       2.002,
+       -3.0
+      ],
+      "fire_hazard_001": [
+       452,
+       -1.0,
+       0.0
+      ]
+     },
+     "spawner": {
+      "fire_count": 2,
+      "box_count": 1,
+      "fire_hazards": [
+       [
+        -1.0,
+        0.0
+       ],
+       [
+        -1.0,
+        1.5
+       ]
+      ],
+      "box_hazards": [
+       [
+        2.0,
+        -3.0
+       ]
+      ],
+      "owned": [
+       "box_hazard_001",
+       "fire_hazard_001",
+       "fire_hazard_002"
+      ],
+      "pending": null,
+      "inhibited": null,
+      "timers": 1
+     },
+     "topic_messages": [
+      [
+       "/hazards/poses",
+       [
+        [
+         -1.0,
+         0.0
+        ],
+        [
+         -1.0,
+         1.5
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "label": "restarted spawner, earlier session models present",
+     "note": "",
+     "requested": [
+      "fire",
+      3.0,
+      3.0
+     ],
+     "outcome": [
+      "inhibited"
+     ],
+     "elapsed_s": 0.004,
+     "observed_hazard_models": {
+      "fire_hazard_001": [
+       452,
+       -1.0,
+       0.0
+      ],
+      "fire_hazard_002": [
+       459,
+       -1.0,
+       1.5
+      ],
+      "box_hazard_001": [
+       455,
+       2.003,
+       -3.0
+      ]
+     },
+     "spawner": {
+      "fire_count": 0,
+      "box_count": 0,
+      "fire_hazards": [],
+      "box_hazards": [],
+      "owned": [],
+      "pending": null,
+      "inhibited": "world warehouse_a already contains box_hazard_001, fire_hazard_001, fire_hazard_002, not created by this spawner session; start a fresh world and spawner (full relaunch)",
+      "timers": 0
+     },
+     "topic_messages": []
+    },
+    {
+     "label": "spawn while paused",
+     "note": "",
+     "requested": [
+      "box",
+      -5.5,
+      3.0
+     ],
+     "outcome": [
+      "created"
+     ],
+     "elapsed_s": 0.017,
+     "observed_hazard_models": {
+      "fire_hazard_001": [
+       452,
+       -1.0,
+       0.0
+      ],
+      "box_hazard_001": [
+       455,
+       2.007,
+       -3.0
+      ],
+      "box_hazard_002": [
+       462,
+       -5.5,
+       3.0
+      ],
+      "fire_hazard_002": [
+       459,
+       -1.0,
+       1.5
+      ]
+     },
+     "spawner": {
+      "fire_count": 2,
+      "box_count": 2,
+      "fire_hazards": [
+       [
+        -1.0,
+        0.0
+       ],
+       [
+        -1.0,
+        1.5
+       ]
+      ],
+      "box_hazards": [
+       [
+        2.0,
+        -3.0
+       ],
+       [
+        -5.5,
+        3.0
+       ]
+      ],
+      "owned": [
+       "box_hazard_001",
+       "box_hazard_002",
+       "fire_hazard_001",
+       "fire_hazard_002"
+      ],
+      "pending": null,
+      "inhibited": null,
+      "timers": 1
+     },
+     "topic_messages": [
+      [
+       "/boxes/poses",
+       [
+        [
+         2.0,
+         -3.0
+        ],
+        [
+         -5.5,
+         3.0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "label": "lost reply, server resumed at 8 s (injected stall)",
+     "note": "create timeout 6 s, budget 15 s",
+     "requested": [
+      "fire",
+      4.0,
+      -1.0
+     ],
+     "outcome": [
+      "created"
+     ],
+     "elapsed_s": 8.261,
+     "observed_hazard_models": {
+      "fire_hazard_002": [
+       459,
+       -1.0,
+       1.5
+      ],
+      "fire_hazard_001": [
+       452,
+       -1.0,
+       0.0
+      ],
+      "box_hazard_002": [
+       462,
+       -5.5,
+       3.0
+      ],
+      "box_hazard_001": [
+       455,
+       2.009,
+       -2.999
+      ],
+      "fire_hazard_003": [
+       466,
+       4.0,
+       -1.0
+      ]
+     },
+     "spawner": {
+      "fire_count": 3,
+      "box_count": 2,
+      "fire_hazards": [
+       [
+        -1.0,
+        0.0
+       ],
+       [
+        -1.0,
+        1.5
+       ],
+       [
+        4.0,
+        -1.0
+       ]
+      ],
+      "box_hazards": [
+       [
+        2.0,
+        -3.0
+       ],
+       [
+        -5.5,
+        3.0
+       ]
+      ],
+      "owned": [
+       "box_hazard_001",
+       "box_hazard_002",
+       "fire_hazard_001",
+       "fire_hazard_002",
+       "fire_hazard_003"
+      ],
+      "pending": null,
+      "inhibited": null,
+      "timers": 1
+     },
+     "topic_messages": [
+      [
+       "/hazards/poses",
+       [
+        [
+         -1.0,
+         0.0
+        ],
+        [
+         -1.0,
+         1.5
+        ],
+        [
+         4.0,
+         -1.0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "label": "lost reply, server resumed at 20 s (injected stall)",
+     "note": "beyond the 15 s budget",
+     "requested": [
+      "box",
+      5.0,
+      2.0
+     ],
+     "outcome": [
+      "inhibited"
+     ],
+     "elapsed_s": 15.002,
+     "observed_hazard_models": null,
+     "spawner": {
+      "fire_count": 3,
+      "box_count": 2,
+      "fire_hazards": [
+       [
+        -1.0,
+        0.0
+       ],
+       [
+        -1.0,
+        1.5
+       ],
+       [
+        4.0,
+        -1.0
+       ]
+      ],
+      "box_hazards": [
+       [
+        2.0,
+        -3.0
+       ],
+       [
+        -5.5,
+        3.0
+       ]
+      ],
+      "owned": [
+       "box_hazard_001",
+       "box_hazard_002",
+       "fire_hazard_001",
+       "fire_hazard_002",
+       "fire_hazard_003"
+      ],
+      "pending": [
+       "warehouse_a",
+       "box",
+       "box_hazard_003",
+       5.0,
+       2.0
+      ],
+      "inhibited": "outcome of creating box_hazard_003 at x=5.00, y=2.00 in world warehouse_a is unknown (world listing unavailable when the 15 s budget ended; the request may still execute); start a fresh world and spawner (full relaunch)",
+      "timers": 0
+     },
+     "topic_messages": []
+    },
+    {
+     "label": "attempt after inhibition",
+     "note": "",
+     "requested": [
+      "fire",
+      0.0,
+      -3.0
+     ],
+     "outcome": [],
+     "elapsed_s": 0.0,
+     "observed_hazard_models": {
+      "fire_hazard_003": [
+       466,
+       4.0,
+       -1.0
+      ],
+      "box_hazard_003": [
+       469,
+       4.992,
+       2.0
+      ],
+      "box_hazard_001": [
+       455,
+       2.073,
+       -2.955
+      ],
+      "box_hazard_002": [
+       462,
+       -5.5,
+       3.0
+      ],
+      "fire_hazard_001": [
+       452,
+       -1.0,
+       0.0
+      ],
+      "fire_hazard_002": [
+       459,
+       -1.0,
+       1.5
+      ]
+     },
+     "spawner": {
+      "fire_count": 3,
+      "box_count": 2,
+      "fire_hazards": [
+       [
+        -1.0,
+        0.0
+       ],
+       [
+        -1.0,
+        1.5
+       ],
+       [
+        4.0,
+        -1.0
+       ]
+      ],
+      "box_hazards": [
+       [
+        2.0,
+        -3.0
+       ],
+       [
+        -5.5,
+        3.0
+       ]
+      ],
+      "owned": [
+       "box_hazard_001",
+       "box_hazard_002",
+       "fire_hazard_001",
+       "fire_hazard_002",
+       "fire_hazard_003"
+      ],
+      "pending": [
+       "warehouse_a",
+       "box",
+       "box_hazard_003",
+       5.0,
+       2.0
+      ],
+      "inhibited": "outcome of creating box_hazard_003 at x=5.00, y=2.00 in world warehouse_a is unknown (world listing unavailable when the 15 s budget ended; the request may still execute); start a fresh world and spawner (full relaunch)",
+      "timers": 0
+     },
+     "topic_messages": []
+    }
+   ],
+   "duplicate_probe": {
+    "blocking_reply": false,
+    "after_blocking": [
+     452,
+     -1.0,
+     0.0
+    ],
+    "async_reply": true,
+    "after_async": [
+     452,
+     -1.0,
+     0.0
+    ],
+    "cli_rc": 0,
+    "cli_output": "[INFO] [1795561748.280830227] [ros_gz_sim]: Entity creation successful.",
+    "after_cli": [
+     452,
+     -1.0,
+     0.0
+    ],
+    "before": [
+     452,
+     -1.0,
+     0.0
+    ],
+    "hazard_models": [
+     "box_hazard_001",
+     "fire_hazard_001",
+     "fire_hazard_002"
+    ]
+   },
+   "paused_sim_time_before_after": [
+    15.15,
+    15.15
+   ],
+   "after_server_resumed_at_20s": {
+    "observed_hazard_models": {
+     "box_hazard_003": [
+      469,
+      4.993,
+      2.0
+     ],
+     "box_hazard_002": [
+      462,
+      -5.5,
+      3.0
+     ],
+     "box_hazard_001": [
+      455,
+      2.072,
+      -2.955
+     ],
+     "fire_hazard_003": [
+      466,
+      4.0,
+      -1.0
+     ],
+     "fire_hazard_002": [
+      459,
+      -1.0,
+      1.5
+     ],
+     "fire_hazard_001": [
+      452,
+      -1.0,
+      0.0
+     ]
+    },
+    "spawner": {
+     "fire_count": 3,
+     "box_count": 2,
+     "fire_hazards": [
+      [
+       -1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       1.5
+      ],
+      [
+       4.0,
+       -1.0
+      ]
+     ],
+     "box_hazards": [
+      [
+       2.0,
+       -3.0
+      ],
+      [
+       -5.5,
+       3.0
+      ]
+     ],
+     "owned": [
+      "box_hazard_001",
+      "box_hazard_002",
+      "fire_hazard_001",
+      "fire_hazard_002",
+      "fire_hazard_003"
+     ],
+     "pending": [
+      "warehouse_a",
+      "box",
+      "box_hazard_003",
+      5.0,
+      2.0
+     ],
+     "inhibited": "outcome of creating box_hazard_003 at x=5.00, y=2.00 in world warehouse_a is unknown (world listing unavailable when the 15 s budget ended; the request may still execute); start a fresh world and spawner (full relaunch)",
+     "timers": 0
+    }
+   }
+  },
+  "b": {
+   "steps": [
+    {
+     "label": "order box",
+     "note": "",
+     "requested": [
+      "box",
+      2.0,
+      -3.0
+     ],
+     "outcome": [
+      "created"
+     ],
+     "elapsed_s": 0.076,
+     "observed_hazard_models": {
+      "box_hazard_001": [
+       452,
+       2.001,
+       -3.0
+      ]
+     },
+     "spawner": {
+      "fire_count": 0,
+      "box_count": 1,
+      "fire_hazards": [],
+      "box_hazards": [
+       [
+        2.0,
+        -3.0
+       ]
+      ],
+      "owned": [
+       "box_hazard_001"
+      ],
+      "pending": null,
+      "inhibited": null,
+      "timers": 1
+     },
+     "topic_messages": [
+      [
+       "/boxes/poses",
+       [
+        [
+         2.0,
+         -3.0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "label": "server stalled before submission (injected)",
+     "note": "",
+     "requested": [
+      "fire",
+      0.0,
+      3.0
+     ],
+     "outcome": [
+      "not_submitted"
+     ],
+     "elapsed_s": 0.002,
+     "observed_hazard_models": null,
+     "spawner": {
+      "fire_count": 0,
+      "box_count": 1,
+      "fire_hazards": [],
+      "box_hazards": [
+       [
+        2.0,
+        -3.0
+       ]
+      ],
+      "owned": [
+       "box_hazard_001"
+      ],
+      "pending": null,
+      "inhibited": null,
+      "timers": 1
+     },
+     "topic_messages": []
+    },
+    {
+     "label": "order fire (after recoverable failure)",
+     "note": "",
+     "requested": [
+      "fire",
+      -1.0,
+      0.0
+     ],
+     "outcome": [
+      "created"
+     ],
+     "elapsed_s": 0.031,
+     "observed_hazard_models": {
+      "box_hazard_001": [
+       452,
+       2.003,
+       -3.0
+      ],
+      "fire_hazard_001": [
+       456,
+       -1.0,
+       0.0
+      ]
+     },
+     "spawner": {
+      "fire_count": 1,
+      "box_count": 1,
+      "fire_hazards": [
+       [
+        -1.0,
+        0.0
+       ]
+      ],
+      "box_hazards": [
+       [
+        2.0,
+        -3.0
+       ]
+      ],
+      "owned": [
+       "box_hazard_001",
+       "fire_hazard_001"
+      ],
+      "pending": null,
+      "inhibited": null,
+      "timers": 1
+     },
+     "topic_messages": [
+      [
+       "/hazards/poses",
+       [
+        [
+         -1.0,
+         0.0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "label": "order box",
+     "note": "",
+     "requested": [
+      "box",
+      -2.0,
+      -3.0
+     ],
+     "outcome": [
+      "created"
+     ],
+     "elapsed_s": 0.027,
+     "observed_hazard_models": {
+      "box_hazard_002": [
+       459,
+       -2.0,
+       -3.0
+      ],
+      "box_hazard_001": [
+       452,
+       2.005,
+       -3.0
+      ],
+      "fire_hazard_001": [
+       456,
+       -1.0,
+       0.0
+      ]
+     },
+     "spawner": {
+      "fire_count": 1,
+      "box_count": 2,
+      "fire_hazards": [
+       [
+        -1.0,
+        0.0
+       ]
+      ],
+      "box_hazards": [
+       [
+        2.0,
+        -3.0
+       ],
+       [
+        -2.0,
+        -3.0
+       ]
+      ],
+      "owned": [
+       "box_hazard_001",
+       "box_hazard_002",
+       "fire_hazard_001"
+      ],
+      "pending": null,
+      "inhibited": null,
+      "timers": 1
+     },
+     "topic_messages": [
+      [
+       "/boxes/poses",
+       [
+        [
+         2.0,
+         -3.0
+        ],
+        [
+         -2.0,
+         -3.0
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  "c": {
+   "steps": [
+    {
+     "label": "warehouse_a spawner, warehouse_b running",
+     "note": "",
+     "requested": [
+      "fire",
+      1.0,
+      2.0
+     ],
+     "outcome": [
+      "not_submitted"
+     ],
+     "elapsed_s": 0.002,
+     "observed_hazard_models": null,
+     "spawner": {
+      "fire_count": 0,
+      "box_count": 0,
+      "fire_hazards": [],
+      "box_hazards": [],
+      "owned": [],
+      "pending": null,
+      "inhibited": null,
+      "timers": 1
+     },
+     "topic_messages": []
+    }
+   ],
+   "launched_spawner_world_b": [
+    "Random hazard spawning stopped: random hazard spawning is disabled for world 'warehouse_b.sdf': its spawn area is not validated (supported: warehouse_a.sdf)",
+    "process has finished cleanly "
+   ]
+  },
+  "d": {
+   "steps": [],
+   "shutdown_during_attempt": {
+    "submitted_before_sigint": true,
+    "child_processes_of_spawner": [],
+    "exit_code": 0,
+    "exit_after_sigint_s": 5.593,
+    "output_tail": [
+     "[INFO] [hazard_spawner]: Hazard spawner started (world warehouse_a)",
+     "[INFO] [hazard_spawner]: Hazard will spawn in 120 seconds",
+     "[INFO] [hazard_spawner]: Spawning box_hazard_001 at x=3.00, y=3.00",
+     "interrupted ('warehouse_a', 'box', 'box_hazard_001', 3.0, 3.0)"
+    ],
+    "topic_messages_during": [],
+    "models_after_resume": {
+     "box_hazard_001": [
+      452,
+      2.998,
+      3.0
+     ]
+    }
+   }
+  },
+  "e": {
+   "steps": [],
+   "natural_schedule_300s": {
+    "spawner_child_processes_seen": [],
+    "temporary_sdf_files_before_after": [
+     0,
+     0
+    ],
+    "observed_hazard_models_at_end": {
+     "box_hazard_002": [
+      459,
+      -4.6,
+      -2.241
+     ],
+     "box_hazard_003": [
+      466,
+      1.31,
+      3.604
+     ],
+     "fire_hazard_001": [
+      452,
+      -5.638,
+      -3.46
+     ],
+     "fire_hazard_002": [
+      463,
+      3.229,
+      -3.977
+     ],
+     "box_hazard_004": [
+      470,
+      -0.915,
+      1.664
+     ],
+     "fire_hazard_003": [
+      474,
+      4.893,
+      0.683
+     ],
+     "box_hazard_001": [
+      455,
+      -5.717,
+      -0.789
+     ]
+    },
+    "topic_messages": [
+     [
+      "/hazards/poses",
+      [
+       [
+        -5.637797861868648,
+        -3.460104833174376
+       ]
+      ]
+     ],
+     [
+      "/boxes/poses",
+      [
+       [
+        -5.717054263059057,
+        -0.789303240938116
+       ]
+      ]
+     ],
+     [
+      "/boxes/poses",
+      [
+       [
+        -5.717054263059057,
+        -0.789303240938116
+       ],
+       [
+        -4.7070283246384985,
+        -2.238719981724741
+       ]
+      ]
+     ],
+     [
+      "/hazards/poses",
+      [
+       [
+        -5.637797861868648,
+        -3.460104833174376
+       ],
+       [
+        3.2287593129998235,
+        -3.9766994632568373
+       ]
+      ]
+     ],
+     [
+      "/boxes/poses",
+      [
+       [
+        -5.717054263059057,
+        -0.789303240938116
+       ],
+       [
+        -4.7070283246384985,
+        -2.238719981724741
+       ],
+       [
+        1.310279863992701,
+        3.604334407003016
+       ]
+      ]
+     ],
+     [
+      "/boxes/poses",
+      [
+       [
+        -5.717054263059057,
+        -0.789303240938116
+       ],
+       [
+        -4.7070283246384985,
+        -2.238719981724741
+       ],
+       [
+        1.310279863992701,
+        3.604334407003016
+       ],
+       [
+        -0.915377016199848,
+        1.664472855683079
+       ]
+      ]
+     ],
+     [
+      "/hazards/poses",
+      [
+       [
+        -5.637797861868648,
+        -3.460104833174376
+       ],
+       [
+        3.2287593129998235,
+        -3.9766994632568373
+       ],
+       [
+        4.8927910141651,
+        0.6833686186645229
+       ]
+      ]
+     ]
+    ],
+    "spawner_log": [
+     "Hazard will spawn in 55 seconds",
+     "Create fire_hazard_001: created after 0.198 s",
+     "Create box_hazard_001: created after 0.022 s",
+     "Create box_hazard_002: created after 0.019 s",
+     "Create fire_hazard_002: created after 0.020 s",
+     "Create box_hazard_003: created after 0.021 s",
+     "Create box_hazard_004: created after 0.034 s",
+     "Create fire_hazard_003: created after 0.021 s"
+    ],
+    "spawner_exit": [
+     "process has finished cleanly "
+    ]
+   }
+  }
+ }
+}

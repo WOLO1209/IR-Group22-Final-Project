@@ -5,6 +5,12 @@ Build the workspace first, then:
     ros2 launch warehouse_sim warehouse_robot.launch.py
     ros2 launch warehouse_sim warehouse_robot.launch.py x:=-5.0 y:=-1.0 yaw:=1.57
 
+Controlled experiments (defaults keep the normal behaviour):
+    gz_flags:='-s --headless-rendering'  extra gz sim flags, e.g. no GUI
+    random_hazards:=false                do not start the random hazard_spawner
+    hazard_discovery:=false              no simulated discovery feedback to the heat manager
+    thermal_threshold:=180               historical detector threshold (default 155)
+
 All files are found through the installed package share directory, so it
 works on any machine (Jazzy/Harmonic or Lyrical/Jetty) without editing.
 """
@@ -14,9 +20,11 @@ from ament_index_python.packages import get_package_prefix, get_package_share_di
 
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, SetEnvironmentVariable
+from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import EnvironmentVariable, LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
 
 
 def static_tf(child, x, y, z):
@@ -36,7 +44,7 @@ def generate_launch_description():
     robot_sdf = os.path.join(pkg_share, 'models', 'warehouse_robot', 'model.sdf')
     plugin_prefix = get_package_prefix('warehouse_hazards')
     plugin_dir = os.path.join(plugin_prefix, 'lib')
-    
+
     # Which world to load and where the robot starts
     args = [
         DeclareLaunchArgument('world', default_value='warehouse_a.sdf',
@@ -44,6 +52,14 @@ def generate_launch_description():
         DeclareLaunchArgument('x', default_value='-4.0'),
         DeclareLaunchArgument('y', default_value='0.0'),
         DeclareLaunchArgument('yaw', default_value='0.0'),
+        DeclareLaunchArgument('gz_flags', default_value='',
+                              description='Extra gz sim flags, e.g. -s --headless-rendering'),
+        DeclareLaunchArgument('random_hazards', default_value='true',
+                              description='Start the random fire/box hazard_spawner'),
+        DeclareLaunchArgument('hazard_discovery', default_value='true',
+                              description='Start the simulation-only hazard_discovery node'),
+        DeclareLaunchArgument('thermal_threshold', default_value='155',
+                              description='fire_detection hot pixel: raw intensity > this'),
         SetEnvironmentVariable('GZ_SIM_SYSTEM_PLUGIN_PATH',
                                [plugin_dir, ':', EnvironmentVariable(
                                    'GZ_SIM_SYSTEM_PLUGIN_PATH', default_value='')]),
@@ -53,7 +69,7 @@ def generate_launch_description():
     gz_sim = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(
             get_package_share_directory('ros_gz_sim'), 'launch', 'gz_sim.launch.py')),
-        launch_arguments={'gz_args': ['-r ', world]}.items(),
+        launch_arguments={'gz_args': ['-r ', LaunchConfiguration('gz_flags'), ' ', world]}.items(),
     )
 
     # Put the robot into the running world
@@ -87,17 +103,24 @@ def generate_launch_description():
         parameters=[{'use_sim_time': True}],
         output='screen',
     )
-    
+
     hazard_spawner = Node(
         package='warehouse_sim',
         executable='hazard_spawner',
-        output='screen'
+        # Spawning is validated for warehouse_a only; other worlds disable it.
+        parameters=[{'world': LaunchConfiguration('world')}],
+        output='screen',
+        condition=IfCondition(LaunchConfiguration('random_hazards')),
     )
-    
+
     fire_detection = Node(
         package='warehouse_sim',
         executable='fire_detection',
-        parameters=[{'use_sim_time': True}],
+        parameters=[{
+            'use_sim_time': True,
+            'hot_pixel_threshold': ParameterValue(
+                LaunchConfiguration('thermal_threshold'), value_type=int),
+        }],
         output='screen',
     )
 
@@ -105,8 +128,15 @@ def generate_launch_description():
     hazard_discovery = Node(
         package='warehouse_sim',
         executable='hazard_discovery',
-        parameters=[{'use_sim_time': True}],
+        # /odom starts at the spawn pose; discovery needs it to compare with world poses.
+        parameters=[{
+            'use_sim_time': True,
+            'robot_spawn_x': ParameterValue(LaunchConfiguration('x'), value_type=float),
+            'robot_spawn_y': ParameterValue(LaunchConfiguration('y'), value_type=float),
+            'robot_spawn_yaw': ParameterValue(LaunchConfiguration('yaw'), value_type=float),
+        }],
         output='screen',
+        condition=IfCondition(LaunchConfiguration('hazard_discovery')),
     )
 
     # Camera rays in base_link from thermal observations, CameraInfo and TF.

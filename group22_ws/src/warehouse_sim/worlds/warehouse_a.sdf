@@ -8,8 +8,9 @@
     <!-- Needed for the robot's lidar and cameras to produce data -->
     <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
       <render_engine>ogre2</render_engine>
-    <plugin filename="hazard_heat_manager" name="warehouse_sim::HazardHeatManager"/>
     </plugin>
+    <!-- World-level system: nested inside another <plugin> it is never loaded. -->
+    <plugin filename="hazard_heat_manager" name="warehouse_sim::HazardHeatManager"/>
 
     <light type="directional" name="sun">
       <cast_shadows>true</cast_shadows>

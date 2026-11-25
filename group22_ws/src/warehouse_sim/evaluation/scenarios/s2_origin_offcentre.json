@@ -1,0 +1,5 @@
+{"robot": [0.0, 0.0, 0.0], "steps": [
+ {"do": "spawn", "name": "fire_hazard_001", "K": 573.15, "x": 0.95, "y": 0.24},
+ {"do": "spawn", "name": "fire_hazard_002", "K": 423.15, "x": 0.95, "y": -0.32},
+ {"do": "wait", "sec": 8, "tag": "hot_left_cold_decoy_right"}
+]}

@@ -296,3 +296,168 @@ def test_detector_does_not_use_simulator_ground_truth(ros_context):
         assert publishers == {'/thermal/observations'}
     finally:
         detector.destroy_node()
+
+
+# The detection threshold is one read-only startup parameter; the observation
+# metadata carries the threshold actually used, and 180 remains reproducible.
+def _detector_with_args(args):
+    import rclpy
+    from warehouse_sim.fire_detection import FireDetection
+
+    rclpy.init(args=['--ros-args', *args], domain_id=DDS_TEST_DOMAIN_ID)
+    try:
+        return FireDetection()
+    except BaseException:
+        rclpy.try_shutdown()
+        raise
+
+
+@requires_ros
+@pytest.mark.parametrize('args, expected', [
+    ([], None),  # node default
+    (['-p', 'hot_pixel_threshold:=180'], 180),
+    (['-p', 'hot_pixel_threshold:=150'], 150),
+    (['-p', 'hot_pixel_threshold:=0'], 0),  # endpoints of the accepted range
+    (['-p', 'hot_pixel_threshold:=254'], 254),
+])
+def test_threshold_parameter_sets_the_effective_threshold(monkeypatch, args, expected):
+    import rclpy
+    from warehouse_sim import fire_detection
+
+    monkeypatch.setenv('ROS_AUTOMATIC_DISCOVERY_RANGE', 'LOCALHOST')
+    if expected is None:
+        expected = fire_detection.DEFAULT_HOT_PIXEL_THRESHOLD
+    detector = _detector_with_args(args)
+    try:
+        image = COLD.copy()
+        image[2:5, 3:7] = 158  # rendered 200 C source (473.15 K / 3 K per level)
+        observation = detector.process_thermal_image(image, 1, 'thermal_link')
+        assert detector.hot_pixel_threshold == expected
+        assert detector.get_parameter('hot_pixel_threshold').value == expected
+        assert observation.extraction.threshold == expected
+        assert observation.extraction.hot_pixel_count == int((image > expected).sum())
+        assert observation.extraction.min_area_px == 1  # unchanged extraction settings
+    finally:
+        detector.destroy_node()
+        rclpy.try_shutdown()
+
+
+@requires_ros
+@pytest.mark.parametrize('value, error', [
+    ('255', 'range'),
+    ('-1', 'range'),
+    ('true', 'type'),  # bool
+    ('180.0', 'type'),  # double
+    ('abc', 'type'),  # malformed: parsed as a string
+])
+def test_invalid_threshold_parameter_stops_the_detector(monkeypatch, value, error):
+    import rclpy
+    from rclpy.exceptions import InvalidParameterTypeException
+
+    monkeypatch.setenv('ROS_AUTOMATIC_DISCOVERY_RANGE', 'LOCALHOST')
+    expected = ValueError if error == 'range' else InvalidParameterTypeException
+    try:
+        with pytest.raises(expected, match='hot_pixel_threshold'):
+            _detector_with_args(['-p', f'hot_pixel_threshold:={value}'])
+    finally:
+        rclpy.try_shutdown()
+
+
+@requires_ros
+@pytest.mark.parametrize('args, effective, requested', [
+    ([], 155, 180),
+    (['-p', 'hot_pixel_threshold:=180'], 180, 155),
+])
+def test_threshold_is_read_only_for_other_ros_clients(monkeypatch, args, effective, requested):
+    # R5 accepted set_parameters(180), reported 180 and kept extracting at 155.
+    # A separate ROS client now sees the change rejected, and introspection,
+    # extraction and the next published observation agree.
+    import rclpy
+    from cv_bridge import CvBridge
+    from hazard_interfaces.msg import ThermalFrameObservation as ThermalFrameObservationMsg
+    from rcl_interfaces.msg import Parameter, ParameterType, ParameterValue
+    from rcl_interfaces.srv import (
+        DescribeParameters, GetParameters, SetParameters, SetParametersAtomically)
+    from rclpy.executors import SingleThreadedExecutor
+    from rclpy.qos import DurabilityPolicy, HistoryPolicy, QoSProfile, ReliabilityPolicy
+    from sensor_msgs.msg import Image
+    from warehouse_sim import fire_detection
+
+    monkeypatch.setenv('ROS_AUTOMATIC_DISCOVERY_RANGE', 'LOCALHOST')
+    extractions = []
+    real_extract = fire_detection.extract_thermal_regions
+
+    def counting_extract(*a, **kw):
+        extractions.append(kw.get('threshold'))
+        return real_extract(*a, **kw)
+
+    monkeypatch.setattr(fire_detection, 'extract_thermal_regions', counting_extract)
+    detector = _detector_with_args(args)
+    client = rclpy.create_node('r5_1_parameter_client')
+    executor = SingleThreadedExecutor()
+    try:
+        executor.add_node(detector)
+        executor.add_node(client)
+
+        def call(srv_type, name, request):
+            service = client.create_client(srv_type, f'/fire_detection/{name}')
+            assert _spin_until(executor, service.service_is_ready, DISCOVERY_TIMEOUT_SEC), name
+            future = service.call_async(request)
+            assert _spin_until(executor, future.done, DELIVERY_TIMEOUT_SEC), name
+            return future.result()
+
+        change = Parameter(name='hot_pixel_threshold', value=ParameterValue(
+            type=ParameterType.PARAMETER_INTEGER, integer_value=requested))
+        ordinary = call(SetParameters, 'set_parameters',
+                        SetParameters.Request(parameters=[change]))
+        atomic = call(SetParametersAtomically, 'set_parameters_atomically',
+                      SetParametersAtomically.Request(parameters=[change]))
+        described = call(DescribeParameters, 'describe_parameters',
+                         DescribeParameters.Request(names=['hot_pixel_threshold']))
+        got = call(GetParameters, 'get_parameters',
+                   GetParameters.Request(names=['hot_pixel_threshold']))
+
+        assert not ordinary.results[0].successful
+        assert 'read-only' in ordinary.results[0].reason
+        assert not atomic.result.successful
+        descriptor = described.descriptors[0]
+        assert descriptor.read_only and descriptor.type == ParameterType.PARAMETER_INTEGER
+        assert got.values[0].type == ParameterType.PARAMETER_INTEGER
+        assert got.values[0].integer_value == effective
+        assert detector.hot_pixel_threshold == effective
+
+        received = []
+        client.create_subscription(
+            ThermalFrameObservationMsg, '/thermal/observations', received.append,
+            QoSProfile(reliability=ReliabilityPolicy.RELIABLE,
+                       durability=DurabilityPolicy.VOLATILE,
+                       history=HistoryPolicy.KEEP_LAST, depth=10))
+        publisher = client.create_publisher(Image, '/thermal/image_raw', 10)
+        assert _spin_until(executor, lambda: publisher.get_subscription_count() > 0
+                           and detector.observation_publisher.get_subscription_count() > 0,
+                           DISCOVERY_TIMEOUT_SEC)
+        level_158, at_threshold = COLD.copy(), COLD.copy()
+        level_158[2:5, 3:7] = 158  # hot at 155, not at 180
+        at_threshold[2:5, 3:7] = effective  # equal is not hot: strict '>'
+        images = [level_158, at_threshold, COLD]
+        bridge = CvBridge()
+        for index, image in enumerate(images):
+            message = bridge.cv2_to_imgmsg(image, encoding='mono8')
+            message.header.stamp.sec, message.header.frame_id = index + 1, 'thermal_link'
+            publisher.publish(message)
+        assert _spin_until(executor, lambda: len(received) == len(images),
+                           DELIVERY_TIMEOUT_SEC)
+        _drain(executor, DRAIN_SEC)
+        assert [m.header.stamp.sec for m in received] == [1, 2, 3]
+        assert {m.threshold for m in received} == {effective}
+        assert extractions == [effective] * len(images)  # one extraction per image
+        first, equal, cold = received
+        assert first.hot_pixel_count == (12 if 158 > effective else 0)
+        assert len(first.regions) == (1 if 158 > effective else 0)
+        assert (equal.hot_pixel_count, len(equal.regions)) == (0, 0)
+        assert (cold.hot_pixel_count, len(cold.regions)) == (0, 0)  # valid empty frame
+    finally:
+        executor.shutdown()
+        client.destroy_node()
+        detector.destroy_node()
+        rclpy.try_shutdown()

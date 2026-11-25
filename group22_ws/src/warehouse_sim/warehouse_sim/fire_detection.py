@@ -4,6 +4,7 @@ from hazard_perception.thermal_regions import (
     extract_thermal_regions,
     ThermalFrameObservation,
 )
+from rcl_interfaces.msg import ParameterDescriptor
 import rclpy
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, HistoryPolicy, QoSProfile, ReliabilityPolicy
@@ -18,6 +19,16 @@ from warehouse_sim.thermal_observation_ros import (
 HOT_PIXEL_THRESHOLD = 180  # a pixel is hot if its intensity is strictly greater
 MIN_HOT_PIXELS = 50  # warn when the whole-image hot-pixel count exceeds this
 
+# Startup parameter 'hot_pixel_threshold' (read-only: set only by a startup
+# override; strict '>' on raw 8-bit intensity). HOT_PIXEL_THRESHOLD above
+# remains the historical value; set the parameter to 180 to reproduce the
+# original detector.
+# Default 155 (R5): in this robot's simulated L8 camera (3 K per level) a level
+# > 155 means >= 193.4 C, so 200 C sources (level 158) are detected before the
+# 250 C ignition, while 180 needs >= 268.4 C. Validated only in simulation, where
+# the background is a uniform ambient 96; re-validate for any real camera.
+DEFAULT_HOT_PIXEL_THRESHOLD = 155
+
 # Structured observations: relative name, so it resolves to /thermal/observations
 # in the root namespace and can be remapped.
 OBSERVATION_TOPIC = 'thermal/observations'
@@ -31,6 +42,7 @@ class FireDetection(Node):
         super().__init__('fire_detection')
 
         self.bridge = CvBridge()
+        self.hot_pixel_threshold = self._threshold_parameter()
 
         self.observation_publisher = self.create_publisher(
             ThermalFrameObservationMsg,
@@ -50,7 +62,24 @@ class FireDetection(Node):
             10,
         )
 
-        self.get_logger().info('Fire detection node started')
+        self.get_logger().info(
+            f'Fire detection node started (hot pixel: intensity > {self.hot_pixel_threshold})')
+
+    def _threshold_parameter(self) -> int:
+        # Read-only (R5.1): ROS rejects any later set request, so introspection
+        # always reports the value extraction uses. Type is fixed to integer
+        # by the default; the override is checked by ROS before this runs.
+        value = self.declare_parameter(
+            'hot_pixel_threshold', DEFAULT_HOT_PIXEL_THRESHOLD,
+            ParameterDescriptor(
+                description='Hot pixel: raw 8-bit intensity strictly greater than this '
+                            '(integer 0-254, startup only)',
+                read_only=True)).value
+        # Validated once at startup (the extractor's range for uint8 images),
+        # so a bad setting stops the node instead of dropping every frame.
+        if type(value) is not int or not 0 <= value <= 254:
+            raise ValueError(f'hot_pixel_threshold must be an int in [0, 254], got {value!r}')
+        return value
 
     def image_callback(self, msg: Image) -> ThermalFrameObservation | None:
         # Returns the published observation, or None if nothing was published.
@@ -117,7 +146,7 @@ class FireDetection(Node):
         source_frame_id: str | None,
     ) -> ThermalFrameObservation:
 
-        extraction = extract_thermal_regions(image, threshold=HOT_PIXEL_THRESHOLD)
+        extraction = extract_thermal_regions(image, threshold=self.hot_pixel_threshold)
 
         hot_pixels = extraction.hot_pixel_count
 
