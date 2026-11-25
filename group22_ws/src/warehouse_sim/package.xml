@@ -28,6 +28,8 @@
   <exec_depend>gz_transport_vendor</exec_depend>
   <exec_depend>nav_msgs</exec_depend>
   <exec_depend>std_msgs</exec_depend>
+  <exec_depend>vision_msgs</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
   <exec_depend>warehouse_hazards</exec_depend>
 
   <test_depend>ament_copyright</test_depend>

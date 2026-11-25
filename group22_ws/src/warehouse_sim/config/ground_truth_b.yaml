@@ -1,0 +1,144 @@
+# Ground-truth static obstacles of warehouse_b, taken from the <collision> blocks in worlds/warehouse_b.sdf.
+# Frame: Gazebo world frame (origin at the warehouse centre, x east, y north), metres / radians.
+# x, y: axis-aligned footprint on the floor [min, max]. height: top of the obstacle.
+# Fires and boxes are spawned at random at run time and are not listed here (see /hazards/poses, /boxes/poses).
+world: warehouse_b
+frame_id: world
+interior:
+  x: [-7, 7]
+  y: [-5, 5]
+default_start: {x: -4, y: 0, yaw: 0}
+# Free start poses (checked: robot radius 0.2 m clear of every obstacle).
+start_poses:
+  - {x: -4, y: 0, yaw: 0}
+  - {x: -2, y: -2, yaw: 0}
+  - {x: 5, y: 1.2, yaw: 3.1416}
+  - {x: 4.5, y: 3.75, yaw: 0}
+  - {x: 5, y: -3.9, yaw: 3.1416}
+obstacles:
+  - name: wall_north
+    type: wall
+    center: [0, 5.1]
+    x: [-7, 7]
+    y: [5, 5.2]
+    height: 2
+  - name: wall_south
+    type: wall
+    center: [0, -5.1]
+    x: [-7, 7]
+    y: [-5.2, -5]
+    height: 2
+  - name: wall_east
+    type: wall
+    center: [7.1, 0]
+    x: [7, 7.2]
+    y: [-5.2, 5.2]
+    height: 2
+  - name: wall_west
+    type: wall
+    center: [-7.1, 0]
+    x: [-7.2, -7]
+    y: [-5.2, 5.2]
+    height: 2
+  - name: partition_west
+    type: wall
+    center: [-5.875, 0]
+    x: [-7, -4.75]
+    y: [-0.1, 0.1]
+    height: 2
+  - name: partition_mid
+    type: wall
+    center: [-0.125, 0]
+    x: [-3.25, 3]
+    y: [-0.1, 0.1]
+    height: 2
+  - name: partition_east
+    type: wall
+    center: [5.5, 0]
+    x: [4, 7]
+    y: [-0.1, 0.1]
+    height: 2
+  - name: office_wall_south
+    type: wall
+    center: [5, 2.5]
+    x: [3, 7]
+    y: [2.4, 2.6]
+    height: 2
+  - name: office_wall_west_a
+    type: wall
+    center: [3, 3]
+    x: [2.9, 3.1]
+    y: [2.5, 3.5]
+    height: 2
+  - name: office_wall_west_b
+    type: wall
+    center: [3, 4.75]
+    x: [2.9, 3.1]
+    y: [4.5, 5]
+    height: 2
+  - name: rack_n1
+    type: rack
+    center: [-3.5, 1.6]
+    x: [-6, -1]
+    y: [1.3, 1.9]
+    height: 1.8
+  - name: rack_n2
+    type: rack
+    center: [-3.5, 3.2]
+    x: [-6, -1]
+    y: [2.9, 3.5]
+    height: 1.8
+  - name: pillar_1
+    type: pillar
+    center: [1, 1.5]
+    x: [0.8, 1.2]
+    y: [1.3, 1.7]
+    height: 2
+  - name: pillar_2
+    type: pillar
+    center: [1, 3.5]
+    x: [0.8, 1.2]
+    y: [3.3, 3.7]
+    height: 2
+  - name: rack_office
+    type: rack
+    center: [6.5, 3.75]
+    x: [6.2, 6.8]
+    y: [2.75, 4.75]
+    height: 1.8
+  - name: rack_s1
+    type: rack
+    center: [3.3, -2.5]
+    x: [0.3, 6.3]
+    y: [-2.8, -2.2]
+    height: 1.8
+  - name: rack_s2
+    type: rack
+    center: [0, -3.9]
+    x: [-0.3, 0.3]
+    y: [-4.9, -2.9]
+    height: 1.8
+  - name: pallet_stack_1
+    type: pallet_stack
+    center: [-5.5, -1.8]
+    x: [-6.1, -4.9]
+    y: [-2.3, -1.3]
+    height: 0.95
+  - name: pallet_stack_2
+    type: pallet_stack
+    center: [-5.5, -3.8]
+    x: [-6.1, -4.9]
+    y: [-4.3, -3.3]
+    height: 1.35
+  - name: pallet_stack_3
+    type: pallet_stack
+    center: [-3, -3.8]
+    x: [-3.6, -2.4]
+    y: [-4.3, -3.3]
+    height: 0.55
+  - name: pallet_stack_4
+    type: pallet_stack
+    center: [3, -4.2]
+    x: [2.4, 3.6]
+    y: [-4.7, -3.7]
+    height: 0.95

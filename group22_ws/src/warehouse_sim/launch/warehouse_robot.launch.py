@@ -139,6 +139,20 @@ def generate_launch_description():
         condition=IfCondition(LaunchConfiguration('hazard_discovery')),
     )
 
+    box_detection = Node(
+        package='warehouse_sim',
+        executable='box_detection',
+        parameters=[{'use_sim_time': True}],
+        output='screen',
+    )
+
+    box_discovery = Node(
+        package='warehouse_sim',
+        executable='box_discovery',
+        parameters=[{'use_sim_time': True}],
+        output='screen',
+    )
+
     # Camera rays in base_link from thermal observations, CameraInfo and TF.
     # The -0.5 px principal-point shift and REP 103 body convention were
     # validated in R1 for this robot's 320 x 240 thermal camera in gz-sim 8
@@ -164,6 +178,8 @@ def generate_launch_description():
         hazard_spawner,
         fire_detection,
         hazard_discovery,
+        box_detection,
+        box_discovery,
         thermal_ray_localisation,
         static_tf('lidar_link', 0.0, 0.0, 0.21),
         static_tf('camera_link', 0.185, 0.04, 0.13),
