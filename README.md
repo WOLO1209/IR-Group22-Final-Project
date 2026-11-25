@@ -330,3 +330,85 @@ Portability rules (so the files run on both Jazzy/Harmonic and Lyrical/Jetty):
 - Plugin file names without version numbers, e.g. `gz-sim-diff-drive-system`.
 - Every `<pose>` needs 6 numbers: `x y z roll pitch yaw`.
 - Each sensor has both `<frame_id>` and `<gz_frame_id>`. Harmonic only reads `gz_frame_id`, while Jetty reads `frame_id`. Keep both, or the sensor messages get the wrong `frame_id` on one of the two versions. On Jetty this prints a harmless warning: `XML Element[gz_frame_id], child of element[sensor], not defined in SDF`.
+## 8. Live mapping and autonomous exploration
+
+Tested on ROS 2 Jazzy and Gazebo Harmonic in Warehouse A. SLAM Toolbox builds the map from `/scan` and the robot's odometry transform. The frontier explorer reads that map, finds a reachable position on the known-free side of an unexplored boundary, and sends the pose to Nav2. It uses no Gazebo world coordinates to choose exploration goals.
+
+Build once from the repository root:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+cd group22_ws
+colcon build
+source install/setup.bash
+```
+
+Open each additional terminal in `group22_ws` and source both `/opt/ros/jazzy/setup.bash` and `install/setup.bash`.
+
+**Terminal 1 — start Warehouse A with live mapping**
+
+```bash
+ros2 launch warehouse_sim warehouse_robot.launch.py \
+  world:=warehouse_a.sdf spawn_hazards:=false slam:=true
+```
+
+**Terminal 2 — start navigation**
+
+```bash
+ros2 launch warehouse_sim warehouse_navigation.launch.py
+```
+
+**Terminal 3 — view the map, robot and navigation goals**
+
+```bash
+rviz2 -d "$(ros2 pkg prefix --share nav2_bringup)/rviz/nav2_default_view.rviz" \
+  --ros-args -p use_sim_time:=true
+```
+
+**Terminal 4 — try autonomous exploration**
+
+```bash
+ros2 lifecycle get /bt_navigator
+```
+
+Once this reports `active [3]`, preview the next frontier. This prints the proposed map coordinates and leaves the robot stationary.
+
+```bash
+ros2 run warehouse_sim frontier_explorer
+```
+
+For a first moving test, finish any manual navigation goal, stop teleop, and let the explorer attempt three goals:
+
+```bash
+ros2 run warehouse_sim frontier_explorer --navigate --max-goals 3
+```
+
+For continuous exploration, omit `--max-goals`. Press `Ctrl+C` to request cancellation. The attempt limit counts every goal sent, including aborted goals.
+
+The Warehouse A smoke test reached all three goals. A longer run reached 30 approaches before Nav2 aborted the next goal with error `103`. The percentage of reachable floor explored has yet to be measured. See [frontier exploration](docs/frontier_exploration.md) for goal selection and recovery behaviour.
+
+## 9. Block established route test
+
+This trial compares two trips to the same goal in Warehouse A. During the second trip, the trial script places a box in the aisle. Gazebo controls when the box appears. The robot observes the obstruction through its LiDAR and Nav2 costmaps.
+
+1. Start Warehouse A, SLAM, Nav2 and RViz as above. Leave the frontier explorer stopped.
+2. Map the aisle between `rack_1` and `rack_2`, including a route around the rack ends. Position the robot on one side of the planned obstruction.
+3. From the **repository root**, start the clear run. When prompted, select **Publish Point** in RViz and click known-free floor beyond the box site. Choose a goal whose clear route passes through the aisle.
+
+   ```bash
+   trial_dir="$HOME/ir22-trials/aisle-$(date +%Y%m%d-%H%M%S)"
+   python3 scripts/aisle_trial.py clear "$trial_dir"
+   ```
+
+4. Return the robot to the recorded start position and heading. In the same terminal, run the blocked trial. It reuses the saved goal.
+
+   ```bash
+   python3 scripts/aisle_trial.py blocked "$trial_dir"
+   ```
+
+5. Remove the trial box and check both outcomes.
+
+   ```bash
+   python3 scripts/aisle_box.py clear
+   tail -n 1 "$trial_dir/clear.jsonl" "$trial_dir/blocked.jsonl"
+   ```
