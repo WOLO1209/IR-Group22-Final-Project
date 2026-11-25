@@ -1,9 +1,9 @@
 """Detect tan box models in the RGB camera stream using color and contour shape."""
 import cv2
-import numpy as np
 from cv_bridge import CvBridge, CvBridgeError
-from rclpy.node import Node
+import numpy as np
 import rclpy
+from rclpy.node import Node
 from sensor_msgs.msg import Image
 from vision_msgs.msg import (
     Detection2D,

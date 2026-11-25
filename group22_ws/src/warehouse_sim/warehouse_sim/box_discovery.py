@@ -3,8 +3,8 @@ import math
 
 from geometry_msgs.msg import PoseArray
 from nav_msgs.msg import Odometry
-from rclpy.node import Node
 import rclpy
+from rclpy.node import Node
 from sensor_msgs.msg import CameraInfo
 from std_msgs.msg import String
 from vision_msgs.msg import Detection2DArray

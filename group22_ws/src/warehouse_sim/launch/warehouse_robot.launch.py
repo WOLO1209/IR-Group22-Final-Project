@@ -14,7 +14,12 @@ import xml.etree.ElementTree as ET
 from ament_index_python.packages import get_package_prefix, get_package_share_directory
 
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction, SetEnvironmentVariable
+from launch.actions import (
+    DeclareLaunchArgument,
+    IncludeLaunchDescription,
+    OpaqueFunction,
+    SetEnvironmentVariable,
+)
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import EnvironmentVariable, LaunchConfiguration, PathJoinSubstitution
@@ -78,7 +83,7 @@ def generate_launch_description():
     pkg_share = get_package_share_directory('warehouse_sim')
     plugin_prefix = get_package_prefix('warehouse_hazards')
     plugin_dir = os.path.join(plugin_prefix, 'lib')
-    
+
     # Which world to load and where the robot starts
     args = [
         DeclareLaunchArgument('world', default_value='warehouse_a.sdf',
@@ -108,7 +113,7 @@ def generate_launch_description():
         condition=IfCondition(LaunchConfiguration('spawn_hazards')),
         output='screen'
     )
-    
+
     fire_detection = Node(
         package='warehouse_sim',
         executable='fire_detection',
@@ -123,14 +128,14 @@ def generate_launch_description():
         parameters=[{'use_sim_time': True}],
         output='screen',
     )
-    
+
     box_detection = Node(
         package='warehouse_sim',
         executable='box_detection',
         parameters=[{'use_sim_time': True}],
         output='screen',
     )
-    
+
     box_discovery = Node(
         package='warehouse_sim',
         executable='box_discovery',

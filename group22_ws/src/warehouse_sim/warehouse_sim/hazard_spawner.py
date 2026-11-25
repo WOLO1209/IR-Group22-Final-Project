@@ -17,14 +17,14 @@ class HazardSpawner(Node):
         self.package_path = get_package_share_directory('warehouse_sim')
         self.fire_model = os.path.join(self.package_path, 'models', 'fire', 'model.sdf')
         self.box_model = os.path.join(self.package_path, 'models', 'box', 'model.sdf')
-        
+
         self.hazard_publisher = self.create_publisher(PoseArray, '/hazards/poses', 10)
         self.box_publisher = self.create_publisher(PoseArray, '/boxes/poses', 10)
         self.fire_hazards = []
         self.box_hazards = []
         self.fire_count = 0
         self.box_count = 0
-        
+
         self.get_logger().info('Hazard spawner started')
 
         # Random delay between 30 and 120 seconds
@@ -39,8 +39,8 @@ class HazardSpawner(Node):
 
         # Random position
         x, y = random.uniform(-6.0, 6.0), random.uniform(-4.0, 4.0)
-        hazard_type = random.choice (('fire', 'box'))
-        
+        hazard_type = random.choice(('fire', 'box'))
+
         if hazard_type == 'fire':
             name = f'fire_hazard_{self.fire_count + 1:03d}'
             temperature_c = random.uniform(150.0, 250.0)
@@ -83,7 +83,7 @@ class HazardSpawner(Node):
         # Keep spawning one hazard at a time, with the existing random interval.
         self._spawn_timer = self.create_timer(
             random.uniform(20.0, 60.0), self.spawn_hazard)
-                    
+
     def _make_fire_model(self, temperature_c):
         # Each name is unique so the world heat manager can match discovery events.
         with open(self.fire_model, encoding='utf-8') as model_file:
@@ -105,11 +105,11 @@ class HazardSpawner(Node):
             pose.orientation.w = 1.0
             message.poses.append(pose)
         return message
-        
+
     def _publish_fire_hazards(self):
         self.hazard_publisher.publish(
             self._pose_array(self.fire_hazards, self.get_clock().now().to_msg()))
-            
+
     def _publish_box_hazards(self):
         self.hazard_publisher.publish(
             self._pose_array(self.box_hazards, self.get_clock().now().to_msg()))
