@@ -3,7 +3,7 @@
 <package format="3">
   <name>hazard_interfaces</name>
   <version>0.0.0</version>
-  <description>Group 22 ROS 2 message definitions for thermal sensor observations</description>
+  <description>Group 22 ROS 2 message definitions for thermal sensor observations and advisories</description>
   <maintainer email="daniellawless115@hotmail.com">Daniel Lawless</maintainer>
   <license>MIT</license>
 

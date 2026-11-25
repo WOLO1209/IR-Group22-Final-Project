@@ -25,6 +25,7 @@ DRIVER_OUTPUTS = {
     'discovery_trial.py': (1,),     # SCENARIO.json OUT.json
     'live_check.py': (0,),          # OUT_DIR [EXPECTED_THRESHOLD]
     'rec.py': (1,),                 # DURATION OUT_DIR
+    'shadow_trial.py': (1,),        # SCENARIO OUT.json
     'spawn_acceptance.py': (1,),    # SESSION OUT.json
 }
 

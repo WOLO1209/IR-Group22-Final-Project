@@ -11,6 +11,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/ThermalFrameObservation.msg"
   "msg/ThermalRegionRay.msg"
   "msg/ThermalRayFrame.msg"
+  "msg/ThermalHazardAdvisory.msg"
   DEPENDENCIES std_msgs geometry_msgs
 )
 

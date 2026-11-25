@@ -62,3 +62,26 @@ distribution are estimates, not measured detection rates.
 - **Discard ambiguous spawns.** Discard any trial in which a `hazard_spawner`
   create stayed unresolved or was pending at shutdown. The published hazard
   and box poses may then miss a model, and a full relaunch is required.
+
+## Thermal shadow trials
+
+Use a fresh default Warehouse A launch per scenario, with no other motion
+publisher. From a sourced build, with R5_OVERLAY and E as above:
+
+```bash
+D=$(mktemp -d)
+bash "$E/run_trial.sh" "$D" "random_hazards:=false hazard_discovery:=false thermal_shadow_supervisor:=true shadow_trace_path:=$D/trace.jsonl" shadow_trial.py centred "$D/driver.json"
+```
+
+Repeat in a new output directory with `offaxis`. The driver owns test motion
+and records a verified fixture, segment marks (command times) and advisory
+receipts. Check the measured odometry and rays in the supervisor trace before
+classifying a segment. Count FINALIZED/TICK onsets, clip request intervals at
+their exact expiries, and exclude previews. Receipt time, local publish time
+and simulation decision time are distinct. These are development scenarios.
+
+With the overlay sourced, run
+`python3 "$E/shadow_summary.py" "$D/trace.jsonl" "$D/driver.json"`
+to check replay and summarize policy-time request durations by segment. These
+durations span decision times, clipped at expiry and the end of the recording;
+they are not downstream receipt durations.

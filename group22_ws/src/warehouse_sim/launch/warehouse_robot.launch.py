@@ -10,6 +10,8 @@ Controlled experiments (defaults keep the normal behaviour):
     random_hazards:=false                do not start the random hazard_spawner
     hazard_discovery:=false              no simulated discovery feedback to the heat manager
     thermal_threshold:=180               historical detector threshold (default 155)
+    thermal_shadow_supervisor:=true      advisory-only R6.2 shadow supervisor (default off)
+    shadow_trace_path:=/abs/new.jsonl    its opt-in decision trace (file must not exist)
 
 All files are found through the installed package share directory, so it
 works on any machine (Jazzy/Harmonic or Lyrical/Jetty) without editing.
@@ -60,6 +62,10 @@ def generate_launch_description():
                               description='Start the simulation-only hazard_discovery node'),
         DeclareLaunchArgument('thermal_threshold', default_value='155',
                               description='fire_detection hot pixel: raw intensity > this'),
+        DeclareLaunchArgument('thermal_shadow_supervisor', default_value='false',
+                              description='Start the advisory-only thermal shadow supervisor'),
+        DeclareLaunchArgument('shadow_trace_path', default_value='',
+                              description='Absolute path of a new supervisor trace, or empty'),
         SetEnvironmentVariable('GZ_SIM_SYSTEM_PLUGIN_PATH',
                                [plugin_dir, ':', EnvironmentVariable(
                                    'GZ_SIM_SYSTEM_PLUGIN_PATH', default_value='')]),
@@ -171,6 +177,19 @@ def generate_launch_description():
         output='screen',
     )
 
+    # Advisory only (R6.2): three hazard_awareness policies on observations, rays
+    # and /odom; publishes /hazard_awareness/advisory and nothing else.
+    thermal_shadow_supervisor = Node(
+        package='warehouse_sim',
+        executable='thermal_shadow_supervisor',
+        parameters=[{
+            'use_sim_time': True,
+            'trace_path': LaunchConfiguration('shadow_trace_path'),
+        }],
+        output='screen',
+        condition=IfCondition(LaunchConfiguration('thermal_shadow_supervisor')),
+    )
+
     return LaunchDescription(args + [
         gz_sim,
         spawn,
@@ -181,6 +200,7 @@ def generate_launch_description():
         box_detection,
         box_discovery,
         thermal_ray_localisation,
+        thermal_shadow_supervisor,
         static_tf('lidar_link', 0.0, 0.0, 0.21),
         static_tf('camera_link', 0.185, 0.04, 0.13),
         static_tf('thermal_link', 0.185, -0.04, 0.13),

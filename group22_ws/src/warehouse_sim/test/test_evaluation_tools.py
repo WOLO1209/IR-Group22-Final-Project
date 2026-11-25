@@ -201,6 +201,7 @@ DRIVER_ARGS = {  # output = the sentinel; inputs are disposable copies too
     'live_check.py': ['{root}/results/live'],
     'rec.py': ['20', '{root}/results/live'],
     'spawn_acceptance.py': ['a', '{sentinel}'],
+    'shadow_trial.py': ['centred', '{sentinel}'],
 }
 
 

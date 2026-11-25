@@ -17,6 +17,7 @@
   <exec_depend>tf2_ros_py</exec_depend>
   <exec_depend>tf2_msgs</exec_depend>
   <exec_depend>cv_bridge</exec_depend>
+  <exec_depend>hazard_awareness</exec_depend>
   <exec_depend>hazard_interfaces</exec_depend>
   <exec_depend>hazard_perception</exec_depend>
   <exec_depend>rcl_interfaces</exec_depend>
