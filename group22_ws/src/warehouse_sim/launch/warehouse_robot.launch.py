@@ -155,8 +155,15 @@ def generate_launch_description():
     box_discovery = Node(
         package='warehouse_sim',
         executable='box_discovery',
-        parameters=[{'use_sim_time': True}],
+        # same with box discovery
+        parameters=[{
+            'use_sim_time': True,
+            'robot_spawn_x': ParameterValue(LaunchConfiguration('x'), value_type=float),
+            'robot_spawn_y': ParameterValue(LaunchConfiguration('y'), value_type=float),
+            'robot_spawn_yaw': ParameterValue(LaunchConfiguration('yaw'), value_type=float),
+        }],
         output='screen',
+        condition=IfCondition(LaunchConfiguration('hazard_discovery')),
     )
 
     # Camera rays in base_link from thermal observations, CameraInfo and TF.

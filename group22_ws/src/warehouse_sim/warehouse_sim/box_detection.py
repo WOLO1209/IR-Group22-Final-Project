@@ -17,9 +17,9 @@ class BoxDetection(Node):
         super().__init__('box_detection')
         self.bridge = CvBridge()
         self.declare_parameter('min_area_px', 50.0)
-        self.declare_parameter('hue_min', 5)
-        self.declare_parameter('hue_max', 30)
-        self.declare_parameter('saturation_min', 35)
+        self.declare_parameter('hue_min', 140)
+        self.declare_parameter('hue_max', 160)
+        self.declare_parameter('saturation_min', 120)
         self.declare_parameter('value_min', 35)
         self.declare_parameter('fill_ratio_min', 0.55)
 
