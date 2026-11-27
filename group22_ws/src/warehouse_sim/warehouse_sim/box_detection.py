@@ -17,9 +17,10 @@ class BoxDetection(Node):
         super().__init__('box_detection')
         self.bridge = CvBridge()
         self.declare_parameter('min_area_px', 50.0)
-        self.declare_parameter('hue_min', 140)
-        self.declare_parameter('hue_max', 160)
-        self.declare_parameter('saturation_min', 120)
+        self.declare_parameter('hue_min', 11)
+        self.declare_parameter('hue_max', 15)
+        self.declare_parameter('saturation_min', 45)
+        self.declare_parameter('saturation_max', 95)
         self.declare_parameter('value_min', 35)
         self.declare_parameter('fill_ratio_min', 0.55)
 
@@ -60,7 +61,8 @@ class BoxDetection(Node):
             int(self.get_parameter('value_min').value),
         ], dtype=np.uint8)
         upper = np.array([
-            int(self.get_parameter('hue_max').value), 255, 255,
+            int(self.get_parameter('hue_max').value),
+            int(self.get_parameter('saturation_max').value), 255,
         ], dtype=np.uint8)
         mask = cv2.inRange(hsv, lower, upper)
         kernel = np.ones((3, 3), dtype=np.uint8)
