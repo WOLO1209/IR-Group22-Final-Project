@@ -10,6 +10,8 @@ import rclpy
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 
+from warehouse_sim.safe_spawn import BOX_HALF_SIZE, FIRE_HALF_SIZE, SafeSpawnArea
+
 # Simulation side only. Each spawn is one bounded transaction on Gazebo's
 # native /world/<world>/create/blocking service (R5.1). Unlike the async
 # /create service used by `ros2 run ros_gz_sim create`, whose reply only means
@@ -40,7 +42,7 @@ from rclpy.node import Node
 
 # World file (launch argument 'world') -> Gazebo world name. The spawn area
 # and schedule below are validated for Warehouse A only.
-SUPPORTED_WORLDS = {'warehouse_a.sdf': 'warehouse_a'}
+SUPPORTED_WORLDS = {'warehouse_a.sdf': 'warehouse_a', 'warehouse_b.sdf': 'warehouse_b'}
 RESERVED_PREFIXES = ('fire_hazard_', 'box_hazard_')
 
 # Monotonic wall-time bounds (s). The simulation clock is never used, so a
@@ -78,7 +80,10 @@ class GazeboWorldClient:
     def __init__(self, world_name):
         # Imported here, before any gz.msgs10 module: in the other order the
         # Jazzy bindings cannot parse Scene replies (gz.msgs.Model unregistered).
-        from gz.transport13 import Node as GzNode
+        try:
+            from gz.transport13 import Node as GzNode
+        except ImportError:  # Jetty ships unversioned modules
+            from gz.transport import Node as GzNode
         self.world_name = world_name
         self._node = GzNode()
 
@@ -90,8 +95,12 @@ class GazeboWorldClient:
 
     def create(self, sdf, name, x, y, timeout_s):
         """Return the executed result (True/False), or None if no reply arrived."""
-        from gz.msgs10.boolean_pb2 import Boolean
-        from gz.msgs10.entity_factory_pb2 import EntityFactory
+        try:
+            from gz.msgs10.boolean_pb2 import Boolean
+            from gz.msgs10.entity_factory_pb2 import EntityFactory
+        except ImportError:
+            from gz.msgs.boolean_pb2 import Boolean
+            from gz.msgs.entity_factory_pb2 import EntityFactory
         request = EntityFactory(sdf=sdf, name=name, allow_renaming=False)
         request.pose.position.x, request.pose.position.y = x, y
         request.pose.position.z = 0.0
@@ -104,9 +113,14 @@ class GazeboWorldClient:
 
     def top_level_models(self, timeout_s):
         """Return {name: WorldModel} for the world's top-level models, or None."""
-        from gz.msgs10.empty_pb2 import Empty
-        from gz.msgs10.geometry_pb2 import Geometry
-        from gz.msgs10.scene_pb2 import Scene
+        try:
+            from gz.msgs10.empty_pb2 import Empty
+            from gz.msgs10.geometry_pb2 import Geometry
+            from gz.msgs10.scene_pb2 import Scene
+        except ImportError:
+            from gz.msgs.empty_pb2 import Empty
+            from gz.msgs.geometry_pb2 import Geometry
+            from gz.msgs.scene_pb2 import Scene
         received, scene = self._node.request(
             self._service('scene/info'), Empty(), Empty, Scene, _milliseconds(timeout_s))
         if not received:
@@ -150,6 +164,8 @@ class HazardSpawner(Node):
         self._spawn_timer = None
 
         world_file = self.declare_parameter('world', 'warehouse_a.sdf').value
+        robot_x = float(self.declare_parameter('robot_spawn_x', -4.0).value)
+        robot_y = float(self.declare_parameter('robot_spawn_y', 0.0).value)
         self.world_name = SUPPORTED_WORLDS.get(world_file)
         if self.world_name is None:
             self.world = None
@@ -158,6 +174,8 @@ class HazardSpawner(Node):
                 f'area is not validated (supported: {", ".join(sorted(SUPPORTED_WORLDS))})')
             return
         self.world = GazeboWorldClient(self.world_name)
+        # Free floor area from config/ground_truth_<a|b>.yaml (racks, pallets, walls).
+        self.spawn_area = SafeSpawnArea(world_file, robot_xy=(robot_x, robot_y))
 
         self.get_logger().info(f'Hazard spawner started (world {self.world_name})')
 
@@ -190,9 +208,17 @@ class HazardSpawner(Node):
         if self.inhibited is not None:
             return
 
-        # Random position
-        x, y = random.uniform(-6.0, 6.0), random.uniform(-4.0, 4.0)
         hazard_type = random.choice(('fire', 'box'))
+        # Random position clear of racks, pallets, walls, the robot start and
+        # earlier hazards.
+        half_size = BOX_HALF_SIZE if hazard_type == 'box' else FIRE_HALF_SIZE
+        xy = self.spawn_area.sample(
+            half_size=half_size, avoid=self.fire_hazards + self.box_hazards)
+        if xy is None:
+            self.get_logger().warning('No free spawn position found; skipping this round')
+            self._schedule(random.uniform(20.0, 60.0))
+            return
+        x, y = xy
 
         if hazard_type == 'fire':
             name = f'fire_hazard_{self.fire_count + 1:03d}'
