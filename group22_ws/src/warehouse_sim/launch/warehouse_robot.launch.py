@@ -104,7 +104,8 @@ def generate_launch_description():
             '/camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo',
             '/thermal/image_raw@sensor_msgs/msg/Image[gz.msgs.Image',
             '/thermal/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo',
-            '/hazards/discovered@std_msgs/msg/String]gz.msgs.StringMsg'
+            '/hazards/discovered@std_msgs/msg/String]gz.msgs.StringMsg',
+            '/boxes/discovered@std_msgs/msg/String]gz.msgs.StringMsg',
         ],
         parameters=[{'use_sim_time': True}],
         output='screen',

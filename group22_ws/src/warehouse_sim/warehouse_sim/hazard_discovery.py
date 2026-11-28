@@ -124,7 +124,8 @@ class HazardDiscovery(Node):
                 event = String()
                 event.data = name
                 self.discovery_publisher.publish(event)
-                self.get_logger().warning(f'FIRE HAZARD DISCOVERED: {name}')
+                self.get_logger().warning(
+                    f'Fire hazard detected! Extinguishing fire: {name}')
 
 
 def main(args=None):

@@ -87,7 +87,8 @@ class BoxDiscovery(Node):
             event = String()
             event.data = name
             self.publisher.publish(event)
-            self.get_logger().info(f'BOX DETECTED: {name}')
+            self.get_logger().info(
+                f'Box detected! Removing box hazard: {name}')
 
 
 def main(args=None):
