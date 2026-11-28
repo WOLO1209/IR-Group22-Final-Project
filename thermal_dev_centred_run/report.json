@@ -1,0 +1,626 @@
+{
+ "scoring_version": "r63-score-2",
+ "trial_id": "dev_centred",
+ "family": "direct_approach",
+ "label": "positive",
+ "valid": true,
+ "invalid_reasons": [],
+ "policy_config": {
+  "max_age_ns": 300000000,
+  "motion_alignment_ns": 50000000,
+  "min_forward_speed_mps": 0.05,
+  "max_yaw_rate_radps": 0.2,
+  "max_heading_change_rad": 0.08726646259971647,
+  "max_displacement_m": 0.2,
+  "entry_half_angle_rad": 0.2617993877991494,
+  "maintenance_half_angle_rad": 0.3490658503988659,
+  "required_votes": 2,
+  "window_frames": 3,
+  "persistence_span_ns": 300000000,
+  "current_motion_freshness_ns": 75000000
+ },
+ "duplicate_receipts": 0,
+ "segments": [
+  {
+   "segment": "cold",
+   "start": 1272000000,
+   "end": 3272000000,
+   "measured": {
+    "speed_mps": 0.0,
+    "yaw_rate_radps": 0.0
+   },
+   "episodes": {
+    "detection": {
+     "onsets": 0,
+     "endings": {}
+    },
+    "motion": {
+     "onsets": 0,
+     "endings": {}
+    },
+    "motion_direction": {
+     "onsets": 0,
+     "endings": {}
+    }
+   },
+   "inputs": {
+    "finalized": 20,
+    "joins": {
+     "empty": 20
+    },
+    "positive_frames": 0,
+    "positive_with_directions": 0,
+    "positive_clipped": 0,
+    "source_to_decision_ms": {
+     "n": 20,
+     "median": 67.0,
+     "p95": 69.0,
+     "max": 71.0
+    },
+    "odom_processing_age_ms": {
+     "n": 40,
+     "median": 1.0,
+     "p95": 4.0,
+     "max": 6.0
+    },
+    "odom_gaps_ms": {
+     "n": 39,
+     "median": 50.0,
+     "p95": 50.0,
+     "max": 50.0
+    },
+    "odom_gaps_over_freshness": 0,
+    "counted_drops": {
+     "late_rays": 20
+    }
+   }
+  },
+  {
+   "segment": "create_fixture",
+   "start": 3272000000,
+   "end": 3313000000,
+   "measured": {
+    "speed_mps": 0.0,
+    "yaw_rate_radps": 0.0
+   },
+   "episodes": {
+    "detection": {
+     "onsets": 0,
+     "endings": {}
+    },
+    "motion": {
+     "onsets": 0,
+     "endings": {}
+    },
+    "motion_direction": {
+     "onsets": 0,
+     "endings": {}
+    }
+   },
+   "inputs": {
+    "finalized": 0,
+    "joins": {},
+    "positive_frames": 0,
+    "positive_with_directions": 0,
+    "positive_clipped": 0,
+    "source_to_decision_ms": {
+     "n": 0
+    },
+    "odom_processing_age_ms": {
+     "n": 1,
+     "median": 4.0,
+     "p95": 4.0,
+     "max": 4.0
+    },
+    "odom_gaps_ms": {
+     "n": 0
+    },
+    "odom_gaps_over_freshness": 0,
+    "counted_drops": {}
+   }
+  },
+  {
+   "segment": "fixture_verified",
+   "start": 3313000000,
+   "end": 3317000000,
+   "measured": {
+    "speed_mps": 0.0,
+    "yaw_rate_radps": 0.0
+   },
+   "episodes": {
+    "detection": {
+     "onsets": 0,
+     "endings": {}
+    },
+    "motion": {
+     "onsets": 0,
+     "endings": {}
+    },
+    "motion_direction": {
+     "onsets": 0,
+     "endings": {}
+    }
+   },
+   "inputs": {
+    "finalized": 0,
+    "joins": {},
+    "positive_frames": 0,
+    "positive_with_directions": 0,
+    "positive_clipped": 0,
+    "source_to_decision_ms": {
+     "n": 0
+    },
+    "odom_processing_age_ms": {
+     "n": 0
+    },
+    "odom_gaps_ms": {
+     "n": 0
+    },
+    "odom_gaps_over_freshness": 0,
+    "counted_drops": {}
+   }
+  },
+  {
+   "segment": "stationary",
+   "start": 3317000000,
+   "end": 4817000000,
+   "measured": {
+    "speed_mps": 0.0,
+    "yaw_rate_radps": 0.0
+   },
+   "episodes": {
+    "detection": {
+     "onsets": 1,
+     "endings": {}
+    },
+    "motion": {
+     "onsets": 0,
+     "endings": {}
+    },
+    "motion_direction": {
+     "onsets": 0,
+     "endings": {}
+    }
+   },
+   "inputs": {
+    "finalized": 15,
+    "joins": {
+     "matched": 14,
+     "no_rays": 1
+    },
+    "positive_frames": 15,
+    "positive_with_directions": 14,
+    "positive_clipped": 0,
+    "source_to_decision_ms": {
+     "n": 15,
+     "median": 46.0,
+     "p95": 75.0,
+     "max": 75.0
+    },
+    "odom_processing_age_ms": {
+     "n": 30,
+     "median": 1.0,
+     "p95": 4.0,
+     "max": 5.0
+    },
+    "odom_gaps_ms": {
+     "n": 29,
+     "median": 50.0,
+     "p95": 50.0,
+     "max": 50.0
+    },
+    "odom_gaps_over_freshness": 0,
+    "counted_drops": {
+     "late_rays": 1
+    }
+   }
+  },
+  {
+   "segment": "advance",
+   "start": 4817000000,
+   "end": 18318000000,
+   "measured": {
+    "speed_mps": 0.19980564346032761,
+    "yaw_rate_radps": 7.643581395945123e-10
+   },
+   "episodes": {
+    "detection": {
+     "onsets": 0,
+     "endings": {}
+    },
+    "motion": {
+     "onsets": 2,
+     "endings": {
+      "motion_support_lapse": 1
+     }
+    },
+    "motion_direction": {
+     "onsets": 2,
+     "endings": {
+      "motion_support_lapse": 1
+     }
+    }
+   },
+   "inputs": {
+    "finalized": 135,
+    "joins": {
+     "matched": 135
+    },
+    "positive_frames": 135,
+    "positive_with_directions": 135,
+    "positive_clipped": 0,
+    "source_to_decision_ms": {
+     "n": 135,
+     "median": 58.0,
+     "p95": 76.0,
+     "max": 81.0
+    },
+    "odom_processing_age_ms": {
+     "n": 270,
+     "median": 0.0,
+     "p95": 3.0,
+     "max": 90.0
+    },
+    "odom_gaps_ms": {
+     "n": 269,
+     "median": 50.0,
+     "p95": 50.0,
+     "max": 50.0
+    },
+    "odom_gaps_over_freshness": 0,
+    "counted_drops": {}
+   }
+  },
+  {
+   "segment": "stop",
+   "start": 18318000000,
+   "end": 19818000000,
+   "measured": {
+    "speed_mps": 7.407564701769478e-05,
+    "yaw_rate_radps": 9.764672888068616e-09
+   },
+   "episodes": {
+    "detection": {
+     "onsets": 0,
+     "endings": {}
+    },
+    "motion": {
+     "onsets": 0,
+     "endings": {
+      "motion_change": 1
+     }
+    },
+    "motion_direction": {
+     "onsets": 0,
+     "endings": {
+      "motion_change": 1
+     }
+    }
+   },
+   "inputs": {
+    "finalized": 15,
+    "joins": {
+     "matched": 15
+    },
+    "positive_frames": 15,
+    "positive_with_directions": 15,
+    "positive_clipped": 0,
+    "source_to_decision_ms": {
+     "n": 15,
+     "median": 40.0,
+     "p95": 78.0,
+     "max": 78.0
+    },
+    "odom_processing_age_ms": {
+     "n": 30,
+     "median": 0.0,
+     "p95": 2.0,
+     "max": 4.0
+    },
+    "odom_gaps_ms": {
+     "n": 29,
+     "median": 50.0,
+     "p95": 50.0,
+     "max": 50.0
+    },
+    "odom_gaps_over_freshness": 0,
+    "counted_drops": {}
+   }
+  },
+  {
+   "segment": "turn",
+   "start": 19818000000,
+   "end": 20822000000,
+   "measured": {
+    "speed_mps": 0.009958214595398963,
+    "yaw_rate_radps": 0.497858457847176
+   },
+   "episodes": {
+    "detection": {
+     "onsets": 0,
+     "endings": {}
+    },
+    "motion": {
+     "onsets": 0,
+     "endings": {}
+    },
+    "motion_direction": {
+     "onsets": 0,
+     "endings": {}
+    }
+   },
+   "inputs": {
+    "finalized": 10,
+    "joins": {
+     "matched": 10
+    },
+    "positive_frames": 10,
+    "positive_with_directions": 10,
+    "positive_clipped": 7,
+    "source_to_decision_ms": {
+     "n": 10,
+     "median": 71.0,
+     "p95": 80.0,
+     "max": 80.0
+    },
+    "odom_processing_age_ms": {
+     "n": 20,
+     "median": 0.0,
+     "p95": 2.0,
+     "max": 7.0
+    },
+    "odom_gaps_ms": {
+     "n": 19,
+     "median": 50.0,
+     "p95": 50.0,
+     "max": 50.0
+    },
+    "odom_gaps_over_freshness": 0,
+    "counted_drops": {}
+   }
+  },
+  {
+   "segment": "stop_after_turn",
+   "start": 20822000000,
+   "end": 22322000000,
+   "measured": {
+    "speed_mps": 3.8301016855544634e-05,
+    "yaw_rate_radps": 0.0014366833614929176
+   },
+   "episodes": {
+    "detection": {
+     "onsets": 0,
+     "endings": {}
+    },
+    "motion": {
+     "onsets": 0,
+     "endings": {}
+    },
+    "motion_direction": {
+     "onsets": 0,
+     "endings": {}
+    }
+   },
+   "inputs": {
+    "finalized": 15,
+    "joins": {
+     "matched": 15
+    },
+    "positive_frames": 15,
+    "positive_with_directions": 15,
+    "positive_clipped": 15,
+    "source_to_decision_ms": {
+     "n": 15,
+     "median": 70.0,
+     "p95": 74.0,
+     "max": 74.0
+    },
+    "odom_processing_age_ms": {
+     "n": 30,
+     "median": 0.0,
+     "p95": 3.0,
+     "max": 10.0
+    },
+    "odom_gaps_ms": {
+     "n": 29,
+     "median": 50.0,
+     "p95": 50.0,
+     "max": 50.0
+    },
+    "odom_gaps_over_freshness": 0,
+    "counted_drops": {}
+   }
+  }
+ ],
+ "timing": {
+  "decision_to_publication_steady_ms": {
+   "n": 609,
+   "median": 6.183397999848239,
+   "p95": 27.883288999873916,
+   "max": 154.94020400001318
+  },
+  "publication_to_receipt_steady_ms": {
+   "n": 609,
+   "median": 11.577598,
+   "p95": 41.124631,
+   "max": 134.346861
+  },
+  "decision_to_receipt_sim_ms": {
+   "n": 609,
+   "median": 3.0,
+   "p95": 7.0,
+   "max": 20.0
+  },
+  "receipt_clock_uncertainty_ms": {
+   "n": 609,
+   "median": 1.0,
+   "p95": 2.0,
+   "max": 18.0
+  }
+ },
+ "observer_clock_stall_s": 0.688414988,
+ "episodes_whole_trial": {
+  "detection": {
+   "onsets": 1,
+   "endings": {}
+  },
+  "motion": {
+   "onsets": 2,
+   "endings": {
+    "motion_support_lapse": 1,
+    "motion_change": 1
+   }
+  },
+  "motion_direction": {
+   "onsets": 2,
+   "endings": {
+    "motion_support_lapse": 1,
+    "motion_change": 1
+   }
+  }
+ },
+ "window": [
+  14330117121,
+  16830117121
+ ],
+ "truth": {
+  "entry_ns": 17330117121,
+  "bracket_ns": 4000000,
+  "late": [
+   16830117121,
+   18330117121
+  ],
+  "distance_at_start": 1.59999999995984,
+  "path_deviation_m": 0.0026234241603037604,
+  "heading_deviation_deg": 5.918642332337617e-07
+ },
+ "modes": {
+  "detection": {
+   "delivered": {
+    "valid_ns": 2500000000,
+    "coverage": 1.0,
+    "any": true,
+    "carry_in": true,
+    "new_onsets": 0,
+    "latency_ns": null
+   },
+   "policy_time": {
+    "valid_ns": 2500000000,
+    "coverage": 1.0,
+    "any": true,
+    "carry_in": true,
+    "new_onsets": 0,
+    "latency_ns": null
+   },
+   "delivered_lower_bound": {
+    "valid_ns": 2500000000,
+    "coverage": 1.0,
+    "any": true,
+    "carry_in": true,
+    "new_onsets": 0,
+    "latency_ns": null
+   },
+   "outcome": "timely_carry_in",
+   "sensitive": false
+  },
+  "motion": {
+   "delivered": {
+    "valid_ns": 2500000000,
+    "coverage": 1.0,
+    "any": true,
+    "carry_in": true,
+    "new_onsets": 0,
+    "latency_ns": null
+   },
+   "policy_time": {
+    "valid_ns": 2500000000,
+    "coverage": 1.0,
+    "any": true,
+    "carry_in": true,
+    "new_onsets": 0,
+    "latency_ns": null
+   },
+   "delivered_lower_bound": {
+    "valid_ns": 2500000000,
+    "coverage": 1.0,
+    "any": true,
+    "carry_in": true,
+    "new_onsets": 0,
+    "latency_ns": null
+   },
+   "outcome": "timely_carry_in",
+   "sensitive": false
+  },
+  "motion_direction": {
+   "delivered": {
+    "valid_ns": 2500000000,
+    "coverage": 1.0,
+    "any": true,
+    "carry_in": true,
+    "new_onsets": 0,
+    "latency_ns": null
+   },
+   "policy_time": {
+    "valid_ns": 2500000000,
+    "coverage": 1.0,
+    "any": true,
+    "carry_in": true,
+    "new_onsets": 0,
+    "latency_ns": null
+   },
+   "delivered_lower_bound": {
+    "valid_ns": 2500000000,
+    "coverage": 1.0,
+    "any": true,
+    "carry_in": true,
+    "new_onsets": 0,
+    "latency_ns": null
+   },
+   "outcome": "timely_carry_in",
+   "sensitive": false
+  }
+ },
+ "episodes_in_window": {
+  "detection": {
+   "onsets": 0,
+   "endings": {}
+  },
+  "motion": {
+   "onsets": 0,
+   "endings": {}
+  },
+  "motion_direction": {
+   "onsets": 0,
+   "endings": {}
+  }
+ },
+ "inputs_in_window": {
+  "finalized": 24,
+  "joins": {
+   "matched": 24
+  },
+  "positive_frames": 24,
+  "positive_with_directions": 24,
+  "positive_clipped": 0,
+  "source_to_decision_ms": {
+   "n": 24,
+   "median": 70.0,
+   "p95": 75.0,
+   "max": 78.0
+  },
+  "odom_processing_age_ms": {
+   "n": 50,
+   "median": 0.0,
+   "p95": 4.0,
+   "max": 6.0
+  },
+  "odom_gaps_ms": {
+   "n": 49,
+   "median": 50.0,
+   "p95": 50.0,
+   "max": 50.0
+  },
+  "odom_gaps_over_freshness": 0,
+  "counted_drops": {}
+ }
+}
