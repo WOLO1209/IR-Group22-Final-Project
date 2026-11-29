@@ -1,0 +1,55 @@
+[INFO] [1795989244.671377007] [frontier_explorer]: Frontier approach in map: x=0.01, y=-0.41, yaw=-2.62, grid route=0.40 m, boundary=445 cells.
+[INFO] [1795989265.275777540] [frontier_explorer]: Reached frontier approach 1.
+[INFO] [1795989266.786031340] [frontier_explorer]: Frontier approach in map: x=-0.59, y=-0.16, yaw=-2.92, grid route=0.65 m, boundary=4 cells.
+[INFO] [1795989282.254135605] [frontier_explorer]: Reached frontier approach 2.
+[INFO] [1795989282.662443632] [frontier_explorer]: Frontier approach in map: x=-0.40, y=-1.67, yaw=-2.43, grid route=1.40 m, boundary=10 cells.
+[INFO] [1795989306.594192112] [frontier_explorer]: Reached frontier approach 3.
+[INFO] [1795989308.674211592] [frontier_explorer]: Frontier approach in map: x=-0.51, y=-3.02, yaw=-2.43, grid route=1.55 m, boundary=59 cells.
+[INFO] [1795989331.956056791] [frontier_explorer]: Reached frontier approach 4.
+[INFO] [1795989336.686799877] [frontier_explorer]: Frontier approach in map: x=-0.53, y=-3.52, yaw=2.68, grid route=0.90 m, boundary=96 cells.
+[INFO] [1795989358.077498519] [frontier_explorer]: Reached frontier approach 5.
+[INFO] [1795989358.701537099] [frontier_explorer]: Frontier approach in map: x=-1.03, y=-3.62, yaw=1.77, grid route=0.85 m, boundary=130 cells.
+[INFO] [1795989396.767649114] [frontier_explorer]: Reached frontier approach 6.
+[INFO] [1795989398.744754134] [frontier_explorer]: Frontier approach in map: x=-1.63, y=-3.62, yaw=2.92, grid route=0.85 m, boundary=118 cells.
+[INFO] [1795989423.930098528] [frontier_explorer]: Reached frontier approach 7.
+[INFO] [1795989424.763113128] [frontier_explorer]: Frontier approach in map: x=-2.13, y=-3.62, yaw=1.57, grid route=0.75 m, boundary=33 cells.
+[INFO] [1795989454.423968151] [frontier_explorer]: Reached frontier approach 8.
+[INFO] [1795989455.870407493] [frontier_explorer]: Frontier approach in map: x=-2.63, y=-3.47, yaw=0.95, grid route=0.90 m, boundary=33 cells.
+[INFO] [1795989505.776517786] [frontier_explorer]: Reached frontier approach 9.
+[INFO] [1795989507.540411127] [frontier_explorer]: Frontier approach in map: x=-2.48, y=2.23, yaw=0.86, grid route=5.85 m, boundary=93 cells.
+[INFO] [1795989615.396925435] [frontier_explorer]: Reached frontier approach 10.
+[INFO] [1795989616.704278270] [frontier_explorer]: Frontier approach in map: x=-2.44, y=3.03, yaw=0.71, grid route=1.00 m, boundary=35 cells.
+[INFO] [1795989642.219531561] [frontier_explorer]: Reached frontier approach 11.
+[INFO] [1795989644.663509361] [frontier_explorer]: Frontier approach in map: x=-2.44, y=3.53, yaw=-0.52, grid route=0.75 m, boundary=34 cells.
+[INFO] [1795989672.815917236] [frontier_explorer]: Reached frontier approach 12.
+[INFO] [1795989674.867068023] [frontier_explorer]: Frontier approach in map: x=-1.94, y=3.63, yaw=-1.37, grid route=0.80 m, boundary=111 cells.
+[INFO] [1795989744.254274504] [frontier_explorer]: Reached frontier approach 13.
+[INFO] [1795989744.937315455] [frontier_explorer]: Frontier approach in map: x=-1.44, y=3.68, yaw=-0.93, grid route=0.85 m, boundary=15 cells.
+[INFO] [1795989782.760924311] [frontier_explorer]: Reached frontier approach 14.
+[INFO] [1795989784.386374071] [frontier_explorer]: Frontier approach in map: x=0.21, y=3.73, yaw=-0.22, grid route=1.90 m, boundary=126 cells.
+[INFO] [1795989833.182108093] [frontier_explorer]: Reached frontier approach 15.
+[INFO] [1795989834.701463844] [frontier_explorer]: Frontier approach in map: x=1.42, y=3.88, yaw=-0.11, grid route=1.35 m, boundary=10 cells.
+[INFO] [1795989861.966347935] [frontier_explorer]: Reached frontier approach 16.
+[INFO] [1795989862.851536086] [frontier_explorer]: Frontier approach in map: x=1.82, y=3.58, yaw=-2.03, grid route=1.05 m, boundary=21 cells.
+[INFO] [1795989891.519194845] [frontier_explorer]: Reached frontier approach 17.
+[INFO] [1795989892.863900625] [frontier_explorer]: Frontier approach in map: x=1.87, y=3.08, yaw=3.14, grid route=0.85 m, boundary=15 cells.
+[INFO] [1795989929.273548909] [frontier_explorer]: Reached frontier approach 18.
+[INFO] [1795989930.818249319] [frontier_explorer]: Frontier approach in map: x=5.67, y=3.43, yaw=-1.21, grid route=3.90 m, boundary=28 cells.
+[INFO] [1795990020.655498250] [frontier_explorer]: Reached frontier approach 19.
+[INFO] [1795990020.778004590] [frontier_explorer]: Frontier approach in map: x=6.17, y=3.28, yaw=-2.43, grid route=1.00 m, boundary=116 cells.
+[INFO] [1795990055.382576327] [frontier_explorer]: Reached frontier approach 20.
+[INFO] [1795990056.240814147] [frontier_explorer]: Frontier approach in map: x=6.07, y=2.78, yaw=-2.16, grid route=0.70 m, boundary=272 cells.
+[INFO] [1795990122.069996058] [frontier_explorer]: Reached frontier approach 21.
+[INFO] [1795990123.074936148] [frontier_explorer]: Frontier approach in map: x=7.47, y=3.38, yaw=-0.71, grid route=1.70 m, boundary=28 cells.
+[INFO] [1795990179.742529251] [frontier_explorer]: Reached frontier approach 22.
+[INFO] [1795990180.978429631] [frontier_explorer]: Frontier approach in map: x=7.97, y=3.48, yaw=-1.79, grid route=0.80 m, boundary=64 cells.
+[INFO] [1795990207.169765524] [frontier_explorer]: Reached frontier approach 23.
+[INFO] [1795990208.974918984] [frontier_explorer]: Frontier approach in map: x=8.12, y=2.98, yaw=-2.94, grid route=0.85 m, boundary=101 cells.
+[INFO] [1795990272.327802468] [frontier_explorer]: Reached frontier approach 24.
+[INFO] [1795990274.934044348] [frontier_explorer]: Frontier approach in map: x=8.12, y=1.88, yaw=-2.28, grid route=1.40 m, boundary=4 cells.
+[INFO] [1795990316.664293565] [frontier_explorer]: Reached frontier approach 25.
+[INFO] [1795990316.902742325] [frontier_explorer]: Frontier approach in map: x=9.42, y=3.38, yaw=-0.71, grid route=2.45 m, boundary=24 cells.
+[INFO] [1795990377.400793507] [frontier_explorer]: Reached frontier approach 26.
+[INFO] [1795990378.107002256] [frontier_explorer]: Frontier approach in map: x=9.92, y=3.43, yaw=-1.71, grid route=0.75 m, boundary=23 cells.
+[ERROR] [1795990525.516701781] [frontier_explorer]: Nav2 stopped: status=6, error=104, 
+[ros2run]: Process exited with failure 1
