@@ -13,8 +13,9 @@ from vision_msgs.msg import Detection2DArray
 BEARING_TOLERANCE_RAD = 0.18
 
 
-def matched_box_indices(detections, camera_info, odom_pose, boxes):
-    """Return 1-based indices of nearest boxes aligned with detected image boxes."""
+def matched_box_indices(detections, camera_info, odom_pose, boxes,
+                        odom_origin=(0.0, 0.0, 0.0)):
+    """Return 1-based nearest box indices, accounting for odom's spawn origin."""
     # CameraInfo.k is a NumPy array in rclpy, so test its length, not its truth value.
     if len(camera_info.k) < 9:
         return []
@@ -24,11 +25,16 @@ def matched_box_indices(detections, camera_info, odom_pose, boxes):
         return []
 
     q = odom_pose.orientation
-    yaw = math.atan2(2.0 * (q.w * q.z + q.x * q.y),
-                     1.0 - 2.0 * (q.y * q.y + q.z * q.z))
+    odom_yaw = math.atan2(2.0 * (q.w * q.z + q.x * q.y),
+                          1.0 - 2.0 * (q.y * q.y + q.z * q.z))
+    origin_x, origin_y, origin_yaw = odom_origin
+    c, s = math.cos(origin_yaw), math.sin(origin_yaw)
+    robot_x = origin_x + c * odom_pose.position.x - s * odom_pose.position.y
+    robot_y = origin_y + s * odom_pose.position.x + c * odom_pose.position.y
+    yaw = origin_yaw + odom_yaw
     # RGB lens pose from warehouse_robot/model.sdf: 0.185 m forward, 0.04 m left.
-    camera_x = odom_pose.position.x + 0.185 * math.cos(yaw) - 0.04 * math.sin(yaw)
-    camera_y = odom_pose.position.y + 0.185 * math.sin(yaw) + 0.04 * math.cos(yaw)
+    camera_x = robot_x + 0.185 * math.cos(yaw) - 0.04 * math.sin(yaw)
+    camera_y = robot_y + 0.185 * math.sin(yaw) + 0.04 * math.cos(yaw)
 
     matches = []
     for detection in detections.detections:
@@ -57,6 +63,9 @@ class BoxDiscovery(Node):
         self._odom = None
         self._camera_info = None
         self._reported = set()
+        self._odom_origin = tuple(
+            float(self.declare_parameter(f'robot_spawn_{key}', 0.0).value)
+            for key in ('x', 'y', 'yaw'))
         self.publisher = self.create_publisher(String, '/boxes/discovered', 10)
         self.create_subscription(PoseArray, '/boxes/poses', self._boxes_callback, 10)
         self.create_subscription(Odometry, '/odom', self._odom_callback, 10)
@@ -79,7 +88,8 @@ class BoxDiscovery(Node):
         if self._odom is None or self._camera_info is None or not self._boxes:
             return
         for index in matched_box_indices(
-                msg, self._camera_info, self._odom, self._boxes):
+                msg, self._camera_info, self._odom, self._boxes,
+                self._odom_origin):
             name = f'box_hazard_{index:03d}'
             if name in self._reported:
                 continue

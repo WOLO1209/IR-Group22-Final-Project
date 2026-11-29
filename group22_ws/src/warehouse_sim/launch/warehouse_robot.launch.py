@@ -55,7 +55,7 @@ def generate_launch_description():
         DeclareLaunchArgument('x', default_value='-4.0'),
         DeclareLaunchArgument('y', default_value='0.0'),
         DeclareLaunchArgument('yaw', default_value='0.0'),
-        DeclareLaunchArgument('gz_flags', default_value='',
+        DeclareLaunchArgument('gz_flags', default_value='-v 3',
                               description='Extra gz sim flags, e.g. -s --headless-rendering'),
         DeclareLaunchArgument('random_hazards', default_value='true',
                               description='Start the random fire/box hazard_spawner'),
