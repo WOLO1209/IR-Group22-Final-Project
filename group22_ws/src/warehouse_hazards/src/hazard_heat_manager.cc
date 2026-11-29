@@ -204,7 +204,7 @@ class HazardHeatManager final : public gz::sim::System,
         if (newK >= kIgnitionTemperatureKelvin)
         {
           this->MakeOrange(_entity, _ecm);
-          this->MakeFireVisible(_entity, _ecm);
+          this->MakeFireVisible(_entity, modelName, _ecm);
         }
         return true;
       });
@@ -247,6 +247,7 @@ class HazardHeatManager final : public gz::sim::System,
   }
 
   private: void MakeFireVisible(gz::sim::Entity _entity,
+      const std::string &_modelName,
       gz::sim::EntityComponentManager &_ecm)
   {
     if (this->fireVisible.count(_entity))
@@ -266,6 +267,7 @@ class HazardHeatManager final : public gz::sim::System,
           gz::sim::components::VisibilityFlags(kFireVisibilityFlags));
     }
     this->fireVisible.insert(_entity);
+    gzmsg << "fire ignited!: " << _modelName << std::endl;
   }
 
   private: void RegisterDiscovery(const gz::msgs::StringMsg &_msg,

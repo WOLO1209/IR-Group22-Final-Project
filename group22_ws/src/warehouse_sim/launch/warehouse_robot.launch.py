@@ -9,6 +9,7 @@ Controlled experiments (defaults keep the normal behaviour):
     gz_flags:='-s --headless-rendering'  extra gz sim flags, e.g. no GUI
     random_hazards:=false                do not start the random hazard_spawner
     hazard_discovery:=false              no simulated discovery feedback to the heat manager
+    box_discovery:=false                 no simulated discovery feedback to the heat manager
     thermal_threshold:=180               historical detector threshold (default 155)
     thermal_shadow_supervisor:=true      advisory-only R6.2 shadow supervisor (default off)
     shadow_trace_path:=/abs/new.jsonl    its opt-in decision trace (file must not exist)
@@ -60,6 +61,8 @@ def generate_launch_description():
                               description='Start the random fire/box hazard_spawner'),
         DeclareLaunchArgument('hazard_discovery', default_value='true',
                               description='Start the simulation-only hazard_discovery node'),
+        DeclareLaunchArgument('box_discovery', default_value='true',
+                              description='Start the simulation-only box_discovery node'),
         DeclareLaunchArgument('thermal_threshold', default_value='155',
                               description='fire_detection hot pixel: raw intensity > this'),
         DeclareLaunchArgument('thermal_shadow_supervisor', default_value='false',
@@ -164,7 +167,7 @@ def generate_launch_description():
             'robot_spawn_yaw': ParameterValue(LaunchConfiguration('yaw'), value_type=float),
         }],
         output='screen',
-        condition=IfCondition(LaunchConfiguration('hazard_discovery')),
+        condition=IfCondition(LaunchConfiguration('box_discovery')),
     )
 
     # Camera rays in base_link from thermal observations, CameraInfo and TF.
