@@ -1,0 +1,267 @@
+[INFO] [launch]: All log files can be found below /home/imaan/.ros/log/2026-11-30-14-36-30-253035-DESKTOP-DAKE0PO-592
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [async_slam_toolbox_node-1]: process started with pid [640]
+[INFO] [gazebo-2]: process started with pid [641]
+[INFO] [create-3]: process started with pid [642]
+[INFO] [parameter_bridge-4]: process started with pid [644]
+[INFO] [fire_detection-5]: process started with pid [645]
+[INFO] [box_detection-6]: process started with pid [646]
+[INFO] [box_localisation-7]: process started with pid [647]
+[INFO] [box_discovery-8]: process started with pid [648]
+[INFO] [thermal_ray_localisation-9]: process started with pid [649]
+[INFO] [static_transform_publisher-10]: process started with pid [650]
+[INFO] [static_transform_publisher-11]: process started with pid [651]
+[INFO] [static_transform_publisher-12]: process started with pid [652]
+[create-3] [INFO] [1796049404.822335008] [ros_gz_sim]: Requesting list of world names.
+[parameter_bridge-4] [INFO] [1796049405.883452453] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796049405.884912110] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/Twist) -> /cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[static_transform_publisher-12] [INFO] [1796049406.217292345] [thermal_link_tf]: Spinning until stopped - publishing transform
+[static_transform_publisher-12] translation: ('0.185000', '-0.040000', '0.130000')
+[static_transform_publisher-12] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-12] from 'base_link' to 'thermal_link'
+[static_transform_publisher-10] [INFO] [1796049406.217777325] [lidar_link_tf]: Spinning until stopped - publishing transform
+[static_transform_publisher-10] translation: ('0.000000', '0.000000', '0.210000')
+[static_transform_publisher-10] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-10] from 'base_link' to 'lidar_link'
+[static_transform_publisher-11] [INFO] [1796049406.219656672] [camera_link_tf]: Spinning until stopped - publishing transform
+[static_transform_publisher-11] translation: ('0.185000', '0.040000', '0.130000')
+[static_transform_publisher-11] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-11] from 'base_link' to 'camera_link'
+[async_slam_toolbox_node-1] [INFO] [1796049406.297683260] [slam_toolbox]: Configuring
+[parameter_bridge-4] [INFO] [1796049406.611852377] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/odom (gz.msgs.Odometry) -> /odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796049406.812380268] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/tf (gz.msgs.Pose_V) -> /tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796049406.820262491] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/scan (gz.msgs.LaserScan) -> /scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796049406.895005270] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera/image_raw (gz.msgs.Image) -> /camera/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796049406.897481146] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera/camera_info (gz.msgs.CameraInfo) -> /camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796049406.902369228] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/thermal/image_raw (gz.msgs.Image) -> /thermal/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796049406.905917017] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/thermal/camera_info (gz.msgs.CameraInfo) -> /thermal/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796049406.908899564] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/hazards/discovered (std_msgs/msg/String) -> /hazards/discovered (gz.msgs.StringMsg)] (Lazy 0)
+[async_slam_toolbox_node-1] [INFO] [1796049407.444097391] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[box_discovery-8] [INFO] [1796049407.537194422] [box_discovery]: Box discovery (simulation ground truth) started
+[INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.
+[async_slam_toolbox_node-1] [INFO] [1796049407.580917407] [slam_toolbox]: Activating
+[create-3] [INFO] [1796049409.823407657] [ros_gz_sim]: Requesting list of world names.
+[create-3] [INFO] [1796049414.823903114] [ros_gz_sim]: Requesting list of world names.
+[create-3] [INFO] [1796049419.824280111] [ros_gz_sim]: Requesting list of world names.
+[create-3] [INFO] [1796049420.901102193] [ros_gz_sim]: Entity creation successful.
+[INFO] [create-3]: process has finished cleanly [pid 642]
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="warehouse_robot"]/link[@name="lidar_link"]/sensor[@name="lidar"]/frame_id:/home/imaan/group22/Group22-integration/group22_ws/install/warehouse_sim/share/warehouse_sim/models/warehouse_robot/model.sdf:L168]: XML Element[frame_id], child of element[sensor], not defined in SDF. Copying[frame_id] as children of [sensor].
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="warehouse_robot"]/link[@name="lidar_link"]/sensor[@name="lidar"]/gz_frame_id:/home/imaan/group22/Group22-integration/group22_ws/install/warehouse_sim/share/warehouse_sim/models/warehouse_robot/model.sdf:L169]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="warehouse_robot"]/link[@name="camera_link"]/sensor[@name="rgb_camera"]/frame_id:/home/imaan/group22/Group22-integration/group22_ws/install/warehouse_sim/share/warehouse_sim/models/warehouse_robot/model.sdf:L220]: XML Element[frame_id], child of element[sensor], not defined in SDF. Copying[frame_id] as children of [sensor].
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="warehouse_robot"]/link[@name="camera_link"]/sensor[@name="rgb_camera"]/gz_frame_id:/home/imaan/group22/Group22-integration/group22_ws/install/warehouse_sim/share/warehouse_sim/models/warehouse_robot/model.sdf:L221]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="warehouse_robot"]/link[@name="thermal_link"]/sensor[@name="thermal_camera"]/frame_id:/home/imaan/group22/Group22-integration/group22_ws/install/warehouse_sim/share/warehouse_sim/models/warehouse_robot/model.sdf:L263]: XML Element[frame_id], child of element[sensor], not defined in SDF. Copying[frame_id] as children of [sensor].
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="warehouse_robot"]/link[@name="thermal_link"]/sensor[@name="thermal_camera"]/gz_frame_id:/home/imaan/group22/Group22-integration/group22_ws/install/warehouse_sim/share/warehouse_sim/models/warehouse_robot/model.sdf:L264]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[fire_detection-5] [INFO] [1796049426.676545869] [fire_detection]: Fire detection node started (hot pixel: intensity > 155)
+[thermal_ray_localisation-9] [INFO] [1796049426.766238790] [thermal_ray_localisation]: Thermal ray localisation started: thermal_link -> base_link, principal point shift -0.5 px, rep103_body camera frame
+[box_detection-6] [INFO] [1796049426.796823497] [box_detection]: RGB box detector started
+[thermal_ray_localisation-9] [INFO] [1796049431.021266418] [thermal_ray_localisation]: Thermal calibration accepted and frozen for this session: 320 x 240, fx=277.1914 fy=277.1914, published principal point (160.0, 120.0) -> (159.5, 119.5)
+[async_slam_toolbox_node-1] Info: clipped range threshold to be within minimum and maximum range!
+[async_slam_toolbox_node-1] Registering sensor: [Custom Described Lidar]
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="warehouse_robot"]/link[@name="lidar_link"]/sensor[@name="lidar"]/frame_id:<data-string>:L291]: XML Element[frame_id], child of element[sensor], not defined in SDF. Copying[frame_id] as children of [sensor].
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="warehouse_robot"]/link[@name="lidar_link"]/sensor[@name="lidar"]/gz_frame_id:<data-string>:L292]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="warehouse_robot"]/link[@name="camera_link"]/sensor[@name="rgb_camera"]/frame_id:<data-string>:L339]: XML Element[frame_id], child of element[sensor], not defined in SDF. Copying[frame_id] as children of [sensor].
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="warehouse_robot"]/link[@name="camera_link"]/sensor[@name="rgb_camera"]/gz_frame_id:<data-string>:L340]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="warehouse_robot"]/link[@name="thermal_link"]/sensor[@name="thermal_camera"]/frame_id:<data-string>:L392]: XML Element[frame_id], child of element[sensor], not defined in SDF. Copying[frame_id] as children of [sensor].
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="warehouse_robot"]/link[@name="thermal_link"]/sensor[@name="thermal_camera"]/gz_frame_id:<data-string>:L393]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[box_detection-6] [INFO] [1796049436.621769529] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049444.621891320] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049453.040406064] [box_detection]: RGB frame contains 1 box candidate(s)
+[parameter_bridge-4] [INFO] [1796049459.361123650] [ros_gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[box_detection-6] [INFO] [1796049460.820927234] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049475.443928818] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049489.981362260] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049497.764615937] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049518.323901526] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049525.472414173] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049533.221260883] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049547.676198521] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049555.477266199] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049563.452950746] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796049571.422748494] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049579.013453547] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049586.345075489] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049593.675063174] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049601.008709225] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049608.287997618] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796049615.286332848] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049623.332673391] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049630.825370042] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049638.746580115] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796049646.523147227] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049653.567112723] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049660.859013829] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049668.353962226] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049675.661876703] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796049682.888390959] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796049690.069374912] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796049699.093403235] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796049706.491727868] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049715.463185287] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049722.754422206] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049729.712848605] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049736.744854091] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049743.939666725] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049751.156299015] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796049758.626625010] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049774.312654253] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049782.191139921] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049790.044405635] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796049798.079205006] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049805.684490237] [box_detection]: RGB frame contains 1 box candidate(s)
+[async_slam_toolbox_node-1] [INFO] [1796049807.674431960] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 100.400 for reason 'discarding message because the queue is full'
+[box_detection-6] [INFO] [1796049813.241257807] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049821.267210407] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049829.557522999] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049844.764630221] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049854.636363932] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049870.436970437] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049878.932120616] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049886.542565894] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049893.978858425] [box_detection]: RGB frame contains 3 box candidate(s)
+[async_slam_toolbox_node-1] WARNING: Logging before InitGoogleLogging() is written to STDERR
+[async_slam_toolbox_node-1] W20261130 14:44:56.714432   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261130 14:44:57.699188   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261130 14:45:00.102725   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261130 14:45:01.603276   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[box_detection-6] [INFO] [1796049901.909560519] [box_detection]: RGB frame contains 2 box candidate(s)
+[async_slam_toolbox_node-1] W20261130 14:45:02.686007   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261130 14:45:03.875787   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261130 14:45:04.881916   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261130 14:45:06.115069   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261130 14:45:07.105149   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261130 14:45:08.518102   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261130 14:45:09.563741   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[box_detection-6] [INFO] [1796049909.647608419] [box_detection]: RGB frame contains 1 box candidate(s)
+[async_slam_toolbox_node-1] W20261130 14:45:10.878624   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261130 14:45:11.899362   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261130 14:45:13.067596   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261130 14:45:14.105921   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261130 14:45:15.628631   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[box_detection-6] [INFO] [1796049917.546445383] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049925.701719011] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049933.693176657] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049941.432054717] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049949.868059677] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049957.933549734] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049966.387993839] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049974.880210859] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796049982.575198236] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796049990.656355750] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796049998.566503736] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796050006.697376030] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796050014.505378211] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796050022.721700822] [box_detection]: RGB frame contains 2 box candidate(s)
+[async_slam_toolbox_node-1] [INFO] [1796050026.472087025] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 154.800 for reason 'discarding message because the queue is full'
+[box_detection-6] [INFO] [1796050030.839430431] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050038.984839142] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796050047.451829763] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050069.596180487] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050078.430442567] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050086.531033356] [box_detection]: RGB frame contains 1 box candidate(s)
+[async_slam_toolbox_node-1] [INFO] [1796050092.910418433] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 171.300 for reason 'discarding message because the queue is full'
+[box_detection-6] [INFO] [1796050095.141828936] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050103.961000377] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796050112.489232545] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796050120.618306869] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050128.350054097] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050136.435894955] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050144.913986400] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796050153.025175809] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796050161.297438801] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796050169.331262449] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796050178.081621002] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796050186.110675307] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050194.466383512] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050224.677673367] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050247.303781298] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050255.646853852] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050263.538085374] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050270.507262482] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050278.024555049] [box_detection]: RGB frame contains 1 box candidate(s)
+[async_slam_toolbox_node-1] [INFO] [1796050281.314447291] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 218.700 for reason 'discarding message because the queue is full'
+[box_detection-6] [INFO] [1796050286.115378236] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050295.567001008] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050303.881405165] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050311.458983140] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050319.452924665] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050328.391958153] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050336.346861650] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050343.686381581] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050351.968389158] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050360.391484132] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050367.713441045] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050375.394124488] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050384.042756685] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050392.528850794] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050400.024989086] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050407.629333554] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050415.419502859] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050422.940513730] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050431.308253597] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050439.145661270] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796050447.497916069] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050456.006711831] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050463.826574832] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796050471.565062713] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796050479.740474910] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796050488.150621856] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796050496.079360496] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796050504.517917134] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050513.798924437] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050522.228375697] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050537.453549263] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050545.906655815] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050554.592350305] [box_detection]: RGB frame contains 1 box candidate(s)
+[async_slam_toolbox_node-1] [INFO] [1796050581.643945226] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 293.400 for reason 'discarding message because the queue is full'
+[box_detection-6] [INFO] [1796050583.420662637] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050592.213125275] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050601.481259776] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050609.857578913] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050617.847304273] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050625.294235967] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050640.446883500] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050647.518490947] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050669.342831225] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050677.316767049] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050712.023992190] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050726.204773369] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796050733.393327086] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050740.705905155] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050747.935216884] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050754.962244016] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050762.651674136] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050770.251126808] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050778.643271030] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050785.852134543] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050793.200223789] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050802.545522925] [box_detection]: RGB frame contains 1 box candidate(s)
+[async_slam_toolbox_node-1] W20261130 15:00:07.831441   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261130 15:00:09.666271   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261130 15:00:11.708890   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[box_detection-6] [INFO] [1796050812.048738105] [box_detection]: RGB frame contains 1 box candidate(s)
+[async_slam_toolbox_node-1] W20261130 15:00:14.491039   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261130 15:00:14.772544   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261130 15:00:15.989307   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261130 15:00:16.932689   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261130 15:00:18.658975   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[box_detection-6] [INFO] [1796050820.277557355] [box_detection]: RGB frame contains 2 box candidate(s)
+[async_slam_toolbox_node-1] W20261130 15:00:21.059674   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261130 15:00:22.356345   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261130 15:00:23.376974   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261130 15:00:24.845575   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261130 15:00:25.721784   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261130 15:00:27.140036   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261130 15:00:28.096185   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[box_detection-6] [INFO] [1796050828.140087343] [box_detection]: RGB frame contains 1 box candidate(s)
+[async_slam_toolbox_node-1] W20261130 15:00:29.605964   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261130 15:00:31.036448   640 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[box_detection-6] [INFO] [1796050838.021014639] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050856.280915509] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796050863.932206512] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050887.424462712] [box_detection]: RGB frame contains 2 box candidate(s)
+[async_slam_toolbox_node-1] [INFO] [1796050890.051581732] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 372.600 for reason 'discarding message because the queue is full'
+[box_detection-6] [INFO] [1796050895.977847168] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050905.609908439] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050914.371405243] [box_detection]: RGB frame contains 2 box candidate(s)
+[box_detection-6] [INFO] [1796050924.848777714] [box_detection]: RGB frame contains 1 box candidate(s)
+[box_detection-6] [INFO] [1796050942.834636119] [box_detection]: RGB frame contains 1 box candidate(s)

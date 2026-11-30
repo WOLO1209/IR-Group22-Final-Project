@@ -1,0 +1,16 @@
+[INFO] [1796050947.134784275] [map_saver]: 
+	map_saver lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796050947.137063371] [map_saver]: Creating
+[INFO] [1796050947.142095463] [map_saver]: Configuring
+[INFO] [1796050947.306401197] [map_saver]: Saving map from 'map' topic to '/home/imaan/group22/Group22-integration/test-results/warehouse-a-explore-20261130-143618/warehouse_a_map' file
+[WARN] [1796050947.306474897] [map_saver]: Free threshold unspecified. Setting it to default value: 0.250000
+[WARN] [1796050947.306493597] [map_saver]: Occupied threshold unspecified. Setting it to default value: 0.650000
+[WARN] [1796050948.925816140] [map_io]: Image format unspecified. Setting it to: pgm
+[INFO] [1796050948.925910439] [map_io]: Received a 283 X 204 map @ 0.05 m/pix
+[INFO] [1796050949.061558312] [map_io]: Writing map occupancy data to /home/imaan/group22/Group22-integration/test-results/warehouse-a-explore-20261130-143618/warehouse_a_map.pgm
+[INFO] [1796050949.071917395] [map_io]: Writing map metadata to /home/imaan/group22/Group22-integration/test-results/warehouse-a-explore-20261130-143618/warehouse_a_map.yaml
+[INFO] [1796050949.075685988] [map_io]: Map saved
+[INFO] [1796050949.075728088] [map_saver]: Map saved successfully
+[INFO] [1796050949.096120054] [map_saver]: Destroying

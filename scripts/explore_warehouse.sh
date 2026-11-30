@@ -64,7 +64,7 @@ ros2 run warehouse_sim frontier_explorer --navigate 2>&1 \
 
 echo "Saving the latest SLAM map..."
 if ! timeout 30s ros2 run nav2_map_server map_saver_cli \
-    -f "$run_dir/warehouse_a_map" >"$run_dir/map-save.log" 2>&1; then
+    -f "$run_dir/warehouse_a_map" --ros-args -p save_map_timeout:=15.0 >"$run_dir/map-save.log" 2>&1; then
     echo "Map save failed. Check $run_dir/map-save.log"
 fi
 
