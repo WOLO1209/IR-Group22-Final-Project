@@ -1,0 +1,12 @@
+== aisle-20261129-011514
+PASS  Nav2 result SUCCEEDED
+FAIL  first plan runs the length of the aisle
+FAIL  driven path runs the length of the aisle
+FAIL  clearance to rack faces above 0.22 m
+closest approach to box site 2.16 m, aisle clearance nan m, 125 poses
+== aisle-20261129-012730
+FAIL  Nav2 result SUCCEEDED
+FAIL  first plan runs the length of the aisle
+FAIL  driven path runs the length of the aisle
+FAIL  clearance to rack faces above 0.22 m
+closest approach to box site 0.86 m, aisle clearance 0.15 m, 170 poses
