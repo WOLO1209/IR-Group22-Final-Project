@@ -64,7 +64,11 @@ def select_goal(grid, frame, robot_xy, attempted=(), radius=0.22):
         raise ValueError('Robot pose lacks mapped footprint clearance. Check /map and TF.')
 
     distance, nearest = ndimage.distance_transform_edt(~edge, return_indices=True)
-    candidates = safe & (distance * frame.resolution <= radius + 0.25)
+    # Leave additional clearance around frontier goals.
+    goal_clearance = (clearance - math.sqrt(0.5)) * frame.resolution
+    candidates = (goal_clearance >= radius + 0.05) & (
+        distance * frame.resolution <= radius + 0.25
+    )
     rows, cols = np.nonzero(candidates)
     # A thin wall can separate a goal from a nearby frontier. Check the sight line.
     er, ec = nearest[:, rows, cols]
