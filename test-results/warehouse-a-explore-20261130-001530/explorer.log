@@ -1,0 +1,84 @@
+[37;1m2026-11-30 00:15:58.543 [31;1m[[37;1mRTPS_TRANSPORT_SHM[31;1m Error] [37mFailed init_port fastrtps_port7013: open_and_lock_file failed[34;1m -> Function [36mopen_port_internal[m
+[37;1m2026-11-30 00:15:58.554 [31;1m[[37;1mRTPS_TRANSPORT_SHM[31;1m Error] [37mFailed init_port fastrtps_port7031: open_and_lock_file failed[34;1m -> Function [36mopen_port_internal[m
+[INFO] [1795997762.409338254] [frontier_explorer]: Frontier approach in map: x=0.01, y=-0.41, yaw=-2.62, grid route=0.40 m, boundary=445 cells.
+[INFO] [1795997782.416501278] [frontier_explorer]: Reached frontier approach 1.
+[INFO] [1795997783.016958050] [frontier_explorer]: Frontier approach in map: x=-0.60, y=-0.16, yaw=-2.43, grid route=0.70 m, boundary=4 cells.
+[INFO] [1795997799.189241302] [frontier_explorer]: Reached frontier approach 2.
+[INFO] [1795997800.986563528] [frontier_explorer]: Frontier approach in map: x=-1.15, y=1.33, yaw=2.43, grid route=2.35 m, boundary=4 cells.
+[INFO] [1795997827.636881715] [frontier_explorer]: Reached frontier approach 3.
+[INFO] [1795997829.040789389] [frontier_explorer]: Frontier approach in map: x=-2.05, y=1.96, yaw=1.68, grid route=1.85 m, boundary=22 cells.
+[INFO] [1795997842.950269989] [frontier_explorer]: Reached frontier approach 4.
+[INFO] [1795997845.137789482] [frontier_explorer]: Frontier approach in map: x=-2.46, y=2.26, yaw=0.40, grid route=1.00 m, boundary=32 cells.
+[INFO] [1795997900.142491592] [frontier_explorer]: Reached frontier approach 5.
+[INFO] [1795997901.040667750] [frontier_explorer]: Frontier approach in map: x=-2.38, y=2.96, yaw=0.86, grid route=0.95 m, boundary=50 cells.
+[INFO] [1795997957.086827239] [frontier_explorer]: Reached frontier approach 6.
+[INFO] [1795997958.993714601] [frontier_explorer]: Frontier approach in map: x=-2.48, y=3.46, yaw=-0.11, grid route=0.75 m, boundary=77 cells.
+[INFO] [1795997983.491548253] [frontier_explorer]: Reached frontier approach 7.
+[INFO] [1795997985.039605666] [frontier_explorer]: Frontier approach in map: x=-2.08, y=3.76, yaw=-1.17, grid route=0.90 m, boundary=59 cells.
+[INFO] [1795998023.033243847] [frontier_explorer]: Reached frontier approach 8.
+[INFO] [1795998025.113815484] [frontier_explorer]: Frontier approach in map: x=-1.58, y=3.81, yaw=-0.93, grid route=0.85 m, boundary=31 cells.
+[INFO] [1795998056.107782838] [frontier_explorer]: Reached frontier approach 9.
+[INFO] [1795998057.136130377] [frontier_explorer]: Frontier approach in map: x=0.17, y=3.81, yaw=-0.22, grid route=2.00 m, boundary=1359 cells.
+[INFO] [1795998097.504288459] [frontier_explorer]: Reached frontier approach 10.
+[INFO] [1795998099.042962689] [frontier_explorer]: Frontier approach in map: x=0.72, y=3.96, yaw=-0.11, grid route=0.75 m, boundary=8 cells.
+[INFO] [1795998107.569615189] [frontier_explorer]: Reached frontier approach 11.
+[INFO] [1795998108.994877204] [frontier_explorer]: Frontier approach in map: x=1.22, y=3.91, yaw=-0.14, grid route=0.70 m, boundary=66 cells.
+[INFO] [1795998116.705507183] [frontier_explorer]: Reached frontier approach 12.
+[INFO] [1795998117.087109610] [frontier_explorer]: Frontier approach in map: x=1.62, y=4.21, yaw=-0.88, grid route=0.90 m, boundary=50 cells.
+[INFO] [1795998135.470121231] [frontier_explorer]: Reached frontier approach 13.
+[INFO] [1795998137.222132932] [frontier_explorer]: Frontier approach in map: x=1.87, y=3.66, yaw=-2.19, grid route=0.80 m, boundary=25 cells.
+[INFO] [1795998162.803995724] [frontier_explorer]: Reached frontier approach 14.
+[INFO] [1795998165.170508204] [frontier_explorer]: Frontier approach in map: x=1.92, y=3.16, yaw=-2.94, grid route=0.90 m, boundary=18 cells.
+[INFO] [1795998208.628320122] [frontier_explorer]: Reached frontier approach 15.
+[INFO] [1795998209.168572054] [frontier_explorer]: Frontier approach in map: x=4.92, y=3.41, yaw=-0.71, grid route=2.95 m, boundary=4 cells.
+[INFO] [1795998290.167587576] [frontier_explorer]: Reached frontier approach 16.
+[INFO] [1795998291.142362441] [frontier_explorer]: Frontier approach in map: x=5.52, y=3.41, yaw=-0.71, grid route=0.85 m, boundary=27 cells.
+[INFO] [1795998322.885654231] [frontier_explorer]: Reached frontier approach 17.
+[INFO] [1795998324.287235881] [frontier_explorer]: Frontier approach in map: x=6.02, y=3.51, yaw=-1.79, grid route=0.70 m, boundary=40 cells.
+[INFO] [1795998365.038346380] [frontier_explorer]: Reached frontier approach 18.
+[INFO] [1795998366.743731632] [frontier_explorer]: Frontier approach in map: x=6.17, y=3.01, yaw=-1.57, grid route=0.90 m, boundary=68 cells.
+[INFO] [1795998423.128292309] [frontier_explorer]: Reached frontier approach 19.
+[INFO] [1795998425.219173916] [frontier_explorer]: Frontier approach in map: x=7.47, y=3.41, yaw=-0.71, grid route=1.55 m, boundary=28 cells.
+[INFO] [1795998483.808558792] [frontier_explorer]: Reached frontier approach 20.
+[INFO] [1795998485.153226984] [frontier_explorer]: Frontier approach in map: x=7.97, y=3.56, yaw=-1.68, grid route=0.70 m, boundary=52 cells.
+[INFO] [1795998519.642334857] [frontier_explorer]: Reached frontier approach 21.
+[INFO] [1795998523.262141131] [frontier_explorer]: Frontier approach in map: x=8.12, y=3.06, yaw=-2.76, grid route=0.75 m, boundary=105 cells.
+[INFO] [1795998594.572287474] [frontier_explorer]: Reached frontier approach 22.
+[INFO] [1795998595.272151886] [frontier_explorer]: Frontier approach in map: x=8.12, y=2.31, yaw=-2.19, grid route=1.05 m, boundary=384 cells.
+[INFO] [1795998636.584291647] [frontier_explorer]: Reached frontier approach 23.
+[INFO] [1795998637.178738519] [frontier_explorer]: Frontier approach in map: x=8.17, y=0.51, yaw=-2.28, grid route=2.05 m, boundary=10 cells.
+[INFO] [1795998681.196604491] [frontier_explorer]: Reached frontier approach 24.
+[INFO] [1795998683.219798679] [frontier_explorer]: Frontier approach in map: x=8.27, y=-2.59, yaw=-2.43, grid route=3.30 m, boundary=234 cells.
+[INFO] [1795998742.155012140] [frontier_explorer]: Reached frontier approach 25.
+[INFO] [1795998743.224951337] [frontier_explorer]: Frontier approach in map: x=8.27, y=-3.09, yaw=2.68, grid route=0.85 m, boundary=39 cells.
+[INFO] [1795998772.118092719] [frontier_explorer]: Reached frontier approach 26.
+[INFO] [1795998773.225470832] [frontier_explorer]: Frontier approach in map: x=8.92, y=-2.84, yaw=-0.11, grid route=0.70 m, boundary=54 cells.
+[INFO] [1795998806.366890311] [frontier_explorer]: Reached frontier approach 27.
+[INFO] [1795998807.341681210] [frontier_explorer]: Frontier approach in map: x=9.22, y=-3.24, yaw=1.21, grid route=1.00 m, boundary=35 cells.
+[WARN] [1795998988.442761793] [frontier_explorer]: Approach unavailable (Nav2 104); trying elsewhere.
+[INFO] [1795998989.162217205] [frontier_explorer]: Frontier approach in map: x=9.72, y=-3.14, yaw=1.57, grid route=1.10 m, boundary=35 cells.
+[INFO] [1795999149.117338658] [frontier_explorer]: Reached frontier approach 29.
+[INFO] [1795999149.255194122] [frontier_explorer]: Frontier approach in map: x=10.22, y=-3.19, yaw=2.28, grid route=0.75 m, boundary=93 cells.
+[INFO] [1795999204.362821118] [frontier_explorer]: Reached frontier approach 30.
+[INFO] [1795999207.326060996] [frontier_explorer]: Frontier approach in map: x=10.22, y=-2.69, yaw=3.14, grid route=0.70 m, boundary=105 cells.
+[INFO] [1795999368.908825301] [frontier_explorer]: Reached frontier approach 31.
+[INFO] [1795999370.592982527] [frontier_explorer]: Frontier approach in map: x=10.22, y=-1.89, yaw=2.28, grid route=1.10 m, boundary=4 cells.
+[INFO] [1795999416.549270180] [frontier_explorer]: Reached frontier approach 32.
+[INFO] [1795999417.220991759] [frontier_explorer]: Frontier approach in map: x=10.22, y=0.16, yaw=2.43, grid route=2.30 m, boundary=4 cells.
+[WARN] [1795999570.171788725] [frontier_explorer]: Approach unavailable (Nav2 208); trying elsewhere.
+[INFO] [1795999571.434373618] [frontier_explorer]: Frontier approach in map: x=9.44, y=3.69, yaw=0.95, grid route=4.30 m, boundary=93 cells.
+[WARN] [1795999714.738816568] [frontier_explorer]: Approach unavailable (Nav2 208); trying elsewhere.
+[INFO] [1795999715.275859666] [frontier_explorer]: Frontier approach in map: x=9.94, y=3.64, yaw=-1.57, grid route=3.30 m, boundary=23 cells.
+[WARN] [1795999790.766005410] [frontier_explorer]: Approach unavailable (Nav2 208); trying elsewhere.
+[INFO] [1795999791.307676183] [frontier_explorer]: Frontier approach in map: x=10.44, y=3.64, yaw=-1.57, grid route=4.20 m, boundary=23 cells.
+[WARN] [1795999885.302006547] [frontier_explorer]: Approach unavailable (Nav2 208); trying elsewhere.
+[INFO] [1795999887.389081650] [frontier_explorer]: Frontier approach in map: x=10.19, y=4.09, yaw=1.11, grid route=4.00 m, boundary=93 cells.
+[WARN] [1795999964.876748929] [frontier_explorer]: Approach unavailable (Nav2 208); trying elsewhere.
+[INFO] [1795999965.368349445] [frontier_explorer]: Frontier approach in map: x=10.69, y=4.09, yaw=1.89, grid route=4.90 m, boundary=93 cells.
+[WARN] [1796000069.989853465] [frontier_explorer]: Approach unavailable (Nav2 208); trying elsewhere.
+[INFO] [1796000071.304673657] [frontier_explorer]: Frontier approach in map: x=6.29, y=-3.16, yaw=3.03, grid route=7.20 m, boundary=20 cells.
+[INFO] [1796000217.461748855] [frontier_explorer]: Reached frontier approach 39.
+[INFO] [1796000219.318952835] [frontier_explorer]: Frontier approach in map: x=6.30, y=0.74, yaw=3.14, grid route=4.25 m, boundary=10 cells.
+[WARN] [1796000397.153619435] [frontier_explorer]: Approach unavailable (Nav2 208); trying elsewhere.
+[ERROR] [1796000397.278385091] [frontier_explorer]: Robot pose lacks mapped footprint clearance. Check /map and TF.
+[ros2run]: Process exited with failure 1
