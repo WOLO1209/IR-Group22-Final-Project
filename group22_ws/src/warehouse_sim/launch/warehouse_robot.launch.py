@@ -153,6 +153,13 @@ def generate_launch_description():
         output='screen',
     )
 
+    box_localisation = Node(
+        package='warehouse_sim',
+        executable='box_localisation',
+        parameters=[{'use_sim_time': True}],
+        output='screen',
+    )
+
     box_discovery = Node(
         package='warehouse_sim',
         executable='box_discovery',
@@ -209,6 +216,7 @@ def generate_launch_description():
         fire_detection,
         hazard_discovery,
         box_detection,
+        box_localisation,
         box_discovery,
         thermal_ray_localisation,
         thermal_shadow_supervisor,
