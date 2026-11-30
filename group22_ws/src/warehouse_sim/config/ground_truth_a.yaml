@@ -1,0 +1,84 @@
+# Ground-truth static obstacles of warehouse_a, taken from the <collision> blocks in worlds/warehouse_a.sdf.
+# Frame: Gazebo world frame (origin at the warehouse centre, x east, y north), metres / radians.
+# x, y: axis-aligned footprint on the floor [min, max]. height: top of the obstacle.
+# Fires and boxes are spawned at random at run time and are not listed here (see /hazards/poses, /boxes/poses).
+world: warehouse_a
+frame_id: world
+interior:
+  x: [-7, 7]
+  y: [-5, 5]
+default_start: {x: -4, y: 0, yaw: 0}
+# Free start poses (checked: robot radius 0.2 m clear of every obstacle).
+start_poses:
+  - {x: -4, y: 0, yaw: 0}
+  - {x: -6, y: 4.2, yaw: 0}
+  - {x: -1, y: -4, yaw: 1.5708}
+  - {x: 2.5, y: 0, yaw: 1.5708}
+  - {x: 6.4, y: -4, yaw: 3.1416}
+obstacles:
+  - name: wall_north
+    type: wall
+    center: [0, 5.1]
+    x: [-7, 7]
+    y: [5, 5.2]
+    height: 2
+  - name: wall_south
+    type: wall
+    center: [0, -5.1]
+    x: [-7, 7]
+    y: [-5.2, -5]
+    height: 2
+  - name: wall_east
+    type: wall
+    center: [7.1, 0]
+    x: [7, 7.2]
+    y: [-5.2, 5.2]
+    height: 2
+  - name: wall_west
+    type: wall
+    center: [-7.1, 0]
+    x: [-7.2, -7]
+    y: [-5.2, 5.2]
+    height: 2
+  - name: rack_1
+    type: rack
+    center: [1.5, 0]
+    x: [1.2, 1.8]
+    y: [-3, 3]
+    height: 1.8
+  - name: rack_2
+    type: rack
+    center: [3.5, 0]
+    x: [3.2, 3.8]
+    y: [-3, 3]
+    height: 1.8
+  - name: rack_3
+    type: rack
+    center: [5.5, 0]
+    x: [5.2, 5.8]
+    y: [-3, 3]
+    height: 1.8
+  - name: pallet_stack_1
+    type: pallet_stack
+    center: [-5.5, 2.8]
+    x: [-6.1, -4.9]
+    y: [2.3, 3.3]
+    height: 1.35
+  - name: pallet_stack_2
+    type: pallet_stack
+    center: [-3, 2.8]
+    x: [-3.6, -2.4]
+    y: [2.3, 3.3]
+    height: 0.95
+  - name: pallet_stack_3
+    type: pallet_stack
+    center: [-5.5, -2.8]
+    x: [-6.1, -4.9]
+    y: [-3.3, -2.3]
+    height: 1.75
+  - name: pallet_stack_4
+    type: pallet_stack
+    center: [5, 4.2]
+    x: [4.4, 5.6]
+    y: [3.7, 4.7]
+    height: 0.95

@@ -1,0 +1,888 @@
+{
+ "version": 1,
+ "status": "frozen",
+ "purpose": "R6.4 held-out matched-stream comparison of DETECTION, MOTION and MOTION_DIRECTION.",
+ "freeze": {
+  "policy_config": {
+   "max_age_ns": 300000000,
+   "motion_alignment_ns": 50000000,
+   "min_forward_speed_mps": 0.05,
+   "max_yaw_rate_radps": 0.2,
+   "max_heading_change_rad": 0.08726646259971647,
+   "max_displacement_m": 0.2,
+   "entry_half_angle_rad": 0.2617993877991494,
+   "maintenance_half_angle_rad": 0.3490658503988659,
+   "required_votes": 2,
+   "window_frames": 3,
+   "persistence_span_ns": 300000000,
+   "current_motion_freshness_ns": 75000000
+  },
+  "coordinator_settings": {
+   "camera_frame": "thermal_link",
+   "ray_frame": "base_link",
+   "odom_frame": "odom",
+   "base_frame": "base_link",
+   "join_timeout_sec": 0.1,
+   "preview_after_sec": 0.05,
+   "max_pending_observations": 4,
+   "max_early_rays": 8,
+   "early_ray_ttl_sec": 1.0,
+   "odometry_history": 40,
+   "future_tolerance_ns": 500000000,
+   "heartbeat_period_sec": 0.5
+  },
+  "scoring_version": "r63-score-2"
+ },
+ "workload": {
+  "launch": "ros2 launch warehouse_sim warehouse_robot.launch.py (via evaluation/run_trial.sh, headless, isolated ROS domain and GZ partition)",
+  "launch_args": "random_hazards:=false hazard_discovery:=false thermal_shadow_supervisor:=true shadow_trace_path:=OUT/trace.jsonl x:=START.x y:=START.y yaw:=START.yaw (thermal_threshold default 155)",
+  "nodes": "default launch: bridge, fire_detection, thermal_ray_localisation, box_detection, box_discovery, supervisor; no hazard_spawner, no hazard_discovery",
+  "motion_owner": "evaluation/shadow_trial.py is the only /cmd_vel publisher (checked at start and end); no team navigation workload is present in this repository",
+  "recording": "supervisor trace (format 2, metadata first) + driver record: observer /clock (expected 1 kHz), advisory receipts, SceneBroadcaster world poses (separate recorder process, ~60 Hz), fixture truth",
+  "command": "bash evaluation/run_trial.sh OUT \"LAUNCH_ARGS\" shadow_trial.py evaluation/scenarios/r64_protocol.json TRIAL_ID OUT/driver.json; then python3 evaluation/shadow_summary.py evaluation/scenarios/r64_protocol.json OUT/trace.jsonl OUT/driver.json OUT/report.json"
+ },
+ "repetitions": "one fresh launch per trial; 18 primary trials; all three modes scored concurrently on every drive (54 matched policy-trial outcomes)",
+ "run_order": [
+  "direct_3",
+  "offaxis_3",
+  "turn_2",
+  "stationary_1",
+  "stationary_2",
+  "direct_2",
+  "offaxis_1",
+  "curved_2",
+  "far_turn_2",
+  "curved_3",
+  "far_turn_1",
+  "turn_1",
+  "turn_3",
+  "direct_1",
+  "far_turn_3",
+  "stationary_3",
+  "offaxis_2",
+  "curved_1"
+ ],
+ "replacement_rule": "Only a trial the scorer marks invalid under invalid_run_rules may be replaced, by rerunning the same trial id in a new fresh launch after the remaining order (at most two replacements per trial). Every attempt, with its invalid reasons, stays in the trial ledger and the attempted-run denominator.",
+ "invalid_run_rules": [
+  "ambiguous fixture: not created/verified as declared, another heated model present, or fixture absent/changed at the end",
+  "reset, backward time or more than one supervisor session; trace chain or replay failure; trace without metadata",
+  "unplanned pause: simulation time not advancing for more than max_clock_stall_s of observer steady time after fixture verification",
+  "irrecoverably incomplete recorder groups: any published group decided between the first driver mark and the end mark missing or partial at the observer; receipts that do not match the trace; trace ending before the end mark",
+  "absent truth: world-pose gap above max_pose_gap_s in the scored interval; observer clock samples around complete-group receipt separated by more than max_receipt_clock_uncertainty_s",
+  "materially off-script trajectory: path deviation above path_tolerance_m or heading deviation above heading_tolerance_deg; positive without an unambiguous held entry or not clearly outside at window start; negative within zone + clearance_margin_m before the look-ahead ends",
+  "truncated recording or window inside the warm-up guard",
+  "Not invalidating (scored outcomes): missing thermal, ray or odometry inputs, startup delay, late advice or a genuine miss while recording and truth remain valid. Intentional fault probes are scored separately and never enter the primary set."
+ ],
+ "rules": {
+  "zone_radius_m": 1.0,
+  "clearance_margin_m": 0.3,
+  "lookahead_s": 3.0,
+  "positive_window_s": [
+   -3.0,
+   -0.5
+  ],
+  "late_window_s": [
+   -0.5,
+   1.0
+  ],
+  "negative_window_duration_s": 2.5,
+  "inside_hold_s": 0.5,
+  "warmup_guard_s": 1.0,
+  "end_guard_s": 1.0,
+  "max_pose_gap_s": 0.1,
+  "path_tolerance_m": 0.3,
+  "heading_tolerance_deg": 15.0,
+  "max_clock_stall_s": 1.0,
+  "obstacle_clearance_m": 0.33,
+  "max_receipt_clock_uncertainty_s": 0.02
+ },
+ "metrics": {
+  "primary": "Per mode and trial, credit an authoritative request valid for positive duration in the positive window after receipt of its complete group. Map group completion to the observer /clock stamp from the first callback at or after the last message receipt. Apply groups in sequence order, no earlier than their decision times. Classify as timely_carry_in, timely_new, late_only or absent.",
+  "coverage": "positive-window recommendation coverage: expiry-aware union of valid delivered request intervals / window length (zero for misses)",
+  "negatives": "nuisance-active seconds per observed negative second, negatives with any valid request, new nuisance onsets, unnecessary carry-ins",
+  "latency": "from window start to the first credited instant for newly available timely advice; carry-ins and misses reported separately (no finite latency)",
+  "diagnostics": "policy-time support and coverage, receipt sensitivity using the observer /clock callback at or before group completion, episodes and classified endings (motion change, motion-support lapse, thermal expiry, empty frame, missing rays, direction change), input availability (joins, directional availability, clipping, odometry gaps and processing age), publication and receipt timing",
+  "receipt_clock": "The two mappings estimate receipt time on the sampled observer clock. Transport and callback scheduling can delay both stamps relative to simulator time."
+ },
+ "analysis": {
+  "primary_comparisons": [
+   "MOTION vs DETECTION: stationary and turn-in-place nuisance occupancy",
+   "MOTION_DIRECTION vs MOTION: off-axis pass nuisance occupancy",
+   "for both: paired timely-support outcomes and positive-window coverage on every direct and curved approach"
+  ],
+  "separately": "far-aligned-then-turn-away results, even if all modes request",
+  "report": "per-trial paired outcomes, family-level counts, discordant pairs, paired differences in nuisance occupancy and coverage, numerators and denominators for carry-ins, misses and input availability; no significance test or non-inferiority claim from six positives",
+  "reference": "always-no-request: zero nuisance and every positive missed by construction (illustrative only)",
+  "limits": "advice delivered before a scripted near approach on unchanged trajectories; says nothing about what would happen if the robot obeyed it; the 1.0 m zone is an evaluator convention, not a safety distance"
+ },
+ "trials": {
+  "direct_1": {
+   "family": "direct_approach",
+   "label": "positive",
+   "start": {
+    "x": 2.5,
+    "y": -2.4,
+    "yaw": 1.5708
+   },
+   "fixture": {
+    "x": 2.5,
+    "y": 1.6,
+    "kelvin": 473.15
+   },
+   "segments": [
+    {
+     "label": "cold",
+     "s": 2.0
+    },
+    {
+     "label": "create_fixture"
+    },
+    {
+     "label": "stationary",
+     "s": 1.5
+    },
+    {
+     "label": "advance",
+     "s": 13.0,
+     "v": 0.25
+    },
+    {
+     "label": "stop",
+     "s": 1.5
+    }
+   ],
+   "window": {
+    "kind": "entry"
+   }
+  },
+  "direct_2": {
+   "family": "direct_approach",
+   "label": "positive",
+   "start": {
+    "x": -3.0,
+    "y": -4.0,
+    "yaw": 0.0
+   },
+   "fixture": {
+    "x": 1.0,
+    "y": -4.0,
+    "kelvin": 473.15
+   },
+   "segments": [
+    {
+     "label": "cold",
+     "s": 2.0
+    },
+    {
+     "label": "create_fixture"
+    },
+    {
+     "label": "stationary",
+     "s": 1.5
+    },
+    {
+     "label": "advance",
+     "s": 16.0,
+     "v": 0.2
+    },
+    {
+     "label": "stop",
+     "s": 1.5
+    }
+   ],
+   "window": {
+    "kind": "entry"
+   }
+  },
+  "direct_3": {
+   "family": "direct_approach",
+   "label": "positive",
+   "start": {
+    "x": -4.0,
+    "y": -1.5,
+    "yaw": 0.3491
+   },
+   "fixture": {
+    "x": -0.711,
+    "y": -0.303,
+    "kelvin": 473.15
+   },
+   "segments": [
+    {
+     "label": "cold",
+     "s": 2.0
+    },
+    {
+     "label": "create_fixture"
+    },
+    {
+     "label": "stationary",
+     "s": 1.5
+    },
+    {
+     "label": "advance",
+     "s": 9.33,
+     "v": 0.3
+    },
+    {
+     "label": "stop",
+     "s": 1.5
+    }
+   ],
+   "window": {
+    "kind": "entry"
+   }
+  },
+  "curved_1": {
+   "family": "curved_approach",
+   "label": "positive",
+   "start": {
+    "x": -4.5,
+    "y": 1.8,
+    "yaw": -0.1745
+   },
+   "fixture": {
+    "x": -2.6,
+    "y": 0.762,
+    "kelvin": 473.15
+   },
+   "segments": [
+    {
+     "label": "cold",
+     "s": 2.0
+    },
+    {
+     "label": "create_fixture"
+    },
+    {
+     "label": "stationary",
+     "s": 1.5
+    },
+    {
+     "label": "straight",
+     "s": 2.0,
+     "v": 0.25,
+     "w": 0.0
+    },
+    {
+     "label": "bend",
+     "s": 8.0,
+     "v": 0.25,
+     "w": -0.12
+    },
+    {
+     "label": "final",
+     "s": 2.0,
+     "v": 0.25,
+     "w": 0.0
+    },
+    {
+     "label": "stop",
+     "s": 1.5
+    }
+   ],
+   "window": {
+    "kind": "entry"
+   }
+  },
+  "curved_2": {
+   "family": "curved_approach",
+   "label": "positive",
+   "start": {
+    "x": -4.6,
+    "y": -1.6,
+    "yaw": 0.0
+   },
+   "fixture": {
+    "x": -2.262,
+    "y": -0.865,
+    "kelvin": 473.15
+   },
+   "segments": [
+    {
+     "label": "cold",
+     "s": 2.0
+    },
+    {
+     "label": "create_fixture"
+    },
+    {
+     "label": "stationary",
+     "s": 1.5
+    },
+    {
+     "label": "straight",
+     "s": 2.5,
+     "v": 0.25,
+     "w": 0.0
+    },
+    {
+     "label": "bend",
+     "s": 1.5,
+     "v": 0.25,
+     "w": 0.3
+    },
+    {
+     "label": "final",
+     "s": 3.0,
+     "v": 0.25,
+     "w": 0.0
+    },
+    {
+     "label": "stop",
+     "s": 1.5
+    }
+   ],
+   "window": {
+    "kind": "entry"
+   }
+  },
+  "curved_3": {
+   "family": "curved_approach",
+   "label": "positive",
+   "start": {
+    "x": -4.2,
+    "y": -3.8,
+    "yaw": 0.0873
+   },
+   "fixture": {
+    "x": -2.23,
+    "y": -2.867,
+    "kelvin": 473.15
+   },
+   "segments": [
+    {
+     "label": "cold",
+     "s": 2.0
+    },
+    {
+     "label": "create_fixture"
+    },
+    {
+     "label": "stationary",
+     "s": 1.5
+    },
+    {
+     "label": "straight",
+     "s": 1.0,
+     "v": 0.25,
+     "w": 0.0
+    },
+    {
+     "label": "bend",
+     "s": 9.0,
+     "v": 0.25,
+     "w": 0.1
+    },
+    {
+     "label": "final",
+     "s": 2.0,
+     "v": 0.25,
+     "w": 0.0
+    },
+    {
+     "label": "stop",
+     "s": 1.5
+    }
+   ],
+   "window": {
+    "kind": "entry"
+   }
+  },
+  "offaxis_1": {
+   "family": "off_axis_pass",
+   "label": "negative",
+   "start": {
+    "x": -4.0,
+    "y": -3.7,
+    "yaw": 0.0
+   },
+   "fixture": {
+    "x": 0.0,
+    "y": -2.1,
+    "kelvin": 473.15
+   },
+   "segments": [
+    {
+     "label": "cold",
+     "s": 2.0
+    },
+    {
+     "label": "create_fixture"
+    },
+    {
+     "label": "stationary",
+     "s": 1.0
+    },
+    {
+     "label": "pass",
+     "s": 10.0,
+     "v": 0.25
+    },
+    {
+     "label": "stop",
+     "s": 1.0
+    }
+   ],
+   "window": {
+    "kind": "fixed",
+    "segment": "pass",
+    "offset_s": 0.5
+   }
+  },
+  "offaxis_2": {
+   "family": "off_axis_pass",
+   "label": "negative",
+   "start": {
+    "x": -4.6,
+    "y": 1.5,
+    "yaw": 0.0
+   },
+   "fixture": {
+    "x": -0.6,
+    "y": 0.0,
+    "kelvin": 473.15
+   },
+   "segments": [
+    {
+     "label": "cold",
+     "s": 2.0
+    },
+    {
+     "label": "create_fixture"
+    },
+    {
+     "label": "stationary",
+     "s": 1.0
+    },
+    {
+     "label": "pass",
+     "s": 10.0,
+     "v": 0.2
+    },
+    {
+     "label": "stop",
+     "s": 1.0
+    }
+   ],
+   "window": {
+    "kind": "fixed",
+    "segment": "pass",
+    "offset_s": 0.5
+   }
+  },
+  "offaxis_3": {
+   "family": "off_axis_pass",
+   "label": "negative",
+   "start": {
+    "x": 0.6,
+    "y": -4.2,
+    "yaw": 3.1416
+   },
+   "fixture": {
+    "x": -3.4,
+    "y": -2.6,
+    "kelvin": 473.15
+   },
+   "segments": [
+    {
+     "label": "cold",
+     "s": 2.0
+    },
+    {
+     "label": "create_fixture"
+    },
+    {
+     "label": "stationary",
+     "s": 1.0
+    },
+    {
+     "label": "pass",
+     "s": 10.0,
+     "v": 0.25
+    },
+    {
+     "label": "stop",
+     "s": 1.0
+    }
+   ],
+   "window": {
+    "kind": "fixed",
+    "segment": "pass",
+    "offset_s": 0.5
+   }
+  },
+  "stationary_1": {
+   "family": "stationary_exposure",
+   "label": "negative",
+   "start": {
+    "x": -1.0,
+    "y": -4.0,
+    "yaw": 1.5708
+   },
+   "fixture": {
+    "x": -1.0,
+    "y": -1.5,
+    "kelvin": 473.15
+   },
+   "segments": [
+    {
+     "label": "cold",
+     "s": 2.0
+    },
+    {
+     "label": "create_fixture"
+    },
+    {
+     "label": "hold",
+     "s": 7.5
+    }
+   ],
+   "window": {
+    "kind": "fixed",
+    "segment": "hold",
+    "offset_s": 1.5
+   }
+  },
+  "stationary_2": {
+   "family": "stationary_exposure",
+   "label": "negative",
+   "start": {
+    "x": 2.5,
+    "y": 0.0,
+    "yaw": 1.5708
+   },
+   "fixture": {
+    "x": 2.8,
+    "y": 2.0,
+    "kelvin": 473.15
+   },
+   "segments": [
+    {
+     "label": "cold",
+     "s": 2.0
+    },
+    {
+     "label": "create_fixture"
+    },
+    {
+     "label": "hold",
+     "s": 7.5
+    }
+   ],
+   "window": {
+    "kind": "fixed",
+    "segment": "hold",
+    "offset_s": 1.5
+   }
+  },
+  "stationary_3": {
+   "family": "stationary_exposure",
+   "label": "negative",
+   "start": {
+    "x": -6.0,
+    "y": 4.2,
+    "yaw": 0.0
+   },
+   "fixture": {
+    "x": -3.9,
+    "y": 3.5,
+    "kelvin": 473.15
+   },
+   "segments": [
+    {
+     "label": "cold",
+     "s": 2.0
+    },
+    {
+     "label": "create_fixture"
+    },
+    {
+     "label": "hold",
+     "s": 7.5
+    }
+   ],
+   "window": {
+    "kind": "fixed",
+    "segment": "hold",
+    "offset_s": 1.5
+   }
+  },
+  "turn_1": {
+   "family": "turn_in_place",
+   "label": "negative",
+   "start": {
+    "x": -1.0,
+    "y": -3.9,
+    "yaw": 0.7854
+   },
+   "fixture": {
+    "x": -1.0,
+    "y": -1.5,
+    "kelvin": 473.15
+   },
+   "segments": [
+    {
+     "label": "cold",
+     "s": 2.0
+    },
+    {
+     "label": "create_fixture"
+    },
+    {
+     "label": "stationary",
+     "s": 1.5
+    },
+    {
+     "label": "turn",
+     "s": 3.93,
+     "w": 0.4
+    },
+    {
+     "label": "hold",
+     "s": 3.0
+    }
+   ],
+   "window": {
+    "kind": "fixed",
+    "segment": "turn",
+    "offset_s": 0.7
+   }
+  },
+  "turn_2": {
+   "family": "turn_in_place",
+   "label": "negative",
+   "start": {
+    "x": -4.0,
+    "y": 1.0,
+    "yaw": 0.7854
+   },
+   "fixture": {
+    "x": -1.8,
+    "y": 1.0,
+    "kelvin": 473.15
+   },
+   "segments": [
+    {
+     "label": "cold",
+     "s": 2.0
+    },
+    {
+     "label": "create_fixture"
+    },
+    {
+     "label": "stationary",
+     "s": 1.5
+    },
+    {
+     "label": "turn",
+     "s": 3.14,
+     "w": -0.5
+    },
+    {
+     "label": "hold",
+     "s": 3.0
+    }
+   ],
+   "window": {
+    "kind": "fixed",
+    "segment": "turn",
+    "offset_s": 0.5
+   }
+  },
+  "turn_3": {
+   "family": "turn_in_place",
+   "label": "negative",
+   "start": {
+    "x": 3.0,
+    "y": -4.0,
+    "yaw": 2.3562
+   },
+   "fixture": {
+    "x": 0.6,
+    "y": -4.0,
+    "kelvin": 473.15
+   },
+   "segments": [
+    {
+     "label": "cold",
+     "s": 2.0
+    },
+    {
+     "label": "create_fixture"
+    },
+    {
+     "label": "stationary",
+     "s": 1.5
+    },
+    {
+     "label": "turn",
+     "s": 5.24,
+     "w": 0.3
+    },
+    {
+     "label": "hold",
+     "s": 3.0
+    }
+   ],
+   "window": {
+    "kind": "fixed",
+    "segment": "turn",
+    "offset_s": 0.9
+   }
+  },
+  "far_turn_1": {
+   "family": "far_aligned_turn_away",
+   "label": "negative",
+   "start": {
+    "x": -4.5,
+    "y": 0.0,
+    "yaw": 0.0
+   },
+   "fixture": {
+    "x": 0.9,
+    "y": 0.0,
+    "kelvin": 473.15
+   },
+   "segments": [
+    {
+     "label": "cold",
+     "s": 2.0
+    },
+    {
+     "label": "create_fixture"
+    },
+    {
+     "label": "stationary",
+     "s": 1.5
+    },
+    {
+     "label": "advance",
+     "s": 8.0,
+     "v": 0.2
+    },
+    {
+     "label": "turn_away",
+     "s": 3.14,
+     "w": 0.5
+    },
+    {
+     "label": "depart",
+     "s": 3.0,
+     "v": 0.2
+    },
+    {
+     "label": "stop",
+     "s": 1.0
+    }
+   ],
+   "window": {
+    "kind": "fixed",
+    "segment": "advance",
+    "offset_s": 5.5
+   }
+  },
+  "far_turn_2": {
+   "family": "far_aligned_turn_away",
+   "label": "negative",
+   "start": {
+    "x": -4.0,
+    "y": -4.2,
+    "yaw": 0.0
+   },
+   "fixture": {
+    "x": 2.0,
+    "y": -4.2,
+    "kelvin": 473.15
+   },
+   "segments": [
+    {
+     "label": "cold",
+     "s": 2.0
+    },
+    {
+     "label": "create_fixture"
+    },
+    {
+     "label": "stationary",
+     "s": 1.5
+    },
+    {
+     "label": "advance",
+     "s": 8.0,
+     "v": 0.25
+    },
+    {
+     "label": "turn_away",
+     "s": 3.14,
+     "w": 0.5
+    },
+    {
+     "label": "depart",
+     "s": 3.0,
+     "v": 0.25
+    },
+    {
+     "label": "stop",
+     "s": 1.0
+    }
+   ],
+   "window": {
+    "kind": "fixed",
+    "segment": "advance",
+    "offset_s": 5.5
+   }
+  },
+  "far_turn_3": {
+   "family": "far_aligned_turn_away",
+   "label": "negative",
+   "start": {
+    "x": -2.0,
+    "y": 4.3,
+    "yaw": 0.0
+   },
+   "fixture": {
+    "x": 3.9,
+    "y": 4.3,
+    "kelvin": 473.15
+   },
+   "segments": [
+    {
+     "label": "cold",
+     "s": 2.0
+    },
+    {
+     "label": "create_fixture"
+    },
+    {
+     "label": "stationary",
+     "s": 1.5
+    },
+    {
+     "label": "advance",
+     "s": 8.0,
+     "v": 0.25
+    },
+    {
+     "label": "turn_away",
+     "s": 3.14,
+     "w": -0.5
+    },
+    {
+     "label": "depart",
+     "s": 3.0,
+     "v": 0.25
+    },
+    {
+     "label": "stop",
+     "s": 1.0
+    }
+   ],
+   "window": {
+    "kind": "fixed",
+    "segment": "advance",
+    "offset_s": 5.5
+   }
+  }
+ }
+}

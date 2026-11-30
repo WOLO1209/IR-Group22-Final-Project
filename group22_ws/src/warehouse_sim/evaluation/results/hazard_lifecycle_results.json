@@ -1,0 +1,7603 @@
+{
+ "plugin_attachment": {
+  "before_world_fix": "Loaded systems: Physics, UserCommands, SceneBroadcaster, Sensors, DiffDrive, ThermalSensor (no HazardHeatManager); /hazards/discovered had no subscriber; fire_hazard_001 spawned at 473.15 K stayed 473.15 K over 25 s sim; thermal peak 158",
+  "after_world_fix": "Loaded system [warehouse_sim::HazardHeatManager] for entity [1]; one subscriber on /hazards/discovered; same trial: +2.0 K/s, flags 2->3 and emissive change at 523.15 K; thermal peak still 158, RGB 0 orange px, LiDAR 5.21 m (rack behind)"
+ },
+ "heating_fresh_launch_1": {
+  "initial_K": 513.15,
+  "first_sample": {
+   "sim_time": 15.024,
+   "wall": 1795553456.887,
+   "paused": false,
+   "kelvin": 513.326,
+   "visibility": 2,
+   "emissive": [
+    0.8,
+    0.1,
+    0.0
+   ],
+   "tag": "after_create"
+  },
+  "rate_K_per_sim_s": 2.0,
+  "paused_window": [
+   {
+    "sim_time": 18.327,
+    "wall": 1795553461.229,
+    "paused": true,
+    "kelvin": 519.932,
+    "visibility": 2,
+    "emissive": [
+     0.8,
+     0.1,
+     0.0
+    ],
+    "tag": "paused_start"
+   },
+   {
+    "sim_time": 18.327,
+    "wall": 1795553464.266,
+    "paused": true,
+    "kelvin": 519.932,
+    "visibility": 2,
+    "emissive": [
+     0.8,
+     0.1,
+     0.0
+    ],
+    "tag": "paused_end"
+   }
+  ],
+  "last_pre_ignition": {
+   "sim_time": 19.692,
+   "wall": 1795553465.874,
+   "paused": false,
+   "kelvin": 522.662,
+   "visibility": 2,
+   "emissive": [
+    0.8,
+    0.1,
+    0.0
+   ],
+   "tag": ""
+  },
+  "first_ignited": {
+   "sim_time": 20.16,
+   "wall": 1795553466.405,
+   "paused": false,
+   "kelvin": 523.598,
+   "visibility": 3,
+   "emissive": [
+    0.9,
+    0.12,
+    0.0
+   ],
+   "tag": ""
+  },
+  "sensor_snapshots": [
+   {
+    "label": "source_absent",
+    "sim_time": 14.478,
+    "ecm_K": null,
+    "thermal_histogram": {
+     "96": 76800
+    },
+    "rgb_orange_px": 0,
+    "lidar_m_near_0deg": {
+     "-3.5": 5.218,
+     "-2.5": 5.214,
+     "-1.5": 5.212,
+     "-0.5": 5.21,
+     "0.5": 5.21,
+     "1.5": 5.212,
+     "2.5": 5.214,
+     "3.5": 5.218,
+     "4.5": 5.229
+    }
+   },
+   {
+    "label": "pre_ignition",
+    "sim_time": 15.511,
+    "ecm_K": 514.3,
+    "thermal_histogram": {
+     "96": 75293,
+     "171": 1507
+    },
+    "rgb_orange_px": 0,
+    "lidar_m_near_0deg": {
+     "-3.5": 5.218,
+     "-2.5": 5.214,
+     "-1.5": 5.212,
+     "-0.5": 5.21,
+     "0.5": 5.21,
+     "1.5": 5.212,
+     "2.5": 5.214,
+     "3.5": 5.218,
+     "4.5": 5.229
+    }
+   },
+   {
+    "label": "post_ignition",
+    "sim_time": 28.909,
+    "ecm_K": 541.096,
+    "thermal_histogram": {
+     "96": 75293,
+     "171": 1507
+    },
+    "rgb_orange_px": 0,
+    "lidar_m_near_0deg": {
+     "-3.5": 5.218,
+     "-2.5": 5.214,
+     "-1.5": 5.212,
+     "-0.5": 5.21,
+     "0.5": 5.21,
+     "1.5": 5.212,
+     "2.5": 5.214,
+     "3.5": 5.218,
+     "4.5": 5.229
+    }
+   }
+  ]
+ },
+ "heating_fresh_launch_2": {
+  "initial_K": 513.15,
+  "first_sample": {
+   "sim_time": 15.222,
+   "wall": 1795553506.14,
+   "paused": false,
+   "kelvin": 513.334,
+   "visibility": 2,
+   "emissive": [
+    0.8,
+    0.1,
+    0.0
+   ],
+   "tag": "after_create"
+  },
+  "rate_K_per_sim_s": 2.0,
+  "paused_window": [
+   {
+    "sim_time": 18.525,
+    "wall": 1795553510.482,
+    "paused": true,
+    "kelvin": 519.94,
+    "visibility": 2,
+    "emissive": [
+     0.8,
+     0.1,
+     0.0
+    ],
+    "tag": "paused_start"
+   },
+   {
+    "sim_time": 18.525,
+    "wall": 1795553513.518,
+    "paused": true,
+    "kelvin": 519.94,
+    "visibility": 2,
+    "emissive": [
+     0.8,
+     0.1,
+     0.0
+    ],
+    "tag": "paused_end"
+   }
+  ],
+  "last_pre_ignition": {
+   "sim_time": 19.838,
+   "wall": 1795553515.172,
+   "paused": false,
+   "kelvin": 522.566,
+   "visibility": 2,
+   "emissive": [
+    0.8,
+    0.1,
+    0.0
+   ],
+   "tag": ""
+  },
+  "first_ignited": {
+   "sim_time": 20.318,
+   "wall": 1795553515.725,
+   "paused": false,
+   "kelvin": 523.526,
+   "visibility": 3,
+   "emissive": [
+    0.9,
+    0.12,
+    0.0
+   ],
+   "tag": ""
+  },
+  "sensor_snapshots": [
+   {
+    "label": "source_absent",
+    "sim_time": 14.667,
+    "ecm_K": null,
+    "thermal_histogram": {
+     "96": 76800
+    },
+    "rgb_orange_px": 0,
+    "lidar_m_near_0deg": {
+     "-3.5": 5.218,
+     "-2.5": 5.214,
+     "-1.5": 5.212,
+     "-0.5": 5.21,
+     "0.5": 5.21,
+     "1.5": 5.212,
+     "2.5": 5.214,
+     "3.5": 5.218,
+     "4.5": 5.229
+    }
+   },
+   {
+    "label": "pre_ignition",
+    "sim_time": 15.709,
+    "ecm_K": 514.308,
+    "thermal_histogram": {
+     "96": 75293,
+     "171": 1507
+    },
+    "rgb_orange_px": 0,
+    "lidar_m_near_0deg": {
+     "-3.5": 5.218,
+     "-2.5": 5.214,
+     "-1.5": 5.212,
+     "-0.5": 5.21,
+     "0.5": 5.21,
+     "1.5": 5.212,
+     "2.5": 5.214,
+     "3.5": 5.218,
+     "4.5": 5.229
+    }
+   },
+   {
+    "label": "post_ignition",
+    "sim_time": 29.063,
+    "ecm_K": 541.016,
+    "thermal_histogram": {
+     "96": 75293,
+     "171": 1507
+    },
+    "rgb_orange_px": 0,
+    "lidar_m_near_0deg": {
+     "-3.5": 5.218,
+     "-2.5": 5.214,
+     "-1.5": 5.212,
+     "-0.5": 5.21,
+     "0.5": 5.21,
+     "1.5": 5.212,
+     "2.5": 5.214,
+     "3.5": 5.218,
+     "4.5": 5.229
+    }
+   }
+  ]
+ },
+ "rendering_positive_control": [
+  {
+   "label": "source_absent",
+   "sim_time": 146.479,
+   "ecm": {},
+   "thermal_max": 96,
+   "thermal_px_gt_96": 0,
+   "rgb_orange_px": 0,
+   "lidar_m_near_0deg": {
+    "-3.5": 5.218,
+    "-2.5": 5.214,
+    "-1.5": 5.212,
+    "-0.5": 5.21,
+    "0.5": 5.21,
+    "1.5": 5.212,
+    "2.5": 5.214,
+    "3.5": 5.218,
+    "4.5": 5.229
+   }
+  },
+  {
+   "label": "probe_created_with_flags3_600K",
+   "sim_time": 149.519,
+   "ecm": {
+    "probe_flags3_600K": {
+     "entity": 457,
+     "kelvin": 600.0,
+     "visibility": 3,
+     "emissive": [
+      0.8,
+      0.1,
+      0.0
+     ]
+    }
+   },
+   "thermal_max": 200,
+   "thermal_px_gt_96": 1507,
+   "rgb_orange_px": 5973,
+   "lidar_m_near_0deg": {
+    "-3.5": 2.945,
+    "-2.5": 2.873,
+    "-1.5": 2.843,
+    "-0.5": 2.831,
+    "0.5": 2.831,
+    "1.5": 2.843,
+    "2.5": 2.873,
+    "3.5": 2.945,
+    "4.5": 5.229
+   }
+  },
+  {
+   "label": "probe_removed",
+   "sim_time": 152.201,
+   "ecm": {},
+   "thermal_max": 96,
+   "thermal_px_gt_96": 0,
+   "rgb_orange_px": 0,
+   "lidar_m_near_0deg": {
+    "-3.5": 5.218,
+    "-2.5": 5.214,
+    "-1.5": 5.212,
+    "-0.5": 5.21,
+    "0.5": 5.21,
+    "1.5": 5.212,
+    "2.5": 5.214,
+    "3.5": 5.218,
+    "4.5": 5.229
+   }
+  }
+ ],
+ "discovery_before_fix": {
+  "s1_default_pose": {
+   "events_sim_time": [
+    [
+     29.637,
+     "fire_hazard_004"
+    ]
+   ],
+   "final_fires_K_vis": {
+    "fire_hazard_002": [
+     512.63,
+     2
+    ],
+    "fire_hazard_004": [
+     573.546,
+     3
+    ],
+    "fire_hazard_001": [
+     479.108,
+     2
+    ]
+   },
+   "steps": [
+    {
+     "do": "spawn",
+     "name": "fire_hazard_001",
+     "K": 473.15,
+     "x": -6.0,
+     "y": 4.0,
+     "sim_time": 14.054,
+     "rc": 0
+    },
+    {
+     "do": "spawn",
+     "name": "fire_hazard_002",
+     "K": 473.15,
+     "x": -6.0,
+     "y": -4.0,
+     "sim_time": 14.831,
+     "rc": 0
+    },
+    {
+     "do": "wait",
+     "sec": 2,
+     "tag": "a_both_heating",
+     "sim_time": 15.568
+    },
+    {
+     "do": "inject",
+     "name": "fire_hazard_001",
+     "sim_time": 17.408,
+     "connected": true
+    },
+    {
+     "do": "wait",
+     "sec": 6,
+     "tag": "a_after_injected_001",
+     "sim_time": 17.492
+    },
+    {
+     "do": "spawn",
+     "name": "fire_hazard_003",
+     "K": 573.15,
+     "x": -1.0,
+     "y": 0.0,
+     "sim_time": 22.955,
+     "rc": 0
+    },
+    {
+     "do": "wait",
+     "sec": 6,
+     "tag": "b_centred_short_of_origin",
+     "sim_time": 23.492
+    },
+    {
+     "do": "remove",
+     "name": "fire_hazard_003",
+     "sim_time": 28.971,
+     "removed": true
+    },
+    {
+     "do": "spawn",
+     "name": "fire_hazard_004",
+     "K": 573.15,
+     "x": 0.8,
+     "y": 0.0,
+     "sim_time": 29.009,
+     "rc": 0
+    },
+    {
+     "do": "wait",
+     "sec": 6,
+     "tag": "c_centred_beyond_origin",
+     "sim_time": 29.56
+    }
+   ]
+  },
+  "s2_origin_offcentre": {
+   "events_sim_time": [
+    [
+     14.63,
+     "fire_hazard_002"
+    ]
+   ],
+   "final_fires_K_vis": {
+    "fire_hazard_001": [
+     588.822,
+     3
+    ],
+    "fire_hazard_002": [
+     423.47,
+     2
+    ]
+   },
+   "steps": [
+    {
+     "do": "spawn",
+     "name": "fire_hazard_001",
+     "K": 573.15,
+     "x": 0.95,
+     "y": 0.24,
+     "sim_time": 13.552,
+     "rc": 0
+    },
+    {
+     "do": "spawn",
+     "name": "fire_hazard_002",
+     "K": 423.15,
+     "x": 0.95,
+     "y": -0.32,
+     "sim_time": 14.051,
+     "rc": 0
+    },
+    {
+     "do": "wait",
+     "sec": 8,
+     "tag": "hot_left_cold_decoy_right",
+     "sim_time": 14.6
+    }
+   ]
+  }
+ },
+ "discovery_after_fix": {
+  "s1_default_pose": {
+   "events_sim_time": [
+    [
+     28.332,
+     "fire_hazard_003"
+    ]
+   ],
+   "final_fires_K_vis": {
+    "fire_hazard_001": [
+     478.704,
+     2
+    ],
+    "fire_hazard_004": [
+     584.812,
+     3
+    ],
+    "fire_hazard_002": [
+     513.048,
+     2
+    ]
+   },
+   "steps": [
+    {
+     "do": "spawn",
+     "name": "fire_hazard_001",
+     "K": 473.15,
+     "x": -6.0,
+     "y": 4.0,
+     "sim_time": 19.009,
+     "rc": 0
+    },
+    {
+     "do": "spawn",
+     "name": "fire_hazard_002",
+     "K": 473.15,
+     "x": -6.0,
+     "y": -4.0,
+     "sim_time": 19.751,
+     "rc": 0
+    },
+    {
+     "do": "wait",
+     "sec": 2,
+     "tag": "a_both_heating",
+     "sim_time": 20.299
+    },
+    {
+     "do": "inject",
+     "name": "fire_hazard_001",
+     "sim_time": 22.166,
+     "connected": true
+    },
+    {
+     "do": "wait",
+     "sec": 6,
+     "tag": "a_after_injected_001",
+     "sim_time": 22.249
+    },
+    {
+     "do": "spawn",
+     "name": "fire_hazard_003",
+     "K": 573.15,
+     "x": -1.0,
+     "y": 0.0,
+     "sim_time": 27.769,
+     "rc": 0
+    },
+    {
+     "do": "wait",
+     "sec": 6,
+     "tag": "b_centred_short_of_origin",
+     "sim_time": 28.315
+    },
+    {
+     "do": "remove",
+     "name": "fire_hazard_003",
+     "sim_time": 33.806,
+     "removed": true
+    },
+    {
+     "do": "spawn",
+     "name": "fire_hazard_004",
+     "K": 573.15,
+     "x": 0.8,
+     "y": 0.0,
+     "sim_time": 33.847,
+     "rc": 0
+    },
+    {
+     "do": "wait",
+     "sec": 6,
+     "tag": "c_centred_beyond_origin",
+     "sim_time": 34.631
+    }
+   ]
+  },
+  "s2_origin_offcentre": {
+   "events_sim_time": [
+    [
+     14.477,
+     "fire_hazard_001"
+    ]
+   ],
+   "final_fires_K_vis": {
+    "fire_hazard_002": [
+     437.752,
+     2
+    ],
+    "fire_hazard_001": [
+     573.41,
+     3
+    ]
+   },
+   "steps": [
+    {
+     "do": "spawn",
+     "name": "fire_hazard_001",
+     "K": 573.15,
+     "x": 0.95,
+     "y": 0.24,
+     "sim_time": 13.395,
+     "rc": 0
+    },
+    {
+     "do": "spawn",
+     "name": "fire_hazard_002",
+     "K": 423.15,
+     "x": 0.95,
+     "y": -0.32,
+     "sim_time": 13.92,
+     "rc": 0
+    },
+    {
+     "do": "wait",
+     "sec": 8,
+     "tag": "hot_left_cold_decoy_right",
+     "sim_time": 14.454
+    }
+   ]
+  }
+ },
+ "reset_all": [
+  {
+   "tag": "before_reset (A discovered, B heating)",
+   "sim_time": 16.216,
+   "fires": {
+    "fire_hazard_002": [
+     479.974,
+     457
+    ],
+    "fire_hazard_001": [
+     474.778,
+     454
+    ]
+   },
+   "models": [
+    "fire_hazard_001",
+    "fire_hazard_002",
+    "floor_markings",
+    "ground_plane",
+    "pallet_stack_1",
+    "pallet_stack_2",
+    "pallet_stack_3",
+    "pallet_stack_4",
+    "rack_1",
+    "rack_2",
+    "rack_3",
+    "wall_east",
+    "wall_north",
+    "wall_south",
+    "wall_west",
+    "warehouse_robot"
+   ]
+  },
+  {
+   "tag": "after_reset",
+   "sim_time": 2.605,
+   "fires": {},
+   "models": [
+    "floor_markings",
+    "ground_plane",
+    "pallet_stack_1",
+    "pallet_stack_2",
+    "pallet_stack_3",
+    "pallet_stack_4",
+    "rack_1",
+    "rack_2",
+    "rack_3",
+    "wall_east",
+    "wall_north",
+    "wall_south",
+    "wall_west"
+   ]
+  },
+  {
+   "tag": "after_recreate_3s",
+   "sim_time": 5.252,
+   "fires": {
+    "fire_hazard_002": [
+     478.406,
+     463
+    ],
+    "fire_hazard_001": [
+     478.408,
+     460
+    ]
+   },
+   "models": [
+    "fire_hazard_001",
+    "fire_hazard_002",
+    "floor_markings",
+    "ground_plane",
+    "pallet_stack_1",
+    "pallet_stack_2",
+    "pallet_stack_3",
+    "pallet_stack_4",
+    "rack_1",
+    "rack_2",
+    "rack_3",
+    "wall_east",
+    "wall_north",
+    "wall_south",
+    "wall_west"
+   ]
+  },
+  {
+   "tag": "after_recreate_6s",
+   "sim_time": 7.887,
+   "fires": {
+    "fire_hazard_002": [
+     483.676,
+     463
+    ],
+    "fire_hazard_001": [
+     483.678,
+     460
+    ]
+   },
+   "models": [
+    "fire_hazard_001",
+    "fire_hazard_002",
+    "floor_markings",
+    "ground_plane",
+    "pallet_stack_1",
+    "pallet_stack_2",
+    "pallet_stack_3",
+    "pallet_stack_4",
+    "rack_1",
+    "rack_2",
+    "rack_3",
+    "wall_east",
+    "wall_north",
+    "wall_south",
+    "wall_west"
+   ]
+  },
+  {
+   "tag": "after_duplicate_create",
+   "sim_time": 8.776,
+   "fires": {
+    "fire_hazard_002": [
+     485.454,
+     463
+    ],
+    "fire_hazard_001": [
+     485.456,
+     460
+    ]
+   },
+   "models": [
+    "fire_hazard_001",
+    "fire_hazard_002",
+    "floor_markings",
+    "ground_plane",
+    "pallet_stack_1",
+    "pallet_stack_2",
+    "pallet_stack_3",
+    "pallet_stack_4",
+    "rack_1",
+    "rack_2",
+    "rack_3",
+    "wall_east",
+    "wall_north",
+    "wall_south",
+    "wall_west"
+   ]
+  }
+ ],
+ "reset_render_printed": [
+  "fire_hazard_001 at (-1,0) 240C create: service True but not spawned (name already existed from reset_all trial)",
+  "after reset all: sim 3.9 s, no fires in ECM, thermal all 96",
+  "re-create fire_hazard_001 150C same name: ECM 431.17 K (heating) but thermal all 96; gz log: SceneManager Visual [fire_hazard_001] already exists",
+  "ros2 run ros_gz_sim create of an existing name: rc 0, \"Entity creation successful\"; gz log: Entity named [fire_hazard_001] already exists ... Entity not spawned",
+  "ros2 run ros_gz_sim create -world warehouse_b (not running): no output, still blocked after 45 s"
+ ],
+ "live_pipeline_events": {
+  "default_155": [
+   [
+    21.127,
+    "fire_hazard_001"
+   ],
+   [
+    28.838,
+    "fire_hazard_002"
+   ]
+  ],
+  "historical_180": []
+ },
+ "threshold_scores": {
+  "dev": {
+   "set": "dev",
+   "thresholds": [
+    180,
+    170,
+    160,
+    155,
+    150,
+    145,
+    140
+   ],
+   "encounters": {
+    "d_ref_150": {
+     "kind": "reference",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "170": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "160": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "150": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "140": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1320.0,
+         "peak_px": 141,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 754800,
+      "141": 13200
+     }
+    },
+    "d_far_150": {
+     "kind": "far",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "170": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "160": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "150": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "140": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 232.0,
+         "peak_px": 141,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 765680,
+      "141": 2320
+     }
+    },
+    "d_off_150": {
+     "kind": "off_axis",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "170": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "160": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "150": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "140": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1998.0,
+         "peak_px": 141,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 748020,
+      "141": 19980
+     }
+    },
+    "d_two_150": {
+     "kind": "two_source",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        },
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "170": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        },
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "160": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        },
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        },
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "150": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        },
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        },
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "140": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1740.0,
+         "peak_px": 141,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1132.0,
+         "peak_px": 141,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 739280,
+      "141": 28720
+     }
+    },
+    "d_ref_175": {
+     "kind": "reference",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "170": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "160": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "150": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1320.0,
+         "peak_px": 149,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "140": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1320.0,
+         "peak_px": 149,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 754800,
+      "149": 13200
+     }
+    },
+    "d_far_175": {
+     "kind": "far",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "170": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "160": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "150": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 232.0,
+         "peak_px": 149,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "140": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 232.0,
+         "peak_px": 149,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 765680,
+      "149": 2320
+     }
+    },
+    "d_off_175": {
+     "kind": "off_axis",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "170": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "160": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "150": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 9,
+       "hot_frames": 9,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 1998.0,
+         "peak_px": 149,
+         "discovery_frames": 9
+        }
+       ]
+      },
+      "140": {
+       "frames": 10,
+       "warning_frames": 9,
+       "hot_frames": 9,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 1998.0,
+         "peak_px": 149,
+         "discovery_frames": 9
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 750018,
+      "149": 17982
+     }
+    },
+    "d_two_175": {
+     "kind": "two_source",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        },
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "170": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        },
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "160": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        },
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        },
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "150": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        },
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1740.0,
+         "peak_px": 149,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1132.0,
+         "peak_px": 149,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "140": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1740.0,
+         "peak_px": 149,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1132.0,
+         "peak_px": 149,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 739280,
+      "149": 28720
+     }
+    },
+    "d_ref_200": {
+     "kind": "reference",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "170": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "160": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1320.0,
+         "peak_px": 158,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "150": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1320.0,
+         "peak_px": 158,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1320.0,
+         "peak_px": 158,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "140": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1320.0,
+         "peak_px": 158,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 754800,
+      "158": 13200
+     }
+    },
+    "d_far_200": {
+     "kind": "far",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "170": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "160": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 232.0,
+         "peak_px": 158,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "150": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 232.0,
+         "peak_px": 158,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 232.0,
+         "peak_px": 158,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "140": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 232.0,
+         "peak_px": 158,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 765680,
+      "158": 2320
+     }
+    },
+    "d_off_200": {
+     "kind": "off_axis",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "170": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "160": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1998.0,
+         "peak_px": 158,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "150": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1998.0,
+         "peak_px": 158,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1998.0,
+         "peak_px": 158,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "140": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1998.0,
+         "peak_px": 158,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 748020,
+      "158": 19980
+     }
+    },
+    "d_two_200": {
+     "kind": "two_source",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        },
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "170": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        },
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "160": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        },
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1740.0,
+         "peak_px": 158,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 1132.0,
+         "peak_px": 158,
+         "discovery_frames": 9
+        }
+       ]
+      },
+      "150": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1740.0,
+         "peak_px": 158,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 1132.0,
+         "peak_px": 158,
+         "discovery_frames": 9
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1740.0,
+         "peak_px": 158,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 1132.0,
+         "peak_px": 158,
+         "discovery_frames": 9
+        }
+       ]
+      },
+      "140": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1740.0,
+         "peak_px": 158,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 1132.0,
+         "peak_px": 158,
+         "discovery_frames": 9
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 740412,
+      "158": 27588
+     }
+    },
+    "d_ref_225": {
+     "kind": "reference",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "170": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "160": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1320.0,
+         "peak_px": 166,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1320.0,
+         "peak_px": 166,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "150": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1320.0,
+         "peak_px": 166,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1320.0,
+         "peak_px": 166,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "140": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1320.0,
+         "peak_px": 166,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 754800,
+      "166": 13200
+     }
+    },
+    "d_far_225": {
+     "kind": "far",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "170": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "160": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 232.0,
+         "peak_px": 166,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 232.0,
+         "peak_px": 166,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "150": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 232.0,
+         "peak_px": 166,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 232.0,
+         "peak_px": 166,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "140": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 232.0,
+         "peak_px": 166,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 765680,
+      "166": 2320
+     }
+    },
+    "d_off_225": {
+     "kind": "off_axis",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "170": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "160": {
+       "frames": 10,
+       "warning_frames": 9,
+       "hot_frames": 9,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 1998.0,
+         "peak_px": 166,
+         "discovery_frames": 9
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 9,
+       "hot_frames": 9,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 1998.0,
+         "peak_px": 166,
+         "discovery_frames": 9
+        }
+       ]
+      },
+      "150": {
+       "frames": 10,
+       "warning_frames": 9,
+       "hot_frames": 9,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 1998.0,
+         "peak_px": 166,
+         "discovery_frames": 9
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 9,
+       "hot_frames": 9,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 1998.0,
+         "peak_px": 166,
+         "discovery_frames": 9
+        }
+       ]
+      },
+      "140": {
+       "frames": 10,
+       "warning_frames": 9,
+       "hot_frames": 9,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 1998.0,
+         "peak_px": 166,
+         "discovery_frames": 9
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 750018,
+      "166": 17982
+     }
+    },
+    "d_two_225": {
+     "kind": "two_source",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        },
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "170": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        },
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "160": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1740.0,
+         "peak_px": 166,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1132.0,
+         "peak_px": 166,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1740.0,
+         "peak_px": 166,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1132.0,
+         "peak_px": 166,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "150": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1740.0,
+         "peak_px": 166,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1132.0,
+         "peak_px": 166,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1740.0,
+         "peak_px": 166,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1132.0,
+         "peak_px": 166,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "140": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1740.0,
+         "peak_px": 166,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1132.0,
+         "peak_px": 166,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 739280,
+      "166": 28720
+     }
+    },
+    "d_ref_250": {
+     "kind": "reference",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "170": {
+       "frames": 10,
+       "warning_frames": 9,
+       "hot_frames": 9,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 1320.0,
+         "peak_px": 174,
+         "discovery_frames": 9
+        }
+       ]
+      },
+      "160": {
+       "frames": 10,
+       "warning_frames": 9,
+       "hot_frames": 9,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 1320.0,
+         "peak_px": 174,
+         "discovery_frames": 9
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 9,
+       "hot_frames": 9,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 1320.0,
+         "peak_px": 174,
+         "discovery_frames": 9
+        }
+       ]
+      },
+      "150": {
+       "frames": 10,
+       "warning_frames": 9,
+       "hot_frames": 9,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 1320.0,
+         "peak_px": 174,
+         "discovery_frames": 9
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 9,
+       "hot_frames": 9,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 1320.0,
+         "peak_px": 174,
+         "discovery_frames": 9
+        }
+       ]
+      },
+      "140": {
+       "frames": 10,
+       "warning_frames": 9,
+       "hot_frames": 9,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 1320.0,
+         "peak_px": 174,
+         "discovery_frames": 9
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 756120,
+      "174": 11880
+     }
+    },
+    "d_far_250": {
+     "kind": "far",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "170": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 232.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "160": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 232.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 232.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "150": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 232.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 232.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "140": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 232.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 765680,
+      "174": 2320
+     }
+    },
+    "d_off_250": {
+     "kind": "off_axis",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "170": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1998.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "160": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1998.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1998.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "150": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1998.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1998.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "140": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1998.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 748020,
+      "174": 19980
+     }
+    },
+    "d_two_250": {
+     "kind": "two_source",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        },
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "170": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1740.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1132.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "160": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1740.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1132.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1740.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1132.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "150": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1740.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1132.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1740.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1132.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "140": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1740.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1132.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 739280,
+      "174": 28720
+     }
+    },
+    "d_ref_300": {
+     "kind": "reference",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1320.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "170": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1320.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "160": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1320.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1320.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "150": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1320.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1320.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "140": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1320.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 754800,
+      "191": 13200
+     }
+    },
+    "d_far_300": {
+     "kind": "far",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 232.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "170": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 232.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "160": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 232.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 232.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "150": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 232.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 232.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "140": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 232.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 765680,
+      "191": 2320
+     }
+    },
+    "d_off_300": {
+     "kind": "off_axis",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1998.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "170": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1998.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "160": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1998.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1998.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "150": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1998.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1998.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "140": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1998.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 748020,
+      "191": 19980
+     }
+    },
+    "d_two_300": {
+     "kind": "two_source",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1740.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1132.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "170": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1740.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1132.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "160": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1740.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1132.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1740.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1132.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "150": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1740.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1132.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1740.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1132.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "140": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1740.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1132.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 739280,
+      "191": 28720
+     }
+    },
+    "d_occ_200": {
+     "kind": "box_between",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "170": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "160": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "150": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "140": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 768000
+     }
+    },
+    "d_occ_300": {
+     "kind": "box_between",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "170": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "160": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "150": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "140": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 768000
+     }
+    },
+    "d_neg_racks": {
+     "kind": "negative",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "170": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "160": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "150": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "140": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 768000
+     }
+    },
+    "d_neg_boxes": {
+     "kind": "negative",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "170": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "160": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "150": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "140": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 768000
+     }
+    },
+    "d_neg_aisle": {
+     "kind": "negative",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "170": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "160": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "150": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "140": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 768000
+     }
+    }
+   }
+  },
+  "heldout": {
+   "set": "heldout",
+   "thresholds": [
+    180,
+    155,
+    145
+   ],
+   "encounters": {
+    "h_ref_150": {
+     "kind": "reference",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 758136,
+      "141": 9864
+     }
+    },
+    "h_far_150": {
+     "kind": "far",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 765180,
+      "141": 2820
+     }
+    },
+    "h_off_150": {
+     "kind": "off_axis",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 745220,
+      "141": 22780
+     }
+    },
+    "h_two_150": {
+     "kind": "two_source",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        },
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        },
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        },
+        {
+         "celsius": 150,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 741018,
+      "141": 26982
+     }
+    },
+    "h_ref_175": {
+     "kind": "reference",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1096.0,
+         "peak_px": 149,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 757040,
+      "149": 10960
+     }
+    },
+    "h_far_175": {
+     "kind": "far",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 282.0,
+         "peak_px": 149,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 765180,
+      "149": 2820
+     }
+    },
+    "h_off_175": {
+     "kind": "off_axis",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 2278.0,
+         "peak_px": 149,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 745220,
+      "149": 22780
+     }
+    },
+    "h_two_175": {
+     "kind": "two_source",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        },
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        },
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 2206.0,
+         "peak_px": 149,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 175,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 792.0,
+         "peak_px": 149,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 738020,
+      "149": 29980
+     }
+    },
+    "h_ref_200": {
+     "kind": "reference",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 9,
+       "hot_frames": 9,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 1096.0,
+         "peak_px": 158,
+         "discovery_frames": 9
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 9,
+       "hot_frames": 9,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 1096.0,
+         "peak_px": 158,
+         "discovery_frames": 9
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 758136,
+      "158": 9864
+     }
+    },
+    "h_far_200": {
+     "kind": "far",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 282.0,
+         "peak_px": 158,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 282.0,
+         "peak_px": 158,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 765180,
+      "158": 2820
+     }
+    },
+    "h_off_200": {
+     "kind": "off_axis",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 2278.0,
+         "peak_px": 158,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 2278.0,
+         "peak_px": 158,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 745220,
+      "158": 22780
+     }
+    },
+    "h_two_200": {
+     "kind": "two_source",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        },
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 2206.0,
+         "peak_px": 158,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 792.0,
+         "peak_px": 158,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 2206.0,
+         "peak_px": 158,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 200,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 792.0,
+         "peak_px": 158,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 738020,
+      "158": 29980
+     }
+    },
+    "h_ref_225": {
+     "kind": "reference",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1096.0,
+         "peak_px": 166,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1096.0,
+         "peak_px": 166,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 757040,
+      "166": 10960
+     }
+    },
+    "h_far_225": {
+     "kind": "far",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 282.0,
+         "peak_px": 166,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 282.0,
+         "peak_px": 166,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 765180,
+      "166": 2820
+     }
+    },
+    "h_off_225": {
+     "kind": "off_axis",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 2278.0,
+         "peak_px": 166,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 2278.0,
+         "peak_px": 166,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 745220,
+      "166": 22780
+     }
+    },
+    "h_two_225": {
+     "kind": "two_source",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        },
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 9,
+       "hot_frames": 9,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 2206.0,
+         "peak_px": 166,
+         "discovery_frames": 9
+        },
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 792.0,
+         "peak_px": 166,
+         "discovery_frames": 9
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 9,
+       "hot_frames": 9,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 2206.0,
+         "peak_px": 166,
+         "discovery_frames": 9
+        },
+        {
+         "celsius": 225,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 792.0,
+         "peak_px": 166,
+         "discovery_frames": 9
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 741018,
+      "166": 26982
+     }
+    },
+    "h_ref_250": {
+     "kind": "reference",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1096.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1096.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 757040,
+      "174": 10960
+     }
+    },
+    "h_far_250": {
+     "kind": "far",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 9,
+       "hot_frames": 9,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 282.0,
+         "peak_px": 174,
+         "discovery_frames": 9
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 9,
+       "hot_frames": 9,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 282.0,
+         "peak_px": 174,
+         "discovery_frames": 9
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 765462,
+      "174": 2538
+     }
+    },
+    "h_off_250": {
+     "kind": "off_axis",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 2278.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 2278.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 745220,
+      "174": 22780
+     }
+    },
+    "h_two_250": {
+     "kind": "two_source",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        },
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 2206.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 792.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 2206.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        },
+        {
+         "celsius": 250,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 792.0,
+         "peak_px": 174,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 738020,
+      "174": 29980
+     }
+    },
+    "h_ref_300": {
+     "kind": "reference",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1096.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1096.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1096.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 757040,
+      "191": 10960
+     }
+    },
+    "h_far_300": {
+     "kind": "far",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 282.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 282.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 282.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 765180,
+      "191": 2820
+     }
+    },
+    "h_off_300": {
+     "kind": "off_axis",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 2278.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 2278.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 2278.0,
+         "peak_px": 191,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 745220,
+      "191": 22780
+     }
+    },
+    "h_two_300": {
+     "kind": "two_source",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 9,
+       "hot_frames": 9,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 2206.0,
+         "peak_px": 191,
+         "discovery_frames": 9
+        },
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 792.0,
+         "peak_px": 191,
+         "discovery_frames": 9
+        }
+       ]
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 9,
+       "hot_frames": 9,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 2206.0,
+         "peak_px": 191,
+         "discovery_frames": 9
+        },
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 792.0,
+         "peak_px": 191,
+         "discovery_frames": 9
+        }
+       ]
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 9,
+       "hot_frames": 9,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 2206.0,
+         "peak_px": 191,
+         "discovery_frames": 9
+        },
+        {
+         "celsius": 300,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 792.0,
+         "peak_px": 191,
+         "discovery_frames": 9
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 741018,
+      "191": 26982
+     }
+    },
+    "h_neg_pallet": {
+     "kind": "negative",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 768000
+     }
+    },
+    "h_neg_aisle_box": {
+     "kind": "negative",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 768000
+     }
+    },
+    "h_neg_west": {
+     "kind": "negative",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "155": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "145": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 768000
+     }
+    },
+    "h_drive_200": {
+     "kind": "moving",
+     "by_threshold": {
+      "180": {
+       "frames": 60,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 60,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 60,
+       "warning_frames": 60,
+       "hot_frames": 60,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 60,
+         "positive_frames": 60,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 362.5,
+         "peak_px": 158,
+         "discovery_frames": 60
+        }
+       ]
+      },
+      "145": {
+       "frames": 60,
+       "warning_frames": 60,
+       "hot_frames": 60,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 200,
+         "eligible_frames": 60,
+         "positive_frames": 60,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 362.5,
+         "peak_px": 158,
+         "discovery_frames": 60
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 60,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 765641,
+      "158": 2359
+     }
+    },
+    "h_drive_225": {
+     "kind": "moving",
+     "by_threshold": {
+      "180": {
+       "frames": 60,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 60,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      },
+      "155": {
+       "frames": 60,
+       "warning_frames": 60,
+       "hot_frames": 60,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 60,
+         "positive_frames": 60,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 362.5,
+         "peak_px": 166,
+         "discovery_frames": 60
+        }
+       ]
+      },
+      "145": {
+       "frames": 60,
+       "warning_frames": 60,
+       "hot_frames": 60,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 225,
+         "eligible_frames": 60,
+         "positive_frames": 60,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 362.5,
+         "peak_px": 166,
+         "discovery_frames": 60
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 60,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 765651,
+      "166": 2349
+     }
+    },
+    "h_neg_sweep": {
+     "kind": "negative_moving",
+     "by_threshold": {
+      "180": {
+       "frames": 80,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "155": {
+       "frames": 80,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "145": {
+       "frames": 80,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 80,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 768000
+     }
+    }
+   }
+  },
+  "characterisation": {
+   "set": "char",
+   "thresholds": [
+    180
+   ],
+   "encounters": {
+    "c_map_100": {
+     "kind": "mapping",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 100,
+         "eligible_frames": 10,
+         "positive_frames": 0,
+         "latency_s": null,
+         "detected": false,
+         "area_px_median": null,
+         "peak_px": null,
+         "discovery_frames": 0
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 754800,
+      "124": 13200
+     }
+    },
+    "c_map_400": {
+     "kind": "mapping",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 400,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1320.0,
+         "peak_px": 224,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 754800,
+      "224": 13200
+     }
+    },
+    "c_map_450": {
+     "kind": "mapping",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 10,
+       "hot_frames": 10,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 450,
+         "eligible_frames": 10,
+         "positive_frames": 10,
+         "latency_s": 0.0,
+         "detected": true,
+         "area_px_median": 1320.0,
+         "peak_px": 224,
+         "discovery_frames": 10
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 754800,
+      "224": 13200
+     }
+    },
+    "c_map_600": {
+     "kind": "mapping",
+     "by_threshold": {
+      "180": {
+       "frames": 10,
+       "warning_frames": 9,
+       "hot_frames": 9,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": [
+        {
+         "celsius": 600,
+         "eligible_frames": 10,
+         "positive_frames": 9,
+         "latency_s": 0.1,
+         "detected": true,
+         "area_px_median": 1320.0,
+         "peak_px": 224,
+         "discovery_frames": 9
+        }
+       ]
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 10,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 756120,
+      "224": 11880
+     }
+    }
+   }
+  },
+  "supplementary_moving_negatives": {
+   "set": "supplementary",
+   "thresholds": [
+    180,
+    155,
+    145
+   ],
+   "encounters": {
+    "s_neg_drive_boxes": {
+     "kind": "negative_moving",
+     "by_threshold": {
+      "180": {
+       "frames": 70,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "155": {
+       "frames": 70,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "145": {
+       "frames": 70,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 70,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 768000
+     }
+    },
+    "s_neg_drive_racks": {
+     "kind": "negative_moving",
+     "by_threshold": {
+      "180": {
+       "frames": 70,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "155": {
+       "frames": 70,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      },
+      "145": {
+       "frames": 70,
+       "warning_frames": 0,
+       "hot_frames": 0,
+       "nuisance_regions": 0,
+       "wrong_discovery_names": 0,
+       "sources": []
+      }
+     },
+     "live_replay": {
+      "frames_with_live_obs": 70,
+      "mismatches": 0
+     },
+     "pixel_histogram": {
+      "96": 768000
+     }
+    }
+   }
+  }
+ }
+}

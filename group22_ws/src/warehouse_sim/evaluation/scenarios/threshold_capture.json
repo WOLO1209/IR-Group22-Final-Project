@@ -1,0 +1,1263 @@
+{
+ "encounters": [
+  {
+   "id": "d_ref_150",
+   "set": "dev",
+   "kind": "reference",
+   "robot": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 150,
+     "range": 3.0,
+     "bearing": 0.0
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "d_far_150",
+   "set": "dev",
+   "kind": "far",
+   "robot": [
+    -6.5,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 150,
+     "range": 7.0,
+     "bearing": 0.0
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "d_off_150",
+   "set": "dev",
+   "kind": "off_axis",
+   "robot": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 150,
+     "range": 2.8,
+     "bearing": 0.42
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "d_two_150",
+   "set": "dev",
+   "kind": "two_source",
+   "robot": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 150,
+     "range": 2.8,
+     "bearing": -0.3
+    },
+    {
+     "celsius": 150,
+     "range": 3.4,
+     "bearing": 0.25
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "d_ref_175",
+   "set": "dev",
+   "kind": "reference",
+   "robot": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 175,
+     "range": 3.0,
+     "bearing": 0.0
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "d_far_175",
+   "set": "dev",
+   "kind": "far",
+   "robot": [
+    -6.5,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 175,
+     "range": 7.0,
+     "bearing": 0.0
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "d_off_175",
+   "set": "dev",
+   "kind": "off_axis",
+   "robot": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 175,
+     "range": 2.8,
+     "bearing": 0.42
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "d_two_175",
+   "set": "dev",
+   "kind": "two_source",
+   "robot": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 175,
+     "range": 2.8,
+     "bearing": -0.3
+    },
+    {
+     "celsius": 175,
+     "range": 3.4,
+     "bearing": 0.25
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "d_ref_200",
+   "set": "dev",
+   "kind": "reference",
+   "robot": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 200,
+     "range": 3.0,
+     "bearing": 0.0
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "d_far_200",
+   "set": "dev",
+   "kind": "far",
+   "robot": [
+    -6.5,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 200,
+     "range": 7.0,
+     "bearing": 0.0
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "d_off_200",
+   "set": "dev",
+   "kind": "off_axis",
+   "robot": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 200,
+     "range": 2.8,
+     "bearing": 0.42
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "d_two_200",
+   "set": "dev",
+   "kind": "two_source",
+   "robot": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 200,
+     "range": 2.8,
+     "bearing": -0.3
+    },
+    {
+     "celsius": 200,
+     "range": 3.4,
+     "bearing": 0.25
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "d_ref_225",
+   "set": "dev",
+   "kind": "reference",
+   "robot": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 225,
+     "range": 3.0,
+     "bearing": 0.0
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "d_far_225",
+   "set": "dev",
+   "kind": "far",
+   "robot": [
+    -6.5,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 225,
+     "range": 7.0,
+     "bearing": 0.0
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "d_off_225",
+   "set": "dev",
+   "kind": "off_axis",
+   "robot": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 225,
+     "range": 2.8,
+     "bearing": 0.42
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "d_two_225",
+   "set": "dev",
+   "kind": "two_source",
+   "robot": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 225,
+     "range": 2.8,
+     "bearing": -0.3
+    },
+    {
+     "celsius": 225,
+     "range": 3.4,
+     "bearing": 0.25
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "d_ref_250",
+   "set": "dev",
+   "kind": "reference",
+   "robot": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 250,
+     "range": 3.0,
+     "bearing": 0.0
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "d_far_250",
+   "set": "dev",
+   "kind": "far",
+   "robot": [
+    -6.5,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 250,
+     "range": 7.0,
+     "bearing": 0.0
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "d_off_250",
+   "set": "dev",
+   "kind": "off_axis",
+   "robot": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 250,
+     "range": 2.8,
+     "bearing": 0.42
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "d_two_250",
+   "set": "dev",
+   "kind": "two_source",
+   "robot": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 250,
+     "range": 2.8,
+     "bearing": -0.3
+    },
+    {
+     "celsius": 250,
+     "range": 3.4,
+     "bearing": 0.25
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "d_ref_300",
+   "set": "dev",
+   "kind": "reference",
+   "robot": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 300,
+     "range": 3.0,
+     "bearing": 0.0
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "d_far_300",
+   "set": "dev",
+   "kind": "far",
+   "robot": [
+    -6.5,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 300,
+     "range": 7.0,
+     "bearing": 0.0
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "d_off_300",
+   "set": "dev",
+   "kind": "off_axis",
+   "robot": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 300,
+     "range": 2.8,
+     "bearing": 0.42
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "d_two_300",
+   "set": "dev",
+   "kind": "two_source",
+   "robot": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 300,
+     "range": 2.8,
+     "bearing": -0.3
+    },
+    {
+     "celsius": 300,
+     "range": 3.4,
+     "bearing": 0.25
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "d_occ_200",
+   "set": "dev",
+   "kind": "box_between",
+   "robot": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 200,
+     "range": 3.0,
+     "bearing": 0.0
+    }
+   ],
+   "boxes": [
+    [
+     -2.4,
+     -0.04
+    ]
+   ],
+   "frames": 10
+  },
+  {
+   "id": "d_occ_300",
+   "set": "dev",
+   "kind": "box_between",
+   "robot": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 300,
+     "range": 3.0,
+     "bearing": 0.0
+    }
+   ],
+   "boxes": [
+    [
+     -2.4,
+     -0.04
+    ]
+   ],
+   "frames": 10
+  },
+  {
+   "id": "d_neg_racks",
+   "set": "dev",
+   "kind": "negative",
+   "robot": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "sources": [],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "d_neg_boxes",
+   "set": "dev",
+   "kind": "negative",
+   "robot": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "sources": [],
+   "boxes": [
+    [
+     -2.0,
+     0.8
+    ],
+    [
+     -1.5,
+     -0.7
+    ],
+    [
+     -0.6,
+     0.2
+    ]
+   ],
+   "frames": 10
+  },
+  {
+   "id": "d_neg_aisle",
+   "set": "dev",
+   "kind": "negative",
+   "robot": [
+    2.5,
+    -4.2,
+    1.5707963267948966
+   ],
+   "sources": [],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "c_map_100",
+   "set": "char",
+   "kind": "mapping",
+   "robot": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 100,
+     "range": 3.0,
+     "bearing": 0.0
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "c_map_400",
+   "set": "char",
+   "kind": "mapping",
+   "robot": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 400,
+     "range": 3.0,
+     "bearing": 0.0
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "c_map_450",
+   "set": "char",
+   "kind": "mapping",
+   "robot": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 450,
+     "range": 3.0,
+     "bearing": 0.0
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "c_map_600",
+   "set": "char",
+   "kind": "mapping",
+   "robot": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 600,
+     "range": 3.0,
+     "bearing": 0.0
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "h_ref_150",
+   "set": "heldout",
+   "kind": "reference",
+   "robot": [
+    -5.5,
+    -1.2,
+    0.3
+   ],
+   "sources": [
+    {
+     "celsius": 150,
+     "range": 3.3,
+     "bearing": 0.02
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "h_far_150",
+   "set": "heldout",
+   "kind": "far",
+   "robot": [
+    -6.6,
+    1.0,
+    -0.12
+   ],
+   "sources": [
+    {
+     "celsius": 150,
+     "range": 6.5,
+     "bearing": 0.0
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "h_off_150",
+   "set": "heldout",
+   "kind": "off_axis",
+   "robot": [
+    -4.5,
+    0.5,
+    -0.1
+   ],
+   "sources": [
+    {
+     "celsius": 150,
+     "range": 2.6,
+     "bearing": -0.4
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "h_two_150",
+   "set": "heldout",
+   "kind": "two_source",
+   "robot": [
+    -5.0,
+    0.0,
+    0.1
+   ],
+   "sources": [
+    {
+     "celsius": 150,
+     "range": 2.5,
+     "bearing": 0.3
+    },
+    {
+     "celsius": 150,
+     "range": 4.0,
+     "bearing": -0.2
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "h_ref_175",
+   "set": "heldout",
+   "kind": "reference",
+   "robot": [
+    -5.5,
+    -1.2,
+    0.3
+   ],
+   "sources": [
+    {
+     "celsius": 175,
+     "range": 3.3,
+     "bearing": 0.02
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "h_far_175",
+   "set": "heldout",
+   "kind": "far",
+   "robot": [
+    -6.6,
+    1.0,
+    -0.12
+   ],
+   "sources": [
+    {
+     "celsius": 175,
+     "range": 6.5,
+     "bearing": 0.0
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "h_off_175",
+   "set": "heldout",
+   "kind": "off_axis",
+   "robot": [
+    -4.5,
+    0.5,
+    -0.1
+   ],
+   "sources": [
+    {
+     "celsius": 175,
+     "range": 2.6,
+     "bearing": -0.4
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "h_two_175",
+   "set": "heldout",
+   "kind": "two_source",
+   "robot": [
+    -5.0,
+    0.0,
+    0.1
+   ],
+   "sources": [
+    {
+     "celsius": 175,
+     "range": 2.5,
+     "bearing": 0.3
+    },
+    {
+     "celsius": 175,
+     "range": 4.0,
+     "bearing": -0.2
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "h_ref_200",
+   "set": "heldout",
+   "kind": "reference",
+   "robot": [
+    -5.5,
+    -1.2,
+    0.3
+   ],
+   "sources": [
+    {
+     "celsius": 200,
+     "range": 3.3,
+     "bearing": 0.02
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "h_far_200",
+   "set": "heldout",
+   "kind": "far",
+   "robot": [
+    -6.6,
+    1.0,
+    -0.12
+   ],
+   "sources": [
+    {
+     "celsius": 200,
+     "range": 6.5,
+     "bearing": 0.0
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "h_off_200",
+   "set": "heldout",
+   "kind": "off_axis",
+   "robot": [
+    -4.5,
+    0.5,
+    -0.1
+   ],
+   "sources": [
+    {
+     "celsius": 200,
+     "range": 2.6,
+     "bearing": -0.4
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "h_two_200",
+   "set": "heldout",
+   "kind": "two_source",
+   "robot": [
+    -5.0,
+    0.0,
+    0.1
+   ],
+   "sources": [
+    {
+     "celsius": 200,
+     "range": 2.5,
+     "bearing": 0.3
+    },
+    {
+     "celsius": 200,
+     "range": 4.0,
+     "bearing": -0.2
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "h_ref_225",
+   "set": "heldout",
+   "kind": "reference",
+   "robot": [
+    -5.5,
+    -1.2,
+    0.3
+   ],
+   "sources": [
+    {
+     "celsius": 225,
+     "range": 3.3,
+     "bearing": 0.02
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "h_far_225",
+   "set": "heldout",
+   "kind": "far",
+   "robot": [
+    -6.6,
+    1.0,
+    -0.12
+   ],
+   "sources": [
+    {
+     "celsius": 225,
+     "range": 6.5,
+     "bearing": 0.0
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "h_off_225",
+   "set": "heldout",
+   "kind": "off_axis",
+   "robot": [
+    -4.5,
+    0.5,
+    -0.1
+   ],
+   "sources": [
+    {
+     "celsius": 225,
+     "range": 2.6,
+     "bearing": -0.4
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "h_two_225",
+   "set": "heldout",
+   "kind": "two_source",
+   "robot": [
+    -5.0,
+    0.0,
+    0.1
+   ],
+   "sources": [
+    {
+     "celsius": 225,
+     "range": 2.5,
+     "bearing": 0.3
+    },
+    {
+     "celsius": 225,
+     "range": 4.0,
+     "bearing": -0.2
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "h_ref_250",
+   "set": "heldout",
+   "kind": "reference",
+   "robot": [
+    -5.5,
+    -1.2,
+    0.3
+   ],
+   "sources": [
+    {
+     "celsius": 250,
+     "range": 3.3,
+     "bearing": 0.02
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "h_far_250",
+   "set": "heldout",
+   "kind": "far",
+   "robot": [
+    -6.6,
+    1.0,
+    -0.12
+   ],
+   "sources": [
+    {
+     "celsius": 250,
+     "range": 6.5,
+     "bearing": 0.0
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "h_off_250",
+   "set": "heldout",
+   "kind": "off_axis",
+   "robot": [
+    -4.5,
+    0.5,
+    -0.1
+   ],
+   "sources": [
+    {
+     "celsius": 250,
+     "range": 2.6,
+     "bearing": -0.4
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "h_two_250",
+   "set": "heldout",
+   "kind": "two_source",
+   "robot": [
+    -5.0,
+    0.0,
+    0.1
+   ],
+   "sources": [
+    {
+     "celsius": 250,
+     "range": 2.5,
+     "bearing": 0.3
+    },
+    {
+     "celsius": 250,
+     "range": 4.0,
+     "bearing": -0.2
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "h_ref_300",
+   "set": "heldout",
+   "kind": "reference",
+   "robot": [
+    -5.5,
+    -1.2,
+    0.3
+   ],
+   "sources": [
+    {
+     "celsius": 300,
+     "range": 3.3,
+     "bearing": 0.02
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "h_far_300",
+   "set": "heldout",
+   "kind": "far",
+   "robot": [
+    -6.6,
+    1.0,
+    -0.12
+   ],
+   "sources": [
+    {
+     "celsius": 300,
+     "range": 6.5,
+     "bearing": 0.0
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "h_off_300",
+   "set": "heldout",
+   "kind": "off_axis",
+   "robot": [
+    -4.5,
+    0.5,
+    -0.1
+   ],
+   "sources": [
+    {
+     "celsius": 300,
+     "range": 2.6,
+     "bearing": -0.4
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "h_two_300",
+   "set": "heldout",
+   "kind": "two_source",
+   "robot": [
+    -5.0,
+    0.0,
+    0.1
+   ],
+   "sources": [
+    {
+     "celsius": 300,
+     "range": 2.5,
+     "bearing": 0.3
+    },
+    {
+     "celsius": 300,
+     "range": 4.0,
+     "bearing": -0.2
+    }
+   ],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "h_neg_pallet",
+   "set": "heldout",
+   "kind": "negative",
+   "robot": [
+    -5.5,
+    0.6,
+    1.5707963267948966
+   ],
+   "sources": [],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "h_neg_aisle_box",
+   "set": "heldout",
+   "kind": "negative",
+   "robot": [
+    2.5,
+    -4.2,
+    1.5707963267948966
+   ],
+   "sources": [],
+   "boxes": [
+    [
+     2.5,
+     -1.5
+    ]
+   ],
+   "frames": 10
+  },
+  {
+   "id": "h_neg_west",
+   "set": "heldout",
+   "kind": "negative",
+   "robot": [
+    0.5,
+    0.0,
+    3.141592653589793
+   ],
+   "sources": [],
+   "boxes": [],
+   "frames": 10
+  },
+  {
+   "id": "h_drive_200",
+   "set": "heldout",
+   "kind": "moving",
+   "robot": [
+    -6.8,
+    0.2,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 200,
+     "xy": [
+      0.6,
+      0.0
+     ]
+    }
+   ],
+   "boxes": [],
+   "frames": 60,
+   "drive": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "h_drive_225",
+   "set": "heldout",
+   "kind": "moving",
+   "robot": [
+    -6.8,
+    0.2,
+    0.0
+   ],
+   "sources": [
+    {
+     "celsius": 225,
+     "xy": [
+      0.6,
+      0.0
+     ]
+    }
+   ],
+   "boxes": [],
+   "frames": 60,
+   "drive": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "h_neg_sweep",
+   "set": "heldout",
+   "kind": "negative_moving",
+   "robot": [
+    -2.0,
+    -3.6,
+    0.0
+   ],
+   "sources": [],
+   "boxes": [],
+   "frames": 80,
+   "drive": [
+    0.0,
+    0.8
+   ]
+  }
+ ]
+}
