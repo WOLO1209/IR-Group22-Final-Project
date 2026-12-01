@@ -16,6 +16,9 @@ def generate_launch_description():
         source_file=os.path.join(bringup, 'params', 'nav2_params.yaml'),
         param_rewrites={
             'bt_navigator.ros__parameters.default_server_timeout': '1000',
+            'bt_navigator.ros__parameters.default_nav_to_pose_bt_xml': os.path.join(
+                get_package_share_directory('warehouse_sim'), 'config', 'warehouse_recovery.xml'
+            ),
             'controller_server.ros__parameters.FollowPath.plugin':
             'nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController',
             'collision_monitor.ros__parameters.base_frame_id': 'base_link',

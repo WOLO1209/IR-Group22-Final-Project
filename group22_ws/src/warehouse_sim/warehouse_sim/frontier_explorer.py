@@ -174,6 +174,8 @@ class FrontierExplorer(Node):
             elif (response.status == GoalStatus.STATUS_ABORTED and
                   code in (FollowPath.Result.INVALID_PATH,
                            FollowPath.Result.PATIENCE_EXCEEDED,
+                           FollowPath.Result.FAILED_TO_MAKE_PROGRESS,
+                           FollowPath.Result.NO_VALID_CONTROL,
                            ComputePathToPose.Result.NO_VALID_PATH,
                            ComputePathToPose.Result.GOAL_OCCUPIED)):
                 self.get_logger().warn(f'Approach unavailable (Nav2 {code}); trying elsewhere.')
