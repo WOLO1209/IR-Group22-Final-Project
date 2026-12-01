@@ -29,6 +29,10 @@ def yaw(q):
     return math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y ** 2 + q.z ** 2))
 
 
+class WaitTimeout(RuntimeError):
+    """A ROS operation did not complete before its wall-clock deadline."""
+
+
 class FrontierExplorer(Node):
     """Run a sensor-map exploration session in a single ROS executor."""
 
@@ -43,6 +47,7 @@ class FrontierExplorer(Node):
         qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.create_subscription(OccupancyGrid, '/map', self.on_map, qos)
         self.nav = ActionClient(self, NavigateToPose, '/navigate_to_pose')
+        self.declare_parameter('goal_timeout_s', 240.0)
 
         self.declare_parameter('stop_on_thermal_advisory', False)
         if self.get_parameter('stop_on_thermal_advisory').value:
@@ -78,7 +83,7 @@ class FrontierExplorer(Node):
             if allow_stop and self.stopping:
                 raise InterruptedError
             if time.monotonic() >= deadline:
-                raise RuntimeError(f'Timed out waiting for {description}.')
+                raise WaitTimeout(f'Timed out waiting for {description}.')
             rclpy.spin_once(self, timeout_sec=0.1)
 
     def choose(self, attempted):
@@ -95,7 +100,7 @@ class FrontierExplorer(Node):
         return frame, select_goal(grid, geometry, (pose.x, pose.y), attempted)
 
     def navigate(self, frame, point):
-        """Execute one owned goal and cancel it if the operator stops exploration."""
+        """Return the terminal goal result and whether its wait timed out."""
         goal = NavigateToPose.Goal()
         goal.pose.header.frame_id = frame
         goal.pose.pose.position.x = point.x
@@ -111,14 +116,22 @@ class FrontierExplorer(Node):
         if not handle.accepted:
             raise RuntimeError('Nav2 rejected the goal. Check its lifecycle state.')
         result = handle.get_result_async()
+        timed_out = False
         try:
-            self.wait(result.done, 240, 'Nav2 result')
-            return result.result()
+            self.wait(result.done, self.get_parameter('goal_timeout_s').value, 'Nav2 result')
+        except WaitTimeout:
+            timed_out = True
+            self.get_logger().warn('Nav2 result timed out. Cancelling the active goal.')
         finally:
             if not result.done():
                 cancel = handle.cancel_goal_async()
                 self.wait(cancel.done, 8, 'Nav2 cancellation acknowledgement', False)
                 self.wait(result.done, 8, 'Nav2 to finish the canceled goal', False)
+        response = result.result()
+        if response.status not in (GoalStatus.STATUS_SUCCEEDED, GoalStatus.STATUS_ABORTED,
+                                   GoalStatus.STATUS_CANCELED):
+            raise RuntimeError(f'Nav2 returned an unconfirmed terminal status: {response.status}.')
+        return response, timed_out
 
     def wait_for_tf_recovery(self, frame):
         """Wait for a transform at a post-abort sim timestamp, including fresh odometry."""
@@ -151,7 +164,7 @@ class FrontierExplorer(Node):
             if not execute:
                 self.get_logger().info('Preview complete. No navigation goal sent.')
                 return
-            response = self.navigate(frame, point)
+            response, timed_out = self.navigate(frame, point)
             sent += 1
             code = response.result.error_code
             if response.status == GoalStatus.STATUS_ABORTED and code == FollowPath.Result.TF_ERROR:
@@ -171,6 +184,9 @@ class FrontierExplorer(Node):
             if response.status == GoalStatus.STATUS_SUCCEEDED:
                 reached += 1
                 self.get_logger().info(f'Reached frontier approach {sent}.')
+            elif timed_out and response.status == GoalStatus.STATUS_CANCELED:
+                self.get_logger().warn(
+                    f'Frontier approach {sent} timed out and is cancelled. Trying elsewhere.')
             elif (response.status == GoalStatus.STATUS_ABORTED and
                   code in (FollowPath.Result.INVALID_PATH,
                            FollowPath.Result.PATIENCE_EXCEEDED,
@@ -228,7 +244,7 @@ def main(args=None):
                 y=pose.translation.y + distance * math.sin(heading),
                 yaw=heading,
             )
-            result = node.navigate(frame, point)
+            result, _ = node.navigate(frame, point)
             node.get_logger().info(f'Controlled approach ended with status {result.status}.')
             if result.status != GoalStatus.STATUS_SUCCEEDED:
                 return 1
