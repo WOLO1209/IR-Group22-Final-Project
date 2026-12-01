@@ -16,6 +16,10 @@ evaluation/
     summarise.py
   discovery_trial.py       scripted hazard_discovery scenarios
   spawn_acceptance.py      hazard_spawner acceptance sessions (a-e)
+  shadow_trial.py,         thermal shadow trials and their scorer
+    shadow_summary.py
+  navigation_eval.py,      passive navigation evaluation: verified fixtures,
+    navigation_metrics.py    robot-pose capture, offline trajectory metrics
   outputs.py               stops drivers writing inside evaluation/
   scenarios/               threshold capture plans and discovery scenarios
   results/                 final results (JSON)
@@ -100,3 +104,118 @@ fixed negative window. Invalid trials keep their reasons; misses and missing
 inputs are outcomes. These measure advice delivered before scripted
 approaches on unchanged trajectories, not what would happen if the robot
 obeyed it; the 1.0 m zone is an evaluator convention, not a safety distance.
+
+## Passive navigation evaluation
+
+`navigation_eval.py` measures one robot trajectory against verified, persistent
+fixtures. It commands nothing: no motion, goals, parameters, discovery, resets
+or teleports. Creating the scenario's fixtures is its only world change. Live use
+is Warehouse A only. The smoke scenario is a stationary development check, not a
+comparative trial.
+
+```bash
+E=group22_ws/src/warehouse_sim/evaluation; SC=$E/scenarios/navigation_eval_smoke.json
+D=$(mktemp -d)   # every output must be outside the repository
+bash "$E/run_trial.sh" "$D" "$(python3 $E/navigation_eval.py --launch-args $SC)" navigation_eval.py "$SC" "$D/capture"
+python3 "$E/navigation_eval.py" --replay "$D/capture"   # read only; exit 0 if identical
+```
+
+**Outputs.** The capture directory must be new. Every output path must resolve
+outside the source repository, after `..` and symlinks. This covers the
+wrapper's OUT_DIR and logs, `--ros PATH` and every derived file. The rule also
+applies when the evaluator is reached through a differently named symlink.
+`run_trial.sh` rejects such a path before it creates anything. The directory
+holds:
+- the raw evidence: `checks.jsonl` (fixture checks), `poses.jsonl` (robot world
+  pose) and `ros.jsonl` (/clock, advisories, observations, readiness, graph);
+- `capture.json`: the scenario, readiness evidence, setup, check marks, child
+  exit statuses and sidecar digests;
+- `summary.json`, derived from those files alone.
+
+Replay recomputes the summary from the files and never writes. Replay equality
+is defined only for the same `summary_schema`; a summary from an earlier version
+is reported as `not_comparable`. The geometric result (`valid_measurement`) and
+the advisory coverage are separate verdicts.
+
+**Sequence and time.**
+1. The pose recorder and the ROS observer each run in their own process.
+2. Readiness is observable, never a fixed delay: /clock advancing, two
+   advancing poses and, with the supervisor launched, one complete advisory
+   group. A normal no-request group is enough.
+3. Fixtures are created only after readiness, from the installed SDFs, with
+   `gzsim.create_verified`. Each is checked for identity, pose, geometry,
+   temperature and digest.
+4. The mission interval is half-open, `[start, start + horizon)`, in Gazebo
+   simulation time. By default it starts at the first post-verification check.
+
+The driver prints `ready` and `mission_start` lines. Advisory events are placed
+by their supervisor decision time. Receipts carry local monotonic time and are
+ordered against the checks either side of the start.
+
+**Validity.**
+- **Invalid:**
+  - any setup problem, including a world that is not fresh, a robot away from
+    its start, or non-finite evidence;
+  - any fixture change before the start;
+  - disappearance, an identity change, or movement or a temperature change of
+    the thermal source at any time;
+  - a decrease in simulation time;
+  - a digest mismatch.
+- **Incomplete:** an unavailable check or fixture pose, a check gap above
+  `max_check_gap_s`, unverified settings, or a failed child process.
+- **Box displacement after the start.** A same-entity box displacement is a
+  scenario deviation of unknown cause. The summary keeps its first and last
+  conforming checks, its phase and its largest displacement.
+  `record_deviation` keeps the measurement. `require_fixed`, used by the smoke
+  and assumed for older captures, makes it invalid.
+- **Never exclusions:** missed detections, zero recommendations and poor
+  navigation.
+
+**Advisory coverage.**
+- **Initial state per mode:** `unknown`, `no_request`, `monitoring` or
+  `reassessment_requested`, taken from authoritative events only. Provisional
+  previews never set it.
+- **Expiry and loss:** advice whose expiry is at or before the start is
+  `unknown`, as is a possibly lost update.
+- **Onsets:** only genuine authoritative onsets count, placed before the start,
+  in the window or after the end.
+- **Counts:** full-capture counts are transport accounting; window counts are
+  by decision time.
+
+**Metrics** (`navigation_metrics.py`, robot reference point in the planar
+Gazebo world frame):
+- minimum distance to the single thermal source;
+- seconds inside the open 1.0 m zone, and entries into it. A tangent is no
+  entry, and occupancy at the start is reported as `starts_inside`, not counted
+  as an entry;
+- distance travelled, summed planar segment lengths;
+- stationary time, from segments whose mean speed is at most
+  `speed_tolerance_mps`.
+
+Positions are linearly interpolated, never extrapolated. A pose gap above
+`max_pose_gap_s` or missing head or tail coverage is `incomplete`, never zero.
+Box proximity is never thermal exposure, and the zone is an evaluator
+convention, not a safety distance.
+
+**Limitations.**
+- **Sampled persistence:** fixture persistence is sampled about once a second,
+  not observed continuously.
+- **Pose precision:** about six significant digits.
+- **Scope:** Warehouse A only, with one thermal source.
+
+**Navigation-owner boundary.** A runner calls `wait_ready`, then
+`setup_fixtures`, then `measure(..., start_ns=..., on_start=...)`. It supplies
+its mission-start stamp (simulation ns) and a fixed horizon. `measure` must
+start before the mission so the checks bracket it. `measure` only checks
+fixtures: it does not start the recorders.
+
+**Deferred.** Coverage scoring, intervention recovery, aggregation across runs
+and Warehouse B support. Coverage scoring would need these from the navigation
+owner:
+- a time-stamped occupancy grid (origin, resolution, frame);
+- an independent world-to-map registration;
+- the reachable-area definition;
+- goal and recovery events;
+- an agreed treatment of persistent boxes and map age.
+
+The shadow scorer's "coverage" measures advisory duration, not map coverage.

@@ -84,12 +84,15 @@ def _wrapper_cases(root, tmp):
         'session_output': (out, 'spawn_acceptance.py', ['a', sentinel], None),
         'live_check_directory': (out, 'live_check.py', [root / 'results' / 'live'], None),
         'out_dir_via_alias': (alias / 'scratch', 'live_check.py', [tmp / 'elsewhere'], None),
+        'navigation_directory': (out, 'navigation_eval.py',
+                                 [root / 'scenarios' / 'navigation_eval_smoke.json',
+                                  alias / 'results' / 'nav'], None),
     }
 
 
 CASES = ['existing_json_as_output', 'relative', 'parent_traversal', 'symlink_alias',
          'dangling_symlink', 'second_argument', 'directory_output', 'recorder_directory',
-         'session_output', 'live_check_directory', 'out_dir_via_alias']
+         'session_output', 'live_check_directory', 'out_dir_via_alias', 'navigation_directory']
 
 
 @pytest.mark.parametrize('case', CASES)
@@ -157,12 +160,129 @@ def test_scenarios_as_inputs_and_external_outputs_are_accepted(fixture_tree, tmp
             ('live_check.py', [out]),
             ('live_check.py', [out, '180']),
             ('rec.py', ['20', out]),
-            ('spawn_acceptance.py', ['a', out / 'a.json'])]:
+            ('spawn_acceptance.py', ['a', out / 'a.json']),
+            ('navigation_eval.py', [fixture_tree / 'scenarios' / 'navigation_eval_smoke.json',
+                                    out / 'capture'])]:
         result = _check(fixture_tree, out, driver, *args)
         assert result.returncode == 0, (driver, result.stderr)
     relative = _check(fixture_tree, 'out', 'discovery_trial.py',
                       'evaluation/scenarios/threshold_capture.json', 'out/log.json', cwd=tmp_path)
     assert relative.returncode == 0, relative.stderr
+
+
+# --- navigation_eval.py: outputs outside the whole source repository -------------
+
+@pytest.fixture
+def repo_tree(tmp_path):
+    """Return a disposable checkout: '.git' marker, evaluation/ copy, symlinked alias."""
+    repo = tmp_path / 'repo'
+    (repo / '.git').mkdir(parents=True)
+    root = repo / 'group22_ws' / 'src' / 'warehouse_sim' / 'evaluation'
+    shutil.copytree(EVALUATION, root, ignore=shutil.ignore_patterns('__pycache__'))
+    alias = tmp_path / 'alias'
+    alias.symlink_to(repo, target_is_directory=True)
+    return repo, root, alias
+
+
+def _listing(repo):
+    return sorted(str(p.relative_to(repo)) for p in repo.rglob('*')
+                  if p.name != 'overlay.bash')
+
+
+@pytest.mark.parametrize('case', ['out_dir_in_repository', 'out_dir_traversal',
+                                  'out_dir_symlinked_parent', 'capture_in_repository',
+                                  'capture_symlinked_parent'])
+def test_wrapper_rejects_navigation_outputs_inside_the_repository(repo_tree, tmp_path, case):
+    repo, root, alias = repo_tree
+    scenario = root / 'scenarios' / 'navigation_eval_smoke.json'
+    out = tmp_path / 'out'
+    out_dir, capture = {
+        'out_dir_in_repository': (repo / 'runs' / 'nav', tmp_path / 'elsewhere' / 'capture'),
+        'out_dir_traversal': (tmp_path / 'x' / '..' / 'repo' / 'runs', out / 'capture'),
+        'out_dir_symlinked_parent': (alias / 'runs', out / 'capture'),
+        'capture_in_repository': (out, repo / 'group22_ws' / 'capture'),
+        'capture_symlinked_parent': (out, alias / 'capture'),
+    }[case]
+    before = _listing(repo)
+    result = _run_trial(root, out_dir, 'navigation_eval.py', scenario, capture)
+    assert result.returncode == 2, result.stdout + result.stderr
+    assert 'inside the source repository' in result.stderr
+    assert 'overlay was sourced' not in result.stderr
+    assert _listing(repo) == before, 'no wrapper log or directory is created'
+    assert not out.exists() and not (tmp_path / 'elsewhere').exists()
+
+
+def test_repository_rule_is_only_for_the_navigation_evaluator(repo_tree, tmp_path):
+    repo, root, _ = repo_tree
+    inside = repo / 'runs'
+    shadow = _check(root, inside, 'shadow_trial.py', root / 'scenarios' / 'shadow_dev.json',
+                    'dev_centred', inside / 'driver.json')
+    assert shadow.returncode == 0, shadow.stderr  # the R6 output contract is unchanged
+    navigation = _check(root, tmp_path / 'out', 'navigation_eval.py',
+                        root / 'scenarios' / 'navigation_eval_smoke.json', tmp_path / 'out' / 'c')
+    assert navigation.returncode == 0, navigation.stderr
+
+
+def _navigation_links(root, tmp_path):
+    """Differently named symlinks to the evaluator: direct, relative and chained."""
+    tools = tmp_path / 'tools'
+    tools.mkdir()
+    direct = tools / 'nav_capture.py'
+    direct.symlink_to(root / 'navigation_eval.py')
+    relative = root.parent / 'run_navigation'  # inside the checkout, relative target
+    relative.symlink_to(os.path.join('evaluation', 'navigation_eval.py'))
+    chained = tools / 'live_check.py'  # a historical driver's name, resolving to the evaluator
+    chained.symlink_to(direct)
+    return {'direct': direct, 'relative': relative, 'chained': chained}
+
+
+@pytest.mark.parametrize('link', ['direct', 'relative', 'chained'])
+@pytest.mark.parametrize('where', ['out_dir', 'capture'])
+def test_wrapper_recognises_the_evaluator_through_a_symlink(repo_tree, tmp_path, link, where):
+    repo, root, _ = repo_tree
+    driver = _navigation_links(root, tmp_path)[link]
+    scenario = root / 'scenarios' / 'navigation_eval_smoke.json'
+    out = tmp_path / 'out'
+    out_dir, capture = (repo / 'runs', out / 'capture') if where == 'out_dir' else \
+        (out, repo / 'group22_ws' / 'capture')
+    before = _listing(repo)
+    result = _run_trial(root, out_dir, str(driver), scenario, capture)
+    assert result.returncode == 2, result.stdout + result.stderr
+    assert 'inside the source repository' in result.stderr
+    assert 'not a supported driver' not in result.stderr
+    assert 'overlay was sourced' not in result.stderr
+    assert _listing(repo) == before, 'no wrapper log or directory is created'
+    assert not out.exists()
+
+
+def test_symlinked_driver_identity_preserves_historical_contracts(repo_tree, tmp_path):
+    repo, root, _ = repo_tree
+    outputs = _load_copy(root)
+    links = _navigation_links(root, tmp_path)
+    assert outputs.driver_identity(str(links['chained'])) == ('navigation_eval.py', True)
+    assert outputs.driver_identity(str(root / 'shadow_trial.py')) == ('shadow_trial.py', False)
+    shadow = tmp_path / 'tools' / 'my_shadow.py'
+    shadow.symlink_to(root / 'shadow_trial.py')
+    assert outputs.driver_identity(str(shadow)) == ('shadow_trial.py', False)
+    inside = repo / 'runs'  # R6 contract: outside evaluation/, the repository is allowed
+    accepted = _check(root, inside, str(shadow), root / 'scenarios' / 'shadow_dev.json',
+                      'dev_centred', inside / 'driver.json')
+    assert accepted.returncode == 0, accepted.stderr
+    refused = _check(root, inside, str(shadow), root / 'scenarios' / 'shadow_dev.json',
+                     'dev_centred', root / 'results' / 'driver.json')
+    assert refused.returncode == 2 and 'shadow_trial.py output' in refused.stderr
+    probe = tmp_path / 'tools' / 'probe.py'  # not a driver: only OUT_DIR is checked
+    probe.write_text('')
+    unknown = _check(root, inside, str(probe), inside / 'x.json')
+    assert unknown.returncode == 0 and 'not a supported driver' in unknown.stderr
+
+
+def _load_copy(root):
+    loader = importlib.machinery.SourceFileLoader('outputs_copy', str(root / 'outputs.py'))
+    spec = importlib.util.spec_from_loader('outputs_copy', loader)
+    module = importlib.util.module_from_spec(spec)
+    loader.exec_module(module)
+    return module
 
 
 def test_unsupported_driver_is_reported_as_unchecked(fixture_tree, tmp_path):
@@ -202,6 +322,7 @@ DRIVER_ARGS = {  # output = the sentinel; inputs are disposable copies too
     'rec.py': ['20', '{root}/results/live'],
     'spawn_acceptance.py': ['a', '{sentinel}'],
     'shadow_trial.py': ['{root}/scenarios/shadow_dev.json', 'dev_centred', '{sentinel}'],
+    'navigation_eval.py': ['{root}/scenarios/navigation_eval_smoke.json', '{root}/results/live'],
 }
 
 

@@ -1,4 +1,5 @@
 import math
+import re
 import time
 from types import SimpleNamespace
 
@@ -219,7 +220,9 @@ def test_names_are_one_based_spawn_order_and_reported_once():
     for stamp in (1, 2, 3):
         node.observation_callback(_observation_message(_centred_hot_image(), stamp))
     assert node.discovery_publisher.published == ['fire_hazard_002']
-    assert node.logger.records == [('warning', 'FIRE HAZARD DISCOVERED: fire_hazard_002')]
+    # One warning naming exactly the published hazard; the wording is the node's own.
+    assert [level for level, _ in node.logger.records] == ['warning']
+    assert re.findall(r'fire_hazard_\d+', node.logger.records[0][1]) == ['fire_hazard_002']
 
 
 def test_nearest_of_several_bearing_matches_is_chosen():

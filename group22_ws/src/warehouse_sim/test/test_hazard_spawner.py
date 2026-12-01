@@ -13,6 +13,7 @@ if any_stand_ins_installed():
 
 from warehouse_sim import hazard_spawner  # noqa: E402
 from warehouse_sim.hazard_spawner import HazardSpawner  # noqa: E402
+from warehouse_sim.safe_spawn import BOX_HALF_SIZE, FIRE_HALF_SIZE  # noqa: E402
 
 DDS_TEST_DOMAIN_ID = 78
 TIMEOUT_SEC = 10.0
@@ -21,24 +22,45 @@ BOX_TOPIC = '/boxes/poses'
 WORLD = 'warehouse_a'
 
 
-class ScriptedRandom:
-    """Replaces the spawner's ``random`` module with a declared schedule."""
+class Schedule:
+    """
+    A declared spawn schedule: [(hazard_type, x, y), ...] in spawn order.
+
+    It feeds both seams the spawner draws from, so a transaction test fixes
+    every input: ``ScriptedRandom`` (the spawner's ``random`` module: type,
+    temperature, delays) and ``ScriptedSpawnArea`` (``spawn_area.sample``:
+    the exact position). An entry with x = None makes the sampler report
+    that no free position exists.
+    """
 
     def __init__(self, spawns):
-        # spawns: [(hazard_type, x, y), ...] in spawn order.
         self._spawns = list(spawns)
+        self.chosen = None  # type drawn for the attempt in progress
 
-    def choice(self, options):
-        hazard_type = self._spawns.pop(0)[0]
+    def choose(self, options):
+        hazard_type = self._spawns[0][0]
         assert hazard_type in options
+        self.chosen = hazard_type
         return hazard_type
 
+    def position(self):
+        hazard_type, x, y = self._spawns.pop(0)
+        assert self.chosen == hazard_type, 'the type is drawn before the position'
+        self.chosen = None
+        return None if x is None else (x, y)
+
+
+class ScriptedRandom:
+    """Replaces the spawner's ``random`` module: type, temperature and delays."""
+
+    def __init__(self, schedule):
+        self._schedule = schedule
+
+    def choice(self, options):
+        return self._schedule.choose(options)
+
     def uniform(self, low, high):
-        # spawn_hazard() draws x and y before it chooses the hazard type.
-        if (low, high) == (-6.0, 6.0):
-            return self._spawns[0][1]
-        if (low, high) == (-4.0, 4.0):
-            return self._spawns[0][2]
+        # Positions come from spawn_area.sample (ScriptedSpawnArea), never from here.
         if (low, high) == (150.0, 250.0):
             return 200.0  # fire temperature, °C
         if (low, high) == (20.0, 60.0):
@@ -47,6 +69,22 @@ class ScriptedRandom:
 
     def randint(self, low, high):
         return high
+
+
+class ScriptedSpawnArea:
+    """Stands in for SafeSpawnArea; ``sample`` returns the scheduled position."""
+
+    def __init__(self, schedule, world, robot_xy):
+        self._schedule = schedule
+        self.world = world
+        self.robot_xy = robot_xy
+        self.calls = []  # (half_size, avoid) per sample() call
+
+    def sample(self, half_size, avoid=()):
+        self.calls.append((half_size, list(avoid)))
+        expected = BOX_HALF_SIZE if self._schedule.chosen == 'box' else FIRE_HALF_SIZE
+        assert half_size == expected, 'the footprint must match the hazard type'
+        return self._schedule.position()
 
 
 class FakeWorld:
@@ -203,10 +241,24 @@ def _install_world(monkeypatch, world):
     monkeypatch.setattr(hazard_spawner, 'GazeboWorldClient', factory, raising=False)
 
 
+def _install_schedule(monkeypatch, spawns):
+    """Script the spawner's random module and its spawn area; return the areas built."""
+    schedule = Schedule(spawns)
+    areas = []
+
+    def area_factory(world_file, robot_xy):
+        areas.append(ScriptedSpawnArea(schedule, world_file, robot_xy))
+        return areas[-1]
+
+    monkeypatch.setattr(hazard_spawner, 'random', ScriptedRandom(schedule))
+    monkeypatch.setattr(hazard_spawner, 'SafeSpawnArea', area_factory)
+    return areas
+
+
 def _spawner(monkeypatch, spawns, world=None, cli=False):
     """Return (node, world, log); cli=True also routes the R5 CLI path to world."""
     world = world if world is not None else FakeWorld()
-    monkeypatch.setattr(hazard_spawner, 'random', ScriptedRandom(spawns))
+    _install_schedule(monkeypatch, spawns)
     _install_world(monkeypatch, world)
     monkeypatch.setattr(subprocess, 'run', world.cli_run if cli else _forbid)
     if not cli:
@@ -320,6 +372,27 @@ def test_each_topic_carries_its_own_ordered_cumulative_spawns(
             model = world.models[f'box_hazard_{index:03d}']
             assert (model.x, model.y) == point
         assert node.pending is None and node.inhibited is None
+        # The sampler got each type's footprint and every earlier placement to avoid.
+        placed = {'fire': [], 'box': []}
+        expected_calls = []
+        for hazard_type, x, y in order:
+            expected_calls.append((FIRE_HALF_SIZE if hazard_type == 'fire' else BOX_HALF_SIZE,
+                                   placed['fire'] + placed['box']))
+            placed[hazard_type] = placed[hazard_type] + [(x, y)]
+        assert node.spawn_area.calls == expected_calls
+    finally:
+        node.destroy_node()
+
+
+def test_no_free_position_skips_the_round_without_consuming_a_name(ros_context, monkeypatch):
+    node, world, log = _spawner(monkeypatch, [('fire', None, None), ('fire', *FIRE_A)])
+    try:
+        node.spawn_hazard()
+        assert world.requests == [] and log == [] and node.fire_count == 0
+        assert node.inhibited is None and _timer_count(node) == 1
+        node.spawn_hazard()
+        assert [r['name'] for r in world.requests] == ['fire_hazard_001']
+        assert log == [(FIRE_TOPIC, [FIRE_A])]
     finally:
         node.destroy_node()
 
@@ -520,21 +593,51 @@ def test_restarted_spawner_does_not_adopt_an_earlier_sessions_models(ros_context
         node.destroy_node()
 
 
-def test_unsupported_world_disables_random_spawning(ros_context, monkeypatch):
+def _reinit_with_world(world_file):
     import rclpy
 
     rclpy.try_shutdown()
-    rclpy.init(args=['--ros-args', '-p', 'world:=warehouse_b.sdf'],
+    rclpy.init(args=['--ros-args', '-p', f'world:={world_file}'],
                domain_id=DDS_TEST_DOMAIN_ID)
+
+
+UNSUPPORTED_WORLD = 'warehouse_c.sdf'
+
+
+def test_unsupported_world_disables_random_spawning(ros_context, monkeypatch):
+    assert UNSUPPORTED_WORLD not in hazard_spawner.SUPPORTED_WORLDS
+    _reinit_with_world(UNSUPPORTED_WORLD)
     constructed = []
+    areas = []
     monkeypatch.setattr(hazard_spawner, 'GazeboWorldClient', constructed.append)
+    monkeypatch.setattr(hazard_spawner, 'SafeSpawnArea', lambda *a, **k: areas.append(a))
     node = HazardSpawner()
     try:
         assert constructed == [], 'no Gazebo client for an unsupported world'
-        assert node.world_name is None and 'warehouse_b.sdf' in node.inhibited
+        assert areas == [], 'no spawn area for an unsupported world'
+        assert node.world_name is None and UNSUPPORTED_WORLD in node.inhibited
         assert _timer_count(node) == 0
         node.spawn_hazard()
         assert node.fire_count == node.box_count == 0
+    finally:
+        node.destroy_node()
+
+
+@pytest.mark.parametrize('world_file, world_name', sorted(hazard_spawner.SUPPORTED_WORLDS.items()))
+def test_supported_world_selects_its_gazebo_world_and_spawn_area(
+        ros_context, monkeypatch, world_file, world_name):
+    assert (world_file, world_name) in [('warehouse_a.sdf', 'warehouse_a'),
+                                        ('warehouse_b.sdf', 'warehouse_b')]
+    _reinit_with_world(world_file)
+    world = FakeWorld()
+    areas = _install_schedule(monkeypatch, [])
+    _install_world(monkeypatch, world)
+    node = HazardSpawner()
+    try:
+        assert node.world_name == world.world_name == world_name
+        assert [(a.world, a.robot_xy) for a in areas] == [(world_file, (-4.0, 0.0))]
+        assert node.spawn_area is areas[0]
+        assert node.inhibited is None and _timer_count(node) == 1
     finally:
         node.destroy_node()
 
