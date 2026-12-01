@@ -1,0 +1,7 @@
+[INFO] [1796162301.781845008] [frontier_explorer]: Frontier approach in map: x=0.06, y=-2.29, yaw=3.14, grid route=0.55 m, boundary=22 cells.
+[WARN] [1796162304.800004781] [frontier_explorer]: Nav2 result timed out. Cancelling the active goal.
+[WARN] [1796162304.853641892] [frontier_explorer]: Frontier approach 1 timed out and is cancelled. Trying elsewhere.
+[INFO] [1796162306.709095481] [frontier_explorer]: Frontier approach in map: x=-0.34, y=-2.64, yaw=2.11, grid route=1.05 m, boundary=22 cells.
+[WARN] [1796162309.741162395] [frontier_explorer]: Nav2 result timed out. Cancelling the active goal.
+[WARN] [1796162309.785928985] [frontier_explorer]: Frontier approach 2 timed out and is cancelled. Trying elsewhere.
+[INFO] [1796162309.786951614] [frontier_explorer]: Attempt limit reached: 0/2 goals reached.
