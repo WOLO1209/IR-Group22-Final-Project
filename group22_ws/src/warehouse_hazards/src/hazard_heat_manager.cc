@@ -49,7 +49,7 @@ struct PendingRemovalConfirmation
   HazardKind kind;
 };
 
-constexpr auto kRemovalDelay = std::chrono::seconds(10);
+constexpr auto kRemovalDelay = std::chrono::seconds(20);
 constexpr std::size_t kUndiscoveredFireWarningThreshold = 15;
 constexpr double kHeatingRateKelvinPerSecond = 2.0;
 constexpr double kMaximumTemperatureKelvin = 600.0 + 273.15;
