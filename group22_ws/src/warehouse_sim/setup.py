@@ -15,7 +15,8 @@ setup(
         ('share/' + package_name, ['package.xml']),
         (os.path.join('share', package_name, 'worlds'), glob('worlds/*.sdf')),
         (os.path.join('share', package_name, 'launch'), glob('launch/*.py')),
-        (os.path.join('share', package_name, 'config'), glob('config/*.yaml')),
+        (os.path.join('share', package_name, 'config'),
+            glob('config/*.yaml') + glob('config/*.xml')),
         (os.path.join('share', package_name, 'models', 'warehouse_robot'),
             glob('models/warehouse_robot/*')),
         (os.path.join('share', package_name, 'models', 'fire'),
@@ -39,6 +40,7 @@ setup(
         'console_scripts': [
             'hazard_spawner = warehouse_sim.hazard_spawner:main',
             'fire_detection = warehouse_sim.fire_detection:main',
+            'frontier_explorer = warehouse_sim.frontier_explorer:main',
             'hazard_discovery = warehouse_sim.hazard_discovery:main',
             'box_detection = warehouse_sim.box_detection:main',
             'box_discovery = warehouse_sim.box_discovery:main',

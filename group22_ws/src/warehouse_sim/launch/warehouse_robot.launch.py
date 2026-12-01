@@ -13,6 +13,7 @@ Controlled experiments (defaults keep the normal behaviour):
     thermal_threshold:=180               historical detector threshold (default 155)
     thermal_shadow_supervisor:=true      advisory-only R6.2 shadow supervisor (default off)
     shadow_trace_path:=/abs/new.jsonl    its opt-in decision trace (file must not exist)
+    slam:=true                           live slam_toolbox mapping (required by Nav2)
 
 All files are found through the installed package share directory, so it
 works on any machine (Jazzy/Harmonic or Lyrical/Jetty) without editing.
@@ -28,6 +29,7 @@ from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import EnvironmentVariable, LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
+from launch_ros.substitutions import FindPackageShare
 
 
 def static_tf(child, x, y, z):
@@ -50,6 +52,7 @@ def generate_launch_description():
 
     # Which world to load and where the robot starts
     args = [
+        DeclareLaunchArgument('slam', default_value='false'),
         DeclareLaunchArgument('world', default_value='warehouse_a.sdf',
                               description='World file in the worlds/ folder'),
         DeclareLaunchArgument('x', default_value='-4.0'),
@@ -201,7 +204,19 @@ def generate_launch_description():
         condition=IfCondition(LaunchConfiguration('thermal_shadow_supervisor')),
     )
 
+    # Resolved only when slam:=true, so slam_toolbox stays optional otherwise.
+    slam = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(PathJoinSubstitution(
+            [FindPackageShare('slam_toolbox'), 'launch', 'online_async_launch.py'])),
+        condition=IfCondition(LaunchConfiguration('slam')),
+        launch_arguments={
+            'use_sim_time': 'true',
+            'slam_params_file': os.path.join(pkg_share, 'config', 'warehouse_slam.yaml'),
+        }.items(),
+    )
+
     return LaunchDescription(args + [
+        slam,
         gz_sim,
         spawn,
         bridge,
