@@ -1,107 +1,57 @@
-"""Associate RGB box detections with spawned box poses for simulation discovery."""
-import math
-
-from geometry_msgs.msg import PoseArray
-from nav_msgs.msg import Odometry
+"""Assign simulator box IDs to RGB/LiDAR observed surfaces (simulation only)."""
+from geometry_msgs.msg import PointStamped, PoseArray
 import rclpy
 from rclpy.node import Node
-from sensor_msgs.msg import CameraInfo
+from rclpy.qos import DurabilityPolicy, HistoryPolicy, QoSProfile, ReliabilityPolicy
 from std_msgs.msg import String
-from vision_msgs.msg import Detection2DArray
+from warehouse_sim.box_geometry import world_box_index
 
-
-BEARING_TOLERANCE_RAD = 0.18
-
-
-def matched_box_indices(detections, camera_info, odom_pose, boxes,
-                        odom_origin=(0.0, 0.0, 0.0)):
-    """Return 1-based nearest box indices, accounting for odom's spawn origin."""
-    # CameraInfo.k is a NumPy array in rclpy, so test its length, not its truth value.
-    if len(camera_info.k) < 9:
-        return []
-    fx = camera_info.k[0]
-    cx = camera_info.k[2]
-    if fx <= 0.0:
-        return []
-
-    q = odom_pose.orientation
-    odom_yaw = math.atan2(2.0 * (q.w * q.z + q.x * q.y),
-                          1.0 - 2.0 * (q.y * q.y + q.z * q.z))
-    origin_x, origin_y, origin_yaw = odom_origin
-    c, s = math.cos(origin_yaw), math.sin(origin_yaw)
-    robot_x = origin_x + c * odom_pose.position.x - s * odom_pose.position.y
-    robot_y = origin_y + s * odom_pose.position.x + c * odom_pose.position.y
-    yaw = origin_yaw + odom_yaw
-    # RGB lens pose from warehouse_robot/model.sdf: 0.185 m forward, 0.04 m left.
-    camera_x = robot_x + 0.185 * math.cos(yaw) - 0.04 * math.sin(yaw)
-    camera_y = robot_y + 0.185 * math.sin(yaw) + 0.04 * math.cos(yaw)
-
-    matches = []
-    for detection in detections.detections:
-        center_x = detection.bbox.center.position.x
-        # Image-right is robot-right, so negate the pixel bearing to use the
-        # same positive-left convention as the world-frame bearing below.
-        image_bearing = -math.atan2(center_x - cx, fx)
-        candidates = []
-        for index, (box_x, box_y) in enumerate(boxes, start=1):
-            dx, dy = box_x - camera_x, box_y - camera_y
-            box_bearing = math.atan2(dy, dx) - yaw
-            difference = math.atan2(
-                math.sin(box_bearing - image_bearing),
-                math.cos(box_bearing - image_bearing))
-            if abs(difference) < BEARING_TOLERANCE_RAD:
-                candidates.append((math.hypot(dx, dy), index))
-        if candidates:
-            matches.append(min(candidates)[1])
-    return matches
+# Matches the spawner's /boxes/poses publisher: the latest complete list reaches late joiners.
+BOX_POSES_QOS = QoSProfile(
+    history=HistoryPolicy.KEEP_LAST, depth=1,
+    reliability=ReliabilityPolicy.RELIABLE, durability=DurabilityPolicy.TRANSIENT_LOCAL)
 
 
 class BoxDiscovery(Node):
-    def __init__(self):
-        super().__init__('box_discovery')
-        self._boxes = []
-        self._odom = None
-        self._camera_info = None
-        self._reported = set()
-        self._odom_origin = tuple(
+    """Map observed surfaces to the spawner's numbered boxes for the heat manager."""
+
+    def __init__(self, **kwargs):
+        super().__init__('box_discovery', **kwargs)
+        # /odom starts at the robot spawn pose; the spawner's list is in world.
+        self.origin = tuple(
             float(self.declare_parameter(f'robot_spawn_{key}', 0.0).value)
             for key in ('x', 'y', 'yaw'))
+        self.boxes = []
+        self.reported = set()
         self.publisher = self.create_publisher(String, '/boxes/discovered', 10)
-        self.create_subscription(PoseArray, '/boxes/poses', self._boxes_callback, 10)
-        self.create_subscription(Odometry, '/odom', self._odom_callback, 10)
-        self.create_subscription(
-            CameraInfo, '/camera/camera_info', self._camera_info_callback, 10)
-        self.create_subscription(
-            Detection2DArray, '/boxes/detections', self._detections_callback, 10)
-        self.get_logger().info('Box discovery (simulation ground truth) started')
+        self.create_subscription(PoseArray, '/boxes/poses', self.set_boxes, BOX_POSES_QOS)
+        self.create_subscription(PointStamped, '/boxes/observed_surface', self.score, 10)
+        self.get_logger().info('Box discovery (simulation ID adapter) started')
 
-    def _boxes_callback(self, msg: PoseArray):
-        self._boxes = [(pose.position.x, pose.position.y) for pose in msg.poses]
+    def set_boxes(self, msg):
+        """Cache the spawner's ordered list of box centres in world coordinates."""
+        self.boxes = []
+        if msg.header.frame_id == 'world':
+            self.boxes = [(p.position.x, p.position.y) for p in msg.poses]
 
-    def _odom_callback(self, msg: Odometry):
-        self._odom = msg.pose.pose
-
-    def _camera_info_callback(self, msg: CameraInfo):
-        self._camera_info = msg
-
-    def _detections_callback(self, msg: Detection2DArray):
-        if self._odom is None or self._camera_info is None or not self._boxes:
+    def score(self, msg):
+        """Publish a box ID once, when a surface is close to exactly one known centre."""
+        if msg.header.frame_id != 'odom':
             return
-        for index in matched_box_indices(
-                msg, self._camera_info, self._odom, self._boxes,
-                self._odom_origin):
-            name = f'box_hazard_{index:03d}'
-            if name in self._reported:
-                continue
-            self._reported.add(name)
-            event = String()
-            event.data = name
-            self.publisher.publish(event)
-            self.get_logger().info(
-                f'Box detected! Removing box hazard: {name}')
+        index = world_box_index((msg.point.x, msg.point.y), self.boxes, self.origin)
+        if index is None or index in self.reported:
+            return
+        self.reported.add(index)
+        event = String()
+        event.data = f'box_hazard_{index:03d}'
+        self.publisher.publish(event)
+        self.get_logger().info(
+            f'Box detected! Removing box hazard: {event.data} '
+            f'(odom surface {msg.point.x:.2f}, {msg.point.y:.2f})')
 
 
 def main(args=None):
+    """Run the simulator ID adapter."""
     rclpy.init(args=args)
     node = BoxDiscovery()
     try:

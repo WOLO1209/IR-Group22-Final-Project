@@ -104,12 +104,23 @@ class FakeWorld:
     wrong_shape  reply lost; a model with the name appears with other geometry
     at:X,Y       reply lost; the model appears with the right geometry at (X, Y)
                  (float() syntax, so nan and inf are allowed)
+
+    The world always lists a top-level ``warehouse_robot``. Its /state entry
+    is ``robot`` (a FakeRobotState); ``robot`` = None means no state reply, and
+    ``state_delay_s`` delays each reply in wall time.
     """
 
     def __init__(self, script=(), models=None):
         self.world_name = None
         self.script = list(script)
         self.models = dict(models or {})  # name -> WorldModel
+        self.models.setdefault('warehouse_robot', hazard_spawner_world_model(
+            ROBOT_ENTITY, 0.0, 0.0, 'BOX'))
+        # The robot's current world pose (start pose by default).
+        self.robot = FakeRobotState(self.models['warehouse_robot'].entity_id, *START)
+        self.state_delay_s = 0.0
+        self.state_queries = []  # (entity_id, timeout_s)
+        self._checked = False  # a state query since the last create
         self.service_up = True
         self.listing_failures = 0  # the next N listings get no reply
         self.requests = []
@@ -149,6 +160,8 @@ class FakeWorld:
 
     def create(self, sdf, name, x, y, timeout_s):
         assert 0.0 < timeout_s <= hazard_spawner.CREATE_TIMEOUT_S
+        assert self._checked, 'every create follows its own robot-state check'
+        self._checked = False
         self.requests.append({'client': 'blocking', 'world': self.world_name, 'name': name,
                               'x': x, 'y': y, 'sdf': sdf, 'timeout_s': timeout_s})
         if self.on_create is not None:
@@ -168,6 +181,20 @@ class FakeWorld:
             self.listing_failures -= 1
             return None
         return dict(self.models)
+
+    def model_state(self, entity_id, timeout_s):
+        assert 0.0 < timeout_s <= hazard_spawner.ROBOT_STATE_MAX_AGE_S
+        self.state_queries.append((entity_id, timeout_s))
+        self._checked = True
+        if self.state_delay_s:
+            time.sleep(self.state_delay_s)
+        robot = self.robot
+        if robot is None:
+            return None
+        if entity_id != robot.entity_id:
+            return FakeModelState(robot.sim_ns, robot.paused, False, None, None)
+        return FakeModelState(robot.sim_ns, robot.paused, robot.is_model, robot.name,
+                              (robot.x, robot.y, 0.0, 0.0, 0.0, robot.yaw))
 
     # -- R5 CLI path (``ros2 run ros_gz_sim create``) ----------------------
     def cli_run(self, command, **kwargs):
@@ -193,6 +220,30 @@ class FakeModel(NamedTuple):
     x: float
     y: float
     geometries: frozenset
+
+
+class FakeModelState(NamedTuple):
+    # Same fields as hazard_spawner.ModelState.
+    sim_ns: int
+    paused: bool
+    is_model: bool
+    name: object
+    pose: object
+
+
+class FakeRobotState(NamedTuple):
+    entity_id: int
+    x: float
+    y: float
+    yaw: float = 0.0
+    sim_ns: int = 60_000_000_000
+    paused: bool = False
+    is_model: bool = True
+    name: str = 'warehouse_robot'
+
+
+ROBOT_ENTITY = 2
+START = (-4.0, 0.0)  # the spawner's default robot_spawn_x/y
 
 
 def hazard_spawner_world_model(entity_id, x, y, geometry):
@@ -671,7 +722,11 @@ def test_real_client_reports_an_absent_world_within_its_deadline(monkeypatch):
     started = time.monotonic()
     assert client.create('<sdf version="1.9"/>', 'fire_hazard_001', 0.0, 0.0, 0.3) is None
     create = time.monotonic() - started
+    started = time.monotonic()
+    assert client.model_state(2, hazard_spawner.ROBOT_STATE_MAX_AGE_S) is None
+    state = time.monotonic() - started
     assert lookup < 2.5 and listing < 0.6 and create < 0.6, (lookup, listing, create)
+    assert state < 0.5, state
 
 
 def test_box_spawn_does_not_replace_the_discovery_fire_list(ros_context, monkeypatch):
@@ -706,3 +761,270 @@ def test_box_spawn_does_not_replace_the_discovery_fire_list(ros_context, monkeyp
         executor.shutdown()
         discovery.destroy_node()
         node.destroy_node()
+
+
+def test_late_box_discovery_gets_the_committed_list_and_names_each_box_once(
+        ros_context, monkeypatch):
+    # Real spawner and box_discovery nodes over DDS. Both boxes are committed
+    # before the adapter exists, so only a transient-local /boxes/poses reaches
+    # it. Observed surfaces in odom (spawned at (-4, 0), yaw pi/2) name each
+    # box by its 1-based spawn order, once.
+    from geometry_msgs.msg import PointStamped
+    import rclpy
+    from rclpy.executors import SingleThreadedExecutor
+    from rclpy.parameter import Parameter
+    from rclpy.qos import DurabilityPolicy, HistoryPolicy, ReliabilityPolicy
+    from std_msgs.msg import String
+    from warehouse_sim.box_discovery import BOX_POSES_QOS, BoxDiscovery
+
+    node, _, log = _spawner(monkeypatch, [('box', *BOX_A), ('box', *BOX_B)])
+    qos = node.box_publisher._publisher.qos_profile
+    assert (qos.history, qos.depth, qos.reliability, qos.durability) == (
+        HistoryPolicy.KEEP_LAST, 1, ReliabilityPolicy.RELIABLE, DurabilityPolicy.TRANSIENT_LOCAL)
+    assert (qos.history, qos.depth, qos.reliability, qos.durability) == (
+        BOX_POSES_QOS.history, BOX_POSES_QOS.depth,
+        BOX_POSES_QOS.reliability, BOX_POSES_QOS.durability)
+    fire_qos = node.hazard_publisher._publisher.qos_profile
+    assert (fire_qos.depth, fire_qos.durability) == (10, DurabilityPolicy.VOLATILE)
+    node.spawn_hazard()
+    node.spawn_hazard()
+    assert log == [(BOX_TOPIC, [BOX_A]), (BOX_TOPIC, [BOX_A, BOX_B])]
+
+    discovery = BoxDiscovery(parameter_overrides=[
+        Parameter('robot_spawn_x', value=-4.0), Parameter('robot_spawn_y', value=0.0),
+        Parameter('robot_spawn_yaw', value=math.pi / 2)])
+    harness = rclpy.create_node('box_discovery_harness')
+    surfaces = harness.create_publisher(PointStamped, '/boxes/observed_surface', 10)
+    names = []
+    harness.create_subscription(String, '/boxes/discovered', lambda m: names.append(m.data), 10)
+    executor = SingleThreadedExecutor()
+    try:
+        for each in (node, discovery, harness):
+            executor.add_node(each)
+
+        def spin_until(condition, timeout=TIMEOUT_SEC):
+            deadline = time.monotonic() + timeout
+            while not condition() and time.monotonic() < deadline:
+                executor.spin_once(timeout_sec=0.05)
+            return condition()
+
+        assert spin_until(lambda: discovery.boxes == [BOX_A, BOX_B]), 'late joiner got no list'
+        assert spin_until(lambda: surfaces.get_subscription_count() > 0
+                          and harness.count_publishers('/boxes/discovered') > 0)
+
+        def observe(world_x, world_y, frame='odom'):
+            # World -> odom for a robot spawned at (-4, 0) facing +y, 0.3 m west of
+            # the centre, as a face return would be. Ignoring the yaw would miss.
+            msg = PointStamped()
+            msg.header.frame_id = frame
+            msg.point.x, msg.point.y = world_y, -(world_x + 4.0) + 0.3
+            surfaces.publish(msg)
+
+        observe(*BOX_B, frame='base_link')  # not odom: ignored
+        for _ in range(3):
+            observe(*BOX_B)
+        assert spin_until(lambda: names == ['box_hazard_002'])
+        observe(*BOX_A)
+        observe(*BOX_B)
+        assert spin_until(lambda: len(names) == 2)
+        spin_until(lambda: len(names) > 2, timeout=0.5)
+        assert names == ['box_hazard_002', 'box_hazard_001']
+    finally:
+        executor.shutdown()
+        harness.destroy_node()
+        discovery.destroy_node()
+        node.destroy_node()
+
+
+# --- Current robot clearance (pre-submit /state veto) ---------------------------
+
+MOVED = (2.5, 0.0)  # the robot's current world pose, in the aisle beside rack_1
+NEAR_MOVED = (2.5, 0.8)  # free floor 0.8 m from the moved robot, 6.6 m from the start
+CLEAR_OF_MOVED = (2.5, 1.2)  # free floor 1.2 m from the moved robot
+
+
+def _unchanged(node, world, log, requests=0):
+    """Assert a skipped round left no transaction, name or publisher state behind."""
+    assert len(world.requests) == requests and log == []
+    assert node.pending is None and node.inhibited is None
+    assert node.owned_names == set()
+    assert (node.fire_count, node.box_count) == (0, 0)
+    assert node.fire_hazards == node.box_hazards == []
+    assert _timer_count(node) == 1  # the normal schedule tries again later
+
+
+@pytest.mark.parametrize('kind', ['fire', 'box'])
+def test_hazard_near_the_moved_robot_skips_the_round_and_keeps_its_name(
+        ros_context, monkeypatch, kind):
+    spawns = [(kind, *NEAR_MOVED), (kind, *CLEAR_OF_MOVED)]
+    node, world, log = _spawner(monkeypatch, spawns, FakeWorld(models=_scenery()))
+    try:
+        world.robot = world.robot._replace(x=MOVED[0], y=MOVED[1], yaw=1.2)
+        node.spawn_hazard()
+        _unchanged(node, world, log)
+        assert world.state_queries == [(ROBOT_ENTITY, hazard_spawner.ROBOT_STATE_MAX_AGE_S)]
+        node.spawn_hazard()  # same moved robot, a point 1.2 m away
+        name = f'{kind}_hazard_001'
+        topic = FIRE_TOPIC if kind == 'fire' else BOX_TOPIC
+        assert [(r['name'], r['x'], r['y']) for r in world.requests] == [
+            (name, *CLEAR_OF_MOVED)]
+        assert log == [(topic, [CLEAR_OF_MOVED])] and node.owned_names == {name}
+        assert len(world.state_queries) == 2
+    finally:
+        node.destroy_node()
+
+
+def test_exactly_the_clearance_from_the_moved_robot_is_allowed(ros_context, monkeypatch):
+    node, world, log = _spawner(monkeypatch, [('box', MOVED[0], MOVED[1] + 1.0)])
+    try:
+        world.robot = world.robot._replace(x=MOVED[0], y=MOVED[1])
+        node.spawn_hazard()
+        assert log == [(BOX_TOPIC, [(MOVED[0], MOVED[1] + 1.0)])]
+    finally:
+        node.destroy_node()
+
+
+def test_custom_start_and_yaw_use_the_robot_world_pose(ros_context, monkeypatch):
+    import rclpy
+    from warehouse_sim.safe_spawn import SafeSpawnArea
+
+    start, moved, yaw = (-1.0, -2.0), (0.5, 2.0), -2.3
+    rclpy.try_shutdown()
+    rclpy.init(args=['--ros-args', '-p', f'robot_spawn_x:={start[0]}',
+                     '-p', f'robot_spawn_y:={start[1]}'], domain_id=DDS_TEST_DOMAIN_ID)
+    near_robot, near_start = (0.5, 2.6), (-1.0, -2.6)
+    node, world, log = _spawner(monkeypatch, [('fire', *near_robot), ('box', *near_start)])
+    try:
+        assert node.spawn_area.robot_xy == start
+        world.robot = world.robot._replace(x=moved[0], y=moved[1], yaw=yaw)
+        node.spawn_hazard()
+        _unchanged(node, world, log)
+        # The robot is 4.6 m away, so only the start exclusion (SafeSpawnArea,
+        # unchanged and here scripted) could refuse this point.
+        node.spawn_hazard()
+        assert log == [(BOX_TOPIC, [near_start])]
+    finally:
+        node.destroy_node()
+    area = SafeSpawnArea('warehouse_a.sdf', robot_xy=start)
+    assert area.blocked_by(*near_start, half_size=BOX_HALF_SIZE) == 'robot start'
+    assert area.blocked_by(*near_robot, half_size=FIRE_HALF_SIZE) is None
+
+
+@pytest.mark.parametrize('fault, reason', [
+    ('no_reply', 'no reply from /world/warehouse_a/state'),
+    ('absent', "'warehouse_robot' is not in the world"),
+    ('wrong_entity', 'not the top-level model'),
+    ('wrong_name', 'not the top-level model'),
+    ('not_a_model', 'not the top-level model'),
+    ('nan_pose', 'is not valid'),
+    ('zero_time', 'simulation time 0 ns is not valid'),
+    ('paused', 'the world is paused'),
+    ('stale', 'robot state took'),
+])
+@pytest.mark.parametrize('kind', ['fire', 'box'])
+def test_unconfirmed_robot_state_skips_the_round(ros_context, monkeypatch, kind, fault, reason):
+    # The hazard is 6.6 m from the start: only the current robot state is in doubt.
+    node, world, log = _spawner(monkeypatch, [(kind, *NEAR_MOVED), (kind, *NEAR_MOVED)])
+    healthy = world.robot._replace(x=-4.0, y=-3.0)
+    world.robot = {
+        'no_reply': None,
+        'absent': healthy,
+        'wrong_entity': healthy._replace(entity_id=ROBOT_ENTITY + 40),
+        'wrong_name': healthy._replace(name='fire_hazard_001'),
+        'not_a_model': healthy._replace(is_model=False),
+        'nan_pose': healthy._replace(x=math.nan),
+        'zero_time': healthy._replace(sim_ns=0),
+        'paused': healthy._replace(paused=True),
+        'stale': healthy,
+    }[fault]
+    if fault == 'absent':
+        del world.models['warehouse_robot']
+    if fault == 'stale':
+        world.state_delay_s = hazard_spawner.ROBOT_STATE_MAX_AGE_S + 0.05
+    warnings = []
+    logger = node.get_logger()
+    monkeypatch.setattr(node, 'get_logger', lambda: _Recorder(logger, warnings))
+    try:
+        node.spawn_hazard()
+        _unchanged(node, world, log)
+        assert any(reason in w and 'skipping this round' in w for w in warnings), warnings
+        # A later round with a confirmed, distant robot creates the same name.
+        world.models.setdefault('warehouse_robot', hazard_spawner_world_model(
+            ROBOT_ENTITY, 0.0, 0.0, 'BOX'))
+        world.robot, world.state_delay_s = healthy, 0.0
+        node.spawn_hazard()
+        assert [r['name'] for r in world.requests] == [f'{kind}_hazard_001']
+        assert log == [(FIRE_TOPIC if kind == 'fire' else BOX_TOPIC, [NEAR_MOVED])]
+    finally:
+        node.destroy_node()
+
+
+class _Recorder:
+    """Logger wrapper that keeps warning texts."""
+
+    def __init__(self, logger, warnings):
+        self._logger, self._warnings = logger, warnings
+
+    def warning(self, text, **kwargs):
+        self._warnings.append(text)
+        return self._logger.warning(text, **kwargs)
+
+    def __getattr__(self, name):
+        return getattr(self._logger, name)
+
+
+def test_budget_spent_on_the_robot_state_is_not_submitted(ros_context, monkeypatch):
+    # A fresh state that leaves less than MIN_SUBMIT_BUDGET_S of the attempt
+    # budget must not lead to a create.
+    clock = [1000.0]
+    fake_time = type('FakeTime', (), {'monotonic': staticmethod(lambda: clock[0]),
+                                      'sleep': staticmethod(lambda s: None)})
+    node, world, log = _spawner(monkeypatch, [('fire', *FIRE_A)])
+    monkeypatch.setattr(hazard_spawner, 'time', fake_time)
+    try:
+        listing, state = world.top_level_models, world.model_state
+
+        def slow_listing(timeout_s):
+            clock[0] += hazard_spawner.ATTEMPT_BUDGET_S - hazard_spawner.MIN_SUBMIT_BUDGET_S - 0.1
+            return listing(timeout_s)
+
+        def slow_state(entity_id, timeout_s):
+            clock[0] += 0.2  # fresh (within 0.25 s), but the budget is now 0.9 s
+            return state(entity_id, timeout_s)
+        world.top_level_models, world.model_state = slow_listing, slow_state
+        node.spawn_hazard()
+        _unchanged(node, world, log)
+        assert len(world.state_queries) == 1
+    finally:
+        node.destroy_node()
+
+
+def test_launch_forwards_the_typed_start_to_the_spawner_and_both_adapters():
+    import importlib.util
+    from pathlib import Path
+
+    from launch import LaunchContext
+    from launch_ros.actions import Node as LaunchNode
+    from launch_ros.utilities import evaluate_parameters
+
+    path = Path(__file__).parents[1] / 'launch' / 'warehouse_robot.launch.py'
+    spec = importlib.util.spec_from_file_location('warehouse_robot_launch', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    description = module.generate_launch_description()
+    context = LaunchContext()
+    for entity in description.entities:
+        if type(entity).__name__ == 'DeclareLaunchArgument':
+            context.launch_configurations[entity.name] = ''.join(
+                s.perform(context) for s in entity.default_value)
+    context.launch_configurations.update(x='1.5', y='-2', yaw='0.7')
+    names = ('hazard_spawner', 'hazard_discovery', 'box_discovery')
+    parameters = {e.node_executable: evaluate_parameters(context, e._Node__parameters)[0]
+                  for e in description.entities
+                  if isinstance(e, LaunchNode) and e.node_executable in names}
+    assert parameters['hazard_spawner'] == {
+        'world': 'warehouse_a.sdf', 'robot_spawn_x': 1.5, 'robot_spawn_y': -2.0}
+    for adapter in ('hazard_discovery', 'box_discovery'):
+        assert {k: parameters[adapter][k] for k in (
+            'robot_spawn_x', 'robot_spawn_y', 'robot_spawn_yaw')} == {
+            'robot_spawn_x': 1.5, 'robot_spawn_y': -2.0, 'robot_spawn_yaw': 0.7}

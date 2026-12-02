@@ -121,7 +121,12 @@ def generate_launch_description():
         package='warehouse_sim',
         executable='hazard_spawner',
         # Spawning is validated for warehouse_a only; other worlds disable it.
-        parameters=[{'world': LaunchConfiguration('world')}],
+        # The start x/y keep the spawn area's start exclusion at the real start.
+        parameters=[{
+            'world': LaunchConfiguration('world'),
+            'robot_spawn_x': ParameterValue(LaunchConfiguration('x'), value_type=float),
+            'robot_spawn_y': ParameterValue(LaunchConfiguration('y'), value_type=float),
+        }],
         output='screen',
         condition=IfCondition(LaunchConfiguration('random_hazards')),
     )
@@ -159,10 +164,20 @@ def generate_launch_description():
         output='screen',
     )
 
+    # Sensor-only RGB/LiDAR fusion: /boxes/observed_surface and
+    # /boxes/sensor_discoveries in odom. Uses no spawner or simulator topics.
+    box_localisation = Node(
+        package='warehouse_sim',
+        executable='box_localisation',
+        parameters=[{'use_sim_time': True}],
+        output='screen',
+    )
+
+    # Simulation only: names an observed surface after the spawner's box list
+    # (/boxes/poses) and sends that ID to the heat manager (/boxes/discovered).
     box_discovery = Node(
         package='warehouse_sim',
         executable='box_discovery',
-        # same with box discovery
         parameters=[{
             'use_sim_time': True,
             'robot_spawn_x': ParameterValue(LaunchConfiguration('x'), value_type=float),
@@ -224,6 +239,7 @@ def generate_launch_description():
         fire_detection,
         hazard_discovery,
         box_detection,
+        box_localisation,
         box_discovery,
         thermal_ray_localisation,
         thermal_shadow_supervisor,
