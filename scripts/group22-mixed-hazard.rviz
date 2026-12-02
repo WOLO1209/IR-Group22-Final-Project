@@ -1,0 +1,83 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Enabled: true
+  Global Options:
+    Fixed Frame: map
+    Background Color: 48; 48; 48
+    Frame Rate: 15
+  Displays:
+    - Class: rviz_default_plugins/Map
+      Name: Warehouse map
+      Enabled: true
+      Alpha: 0.85
+      Draw Behind: true
+      Topic:
+        Value: /map
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/Path
+      Name: Nav2 route
+      Enabled: true
+      Color: 0; 255; 0
+      Line Style: Billboards
+      Line Width: 0.06
+      Topic:
+        Value: /plan
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+    - Class: rviz_default_plugins/Polygon
+      Name: Robot footprint
+      Enabled: true
+      Color: 0; 170; 255
+      Topic:
+        Value: /local_costmap/published_footprint
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+    - Class: rviz_default_plugins/LaserScan
+      Name: LiDAR hits
+      Enabled: true
+      Style: Points
+      Color Transformer: FlatColor
+      Color: 255; 190; 0
+      Size (Pixels): 3
+      Topic:
+        Value: /scan
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+    - Class: rviz_default_plugins/PointStamped
+      Name: Detected box surface
+      Enabled: true
+      Color: 255; 60; 60
+      Radius: 0.12
+      History Length: 1
+      Topic:
+        Value: /boxes/observed_surface
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+    - Class: rviz_default_plugins/Image
+      Name: RGB camera
+      Enabled: false
+      Topic:
+        Value: /camera/image_raw
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+    - Class: rviz_default_plugins/Image
+      Name: Thermal camera
+      Enabled: false
+      Topic:
+        Value: /thermal/image_raw
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Top-down
+      Scale: 40
+      X: 4
+      Y: 0
+      Angle: 0
