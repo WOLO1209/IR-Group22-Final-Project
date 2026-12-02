@@ -15,6 +15,7 @@ def generate_launch_description():
     params = RewrittenYaml(
         source_file=os.path.join(bringup, 'params', 'nav2_params.yaml'),
         param_rewrites={
+            'controller_server.ros__parameters.general_goal_checker.xy_goal_tolerance': '0.10',
             'bt_navigator.ros__parameters.default_server_timeout': '1000',
             'bt_navigator.ros__parameters.default_nav_to_pose_bt_xml': os.path.join(
                 get_package_share_directory('warehouse_sim'), 'config', 'warehouse_recovery.xml'
