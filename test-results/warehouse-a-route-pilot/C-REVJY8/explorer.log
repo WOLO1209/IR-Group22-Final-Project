@@ -1,0 +1,62 @@
+[INFO] [1796394329.241728566] [frontier_explorer]: R74 {"ev":"settings","sim_ns":0,"stop_on_thermal_advisory":true,"thermal_response":"recover","thermal_advisory_mode":"motion","goal_timeout_s":240.0,"max_thermal_replacements":3,"cue_max_translation_m":1.0,"departure_prefix_m":0.5,"departure_min_m":0.2,"departure_half_angle_deg":59.99999999999999}
+[INFO] [1796394333.154480765] [frontier_explorer]: Frontier approach in map: x=0.01, y=-0.41, yaw=-2.62, grid route=0.40 m, boundary=445 cells.
+[INFO] [1796394333.170696037] [frontier_explorer]: R74 {"ev":"goal_sent","sim_ns":8100000000,"kind":"ordinary","goal":"0fa0183dc00648028ec3d29b15c85ecb","x":0.014,"y":-0.412,"yaw":-2.622}
+[WARN] [1796394364.527172780] [frontier_explorer]: Thermal advisory received (episode 1).
+[INFO] [1796394364.552183227] [frontier_explorer]: R74 {"ev":"thermal_accepted","sim_ns":11724000000,"episode":1,"session":1,"seq":508,"mode":"motion","decision_ns":11720000000,"source_ns":11700000000,"expires_ns":11775000001,"receipt_ns":11724000000,"onset":true,"cue":{"available":true,"frame":"map","axis_yaw":-1.6867,"robot_xy":[0.074,-0.228]}}
+[INFO] [1796394364.617684840] [frontier_explorer]: R74 {"ev":"goal_result","sim_ns":11735000000,"kind":"ordinary","goal":"0fa0183dc00648028ec3d29b15c85ecb","status":"CANCELED","error_code":0,"cause":"thermal","cancel":"accepted"}
+[INFO] [1796394364.618750475] [frontier_explorer]: R74 {"ev":"intervention","sim_ns":11735000000,"response":"recover","episode":1,"during_goal":true}
+[INFO] [1796394364.619561285] [frontier_explorer]: R74 {"ev":"recovery_start","sim_ns":11735000000,"episode":1,"interrupted":[0.014,-0.412]}
+[INFO] [1796394364.995887561] [frontier_explorer]: R74 {"ev":"replacement_selected","sim_ns":11754000000,"episode":1,"x":-0.401,"y":0.966,"route_m":1.65,"moved_since_acquisition_m":0.004,"departure":{"prefix_m":0.5,"displacement_m":0.5,"angle_from_reverse_deg":6.6,"max_forward_m":-0.0,"rejected_candidates":240}}
+[INFO] [1796394365.018015996] [frontier_explorer]: R74 {"ev":"goal_sent","sim_ns":11782000000,"kind":"replacement","goal":"bb22a47635844ecaa2e4c81915e99163","x":-0.401,"y":0.966,"yaw":2.433}
+[INFO] [1796394424.039622505] [frontier_explorer]: R74 {"ev":"goal_result","sim_ns":18553000000,"kind":"replacement","goal":"bb22a47635844ecaa2e4c81915e99163","status":"SUCCEEDED","error_code":0,"cause":"result","cancel":"not_requested"}
+[INFO] [1796394424.057453158] [frontier_explorer]: R74 {"ev":"recovered","sim_ns":18553000000,"episode":1,"goal":"bb22a47635844ecaa2e4c81915e99163"}
+[INFO] [1796394424.249722278] [frontier_explorer]: Frontier approach in map: x=-2.05, y=1.07, yaw=2.43, grid route=1.90 m, boundary=4 cells.
+[INFO] [1796394424.265921881] [frontier_explorer]: R74 {"ev":"goal_sent","sim_ns":18579000000,"kind":"ordinary","goal":"3825af08fb9d4cee8f0cc2463b5cb08a","x":-2.054,"y":1.066,"yaw":2.433}
+[INFO] [1796394488.944192066] [frontier_explorer]: R74 {"ev":"goal_result","sim_ns":24651000000,"kind":"ordinary","goal":"3825af08fb9d4cee8f0cc2463b5cb08a","status":"SUCCEEDED","error_code":0,"cause":"result","cancel":"not_requested"}
+[INFO] [1796394488.961931115] [frontier_explorer]: R74 {"ev":"resumed_ordinary_exploration","sim_ns":24651000000,"after_episode":1,"goal":"3825af08fb9d4cee8f0cc2463b5cb08a"}
+[INFO] [1796394488.984427135] [frontier_explorer]: Reached frontier approach 3.
+[INFO] [1796394490.924738775] [frontier_explorer]: Frontier approach in map: x=-2.07, y=1.97, yaw=1.68, grid route=0.95 m, boundary=47 cells.
+[INFO] [1796394490.937509449] [frontier_explorer]: R74 {"ev":"goal_sent","sim_ns":24939000000,"kind":"ordinary","goal":"4e6c72640b294833885dd6c3242890aa","x":-2.072,"y":1.966,"yaw":1.681}
+[INFO] [1796394542.298499102] [frontier_explorer]: R74 {"ev":"goal_result","sim_ns":30202000000,"kind":"ordinary","goal":"4e6c72640b294833885dd6c3242890aa","status":"SUCCEEDED","error_code":0,"cause":"result","cancel":"not_requested"}
+[INFO] [1796394542.320251227] [frontier_explorer]: Reached frontier approach 4.
+[INFO] [1796394542.980074496] [frontier_explorer]: Frontier approach in map: x=-2.48, y=2.27, yaw=0.36, grid route=0.75 m, boundary=4 cells.
+[INFO] [1796394543.019972014] [frontier_explorer]: R74 {"ev":"goal_sent","sim_ns":30283000000,"kind":"ordinary","goal":"1ab41f2e1a4c46eab33facb71ac1c1e5","x":-2.479,"y":2.266,"yaw":0.359}
+[INFO] [1796394632.901357299] [frontier_explorer]: R74 {"ev":"goal_result","sim_ns":40355000000,"kind":"ordinary","goal":"1ab41f2e1a4c46eab33facb71ac1c1e5","status":"SUCCEEDED","error_code":0,"cause":"result","cancel":"not_requested"}
+[INFO] [1796394632.902520457] [frontier_explorer]: Reached frontier approach 5.
+[INFO] [1796394634.893422951] [frontier_explorer]: Frontier approach in map: x=-2.43, y=3.07, yaw=0.71, grid route=0.90 m, boundary=33 cells.
+[INFO] [1796394634.913133580] [frontier_explorer]: R74 {"ev":"goal_sent","sim_ns":40650000000,"kind":"ordinary","goal":"a27c0f9e99ec493aa306ef3349c7aef4","x":-2.429,"y":3.066,"yaw":0.709}
+[INFO] [1796394733.213681153] [frontier_explorer]: R74 {"ev":"goal_result","sim_ns":51956000000,"kind":"ordinary","goal":"a27c0f9e99ec493aa306ef3349c7aef4","status":"SUCCEEDED","error_code":0,"cause":"result","cancel":"not_requested"}
+[INFO] [1796394733.233390496] [frontier_explorer]: Reached frontier approach 6.
+[INFO] [1796394735.016910234] [frontier_explorer]: Frontier approach in map: x=-2.43, y=3.57, yaw=-0.52, grid route=0.60 m, boundary=60 cells.
+[INFO] [1796394735.029528129] [frontier_explorer]: R74 {"ev":"goal_sent","sim_ns":52100000000,"kind":"ordinary","goal":"5a6d069bb10f42149185f9374df28331","x":-2.429,"y":3.566,"yaw":-0.519}
+[INFO] [1796394825.127519126] [frontier_explorer]: R74 {"ev":"goal_result","sim_ns":62015000000,"kind":"ordinary","goal":"5a6d069bb10f42149185f9374df28331","status":"SUCCEEDED","error_code":0,"cause":"result","cancel":"not_requested"}
+[INFO] [1796394825.129612358] [frontier_explorer]: Reached frontier approach 7.
+[INFO] [1796394827.002101054] [frontier_explorer]: Frontier approach in map: x=-1.93, y=3.72, yaw=-0.54, grid route=0.75 m, boundary=68 cells.
+[INFO] [1796394827.043665450] [frontier_explorer]: R74 {"ev":"goal_sent","sim_ns":62227000000,"kind":"ordinary","goal":"4d0a1c41eb914aa988eb4d911d8a3b89","x":-1.929,"y":3.716,"yaw":-0.54}
+[INFO] [1796394915.541429048] [frontier_explorer]: R74 {"ev":"goal_result","sim_ns":72254000000,"kind":"ordinary","goal":"4d0a1c41eb914aa988eb4d911d8a3b89","status":"SUCCEEDED","error_code":0,"cause":"result","cancel":"not_requested"}
+[INFO] [1796394915.567987949] [frontier_explorer]: Reached frontier approach 8.
+[INFO] [1796394917.001473240] [frontier_explorer]: Frontier approach in map: x=-1.63, y=4.12, yaw=-1.33, grid route=0.85 m, boundary=30 cells.
+[INFO] [1796394917.027747667] [frontier_explorer]: R74 {"ev":"goal_sent","sim_ns":72381000000,"kind":"ordinary","goal":"7434e41bb7e14ff19e1f670e2924b6e4","x":-1.629,"y":4.116,"yaw":-1.326}
+[INFO] [1796394995.230418793] [frontier_explorer]: R74 {"ev":"goal_result","sim_ns":81451000000,"kind":"ordinary","goal":"7434e41bb7e14ff19e1f670e2924b6e4","status":"SUCCEEDED","error_code":0,"cause":"result","cancel":"not_requested"}
+[INFO] [1796394995.243221268] [frontier_explorer]: Reached frontier approach 9.
+[INFO] [1796394996.978935426] [frontier_explorer]: Frontier approach in map: x=0.22, y=4.02, yaw=-0.11, grid route=1.85 m, boundary=4 cells.
+[INFO] [1796394997.022693406] [frontier_explorer]: R74 {"ev":"goal_sent","sim_ns":81634000000,"kind":"ordinary","goal":"12a534aeca324d85b8739943950d4b28","x":0.221,"y":4.016,"yaw":-0.111}
+[INFO] [1796395051.185898872] [frontier_explorer]: R74 {"ev":"goal_result","sim_ns":87500000000,"kind":"ordinary","goal":"12a534aeca324d85b8739943950d4b28","status":"SUCCEEDED","error_code":0,"cause":"result","cancel":"not_requested"}
+[INFO] [1796395051.214611094] [frontier_explorer]: Reached frontier approach 10.
+[INFO] [1796395052.900616271] [frontier_explorer]: Frontier approach in map: x=0.72, y=4.02, yaw=-0.28, grid route=0.60 m, boundary=101 cells.
+[INFO] [1796395052.919892104] [frontier_explorer]: R74 {"ev":"goal_sent","sim_ns":87653000000,"kind":"ordinary","goal":"f5807b33240a44d49615feb97871cdc4","x":0.721,"y":4.016,"yaw":-0.278}
+[INFO] [1796395072.807998103] [frontier_explorer]: R74 {"ev":"goal_result","sim_ns":89900000000,"kind":"ordinary","goal":"f5807b33240a44d49615feb97871cdc4","status":"SUCCEEDED","error_code":0,"cause":"result","cancel":"not_requested"}
+[INFO] [1796395072.835557584] [frontier_explorer]: Reached frontier approach 11.
+[INFO] [1796395074.926918870] [frontier_explorer]: Frontier approach in map: x=1.47, y=4.02, yaw=-0.22, grid route=0.85 m, boundary=12 cells.
+[INFO] [1796395074.932116660] [frontier_explorer]: R74 {"ev":"goal_sent","sim_ns":90100000000,"kind":"ordinary","goal":"0bcbad4bb4c742c48516e23f4b8cfeb1","x":1.471,"y":4.016,"yaw":-0.219}
+[INFO] [1796395099.039178900] [frontier_explorer]: R74 {"ev":"goal_result","sim_ns":92700000000,"kind":"ordinary","goal":"0bcbad4bb4c742c48516e23f4b8cfeb1","status":"SUCCEEDED","error_code":0,"cause":"result","cancel":"not_requested"}
+[INFO] [1796395099.046726637] [frontier_explorer]: Reached frontier approach 12.
+[INFO] [1796395100.993935655] [frontier_explorer]: Frontier approach in map: x=1.77, y=3.62, yaw=-1.85, grid route=0.80 m, boundary=22 cells.
+[INFO] [1796395101.028043494] [frontier_explorer]: R74 {"ev":"goal_sent","sim_ns":92904000000,"kind":"ordinary","goal":"1465c2baa023498abdf47391b394c50d","x":1.771,"y":3.616,"yaw":-1.849}
+[INFO] [1796395146.799844305] [frontier_explorer]: R74 {"ev":"goal_result","sim_ns":98055000000,"kind":"ordinary","goal":"1465c2baa023498abdf47391b394c50d","status":"SUCCEEDED","error_code":0,"cause":"result","cancel":"not_requested"}
+[INFO] [1796395146.808565878] [frontier_explorer]: Reached frontier approach 13.
+[INFO] [1796395147.072471628] [frontier_explorer]: Frontier approach in map: x=5.47, y=3.42, yaw=-0.86, grid route=4.00 m, boundary=29 cells.
+[INFO] [1796395147.118075218] [frontier_explorer]: R74 {"ev":"goal_sent","sim_ns":98086000000,"kind":"ordinary","goal":"1cf8c2f22298454abd17a2cbbc661ebd","x":5.471,"y":3.416,"yaw":-0.862}
+[INFO] [1796395152.976719348] [frontier_explorer]: R74 {"ev":"goal_result","sim_ns":98734000000,"kind":"ordinary","goal":"1cf8c2f22298454abd17a2cbbc661ebd","status":"ABORTED","error_code":0,"cause":"result","cancel":"not_requested"}
+[ERROR] [1796395152.988842029] [frontier_explorer]: Nav2 stopped: status=6, error=0, 
+[INFO] [1796395153.001662405] [frontier_explorer]: R74 {"ev":"explorer_end","sim_ns":98734000000,"reason":"error","sent":14,"reached":12,"encounters":1,"replacements_sent":1,"replacements_reached":1,"post_recovery_successes":11,"error":"Nav2 stopped: status=6, error=0, "}
