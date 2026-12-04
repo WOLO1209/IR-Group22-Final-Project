@@ -1,0 +1,9 @@
+[INFO] [1796352895.125725125] [frontier_explorer]: R74 {"ev":"settings","sim_ns":0,"stop_on_thermal_advisory":true,"thermal_response":"stop","thermal_advisory_mode":"motion","goal_timeout_s":240.0,"max_thermal_replacements":3,"cue_max_translation_m":1.0,"departure_prefix_m":0.5,"departure_min_m":0.2,"departure_half_angle_deg":59.99999999999999}
+[INFO] [1796352898.648349258] [frontier_explorer]: Frontier approach in map: x=0.01, y=-0.41, yaw=-2.62, grid route=0.40 m, boundary=445 cells.
+[INFO] [1796352898.664067191] [frontier_explorer]: R74 {"ev":"goal_sent","sim_ns":6819000000,"kind":"ordinary","goal":"545516faac9c4b01a87ddea6249a8ed9","x":0.014,"y":-0.412,"yaw":-2.622}
+[WARN] [1796352918.770263794] [frontier_explorer]: Thermal advisory received (episode 1).
+[INFO] [1796352918.771493281] [frontier_explorer]: R74 {"ev":"thermal_accepted","sim_ns":10468000000,"episode":1,"session":1,"seq":376,"mode":"motion","decision_ns":10467000000,"source_ns":10400000000,"expires_ns":10525000001,"receipt_ns":10468000000,"onset":true,"cue":{"available":true,"frame":"map","axis_yaw":-1.7156,"robot_xy":[0.08,-0.232]}}
+[INFO] [1796352918.803285564] [frontier_explorer]: R74 {"ev":"goal_result","sim_ns":10477000000,"kind":"ordinary","goal":"545516faac9c4b01a87ddea6249a8ed9","status":"CANCELED","error_code":0,"cause":"thermal","cancel":"accepted"}
+[INFO] [1796352918.809681570] [frontier_explorer]: R74 {"ev":"intervention","sim_ns":10477000000,"response":"stop","episode":1,"during_goal":true}
+[WARN] [1796352918.810626909] [frontier_explorer]: Thermal advisory received. Stopping exploration.
+[INFO] [1796352918.811356335] [frontier_explorer]: R74 {"ev":"explorer_end","sim_ns":10477000000,"reason":"thermal stop","sent":1,"reached":0,"encounters":1,"replacements_sent":0,"replacements_reached":0,"post_recovery_successes":0}

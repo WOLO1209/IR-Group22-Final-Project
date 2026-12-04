@@ -1,0 +1,316 @@
+{
+ "summary_schema": "navigation_eval_summary/4",
+ "capture_schema": "navigation_eval_capture/2",
+ "scenario_id": "warehouse_a_route_pilot",
+ "scenario_sha256": "202914cc684d4626cadabaf5bd2c51a01be855c82dd1bd7d140a391f62f99b68",
+ "acquisition": {
+  "status": "valid",
+  "problems": {
+   "invalid": [],
+   "incomplete": []
+  }
+ },
+ "valid_measurement": true,
+ "trajectory": {
+  "status": "complete",
+  "problems": [],
+  "interval_ns": [
+   4751000000,
+   94751000000
+  ],
+  "parameters": {
+   "max_gap_ns": 100000000,
+   "speed_tolerance_mps": 0.01,
+   "thermal_centre": [
+    -4.95,
+    -1.8
+   ],
+   "zone_radius_m": 1.0
+  },
+  "coverage": {
+   "samples": 31550,
+   "duplicates_merged": 0,
+   "first_ns": 4301000000,
+   "last_ns": 95379000000,
+   "largest_gap_in_interval_ns": 15000000
+  },
+  "metrics": {
+   "duration_s": 90.0,
+   "min_thermal_distance_m": 1.5371207334864705,
+   "thermal_exposure_s": 0.0,
+   "thermal_entries": 0,
+   "starts_inside": false,
+   "distance_travelled_m": 12.455712801119255,
+   "stationary_s": 9.183
+  }
+ },
+ "pose_rows": {
+  "rows": 31550,
+  "partial_trailing_line": false
+ },
+ "fixture_checks": {
+  "count": 653,
+  "unavailable": 0,
+  "paused_any": false,
+  "first_sim_ns": 4751000000,
+  "last_sim_ns": 95273000000,
+  "covers_interval": true,
+  "largest_gap_ns": 209000000,
+  "max_duration_ms": 527.046105,
+  "time_decreased": false,
+  "max_displacement_xy_z_yaw": {
+   "nav_eval_thermal_1": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "findings": [],
+  "box_policy": "require_fixed",
+  "scenario_deviations": []
+ },
+ "advisory_coverage": {
+  "status": "complete",
+  "problems": [],
+  "initial_state": {
+   "detection": {
+    "state": "no_request",
+    "reason": null,
+    "message": {
+     "session": 1,
+     "seq": 202,
+     "kind": "tick",
+     "decision_ns": 4722000000,
+     "expires_ns": null,
+     "recommendation": "no_request",
+     "receipt_mono_ns": 16565096041622,
+     "delivered_before_boundary": true
+    }
+   },
+   "motion": {
+    "state": "no_request",
+    "reason": null,
+    "message": {
+     "session": 1,
+     "seq": 202,
+     "kind": "tick",
+     "decision_ns": 4722000000,
+     "expires_ns": null,
+     "recommendation": "no_request",
+     "receipt_mono_ns": 16565096572801,
+     "delivered_before_boundary": true
+    }
+   },
+   "motion_direction": {
+    "state": "no_request",
+    "reason": null,
+    "message": {
+     "session": 1,
+     "seq": 202,
+     "kind": "tick",
+     "decision_ns": 4722000000,
+     "expires_ns": null,
+     "recommendation": "no_request",
+     "receipt_mono_ns": 16565101785198,
+     "delivered_before_boundary": true
+    }
+   }
+  },
+  "subscriber_before_boundary": "readiness",
+  "onsets": {
+   "before_start": {},
+   "in_window": {
+    "detection": [
+     9505000000
+    ],
+    "motion": [
+     10301000000
+    ]
+   },
+   "after_end": {}
+  },
+  "onset_flags_not_counted": []
+ },
+ "boundary": {
+  "ready_mono_ns": 16563930728769,
+  "ready_clock_ns": 4671000000,
+  "advisory_ready": true,
+  "fixture_creation_mono_ns": 16563936060720,
+  "fixtures_verified_sim_ns": 4736000000,
+  "ready_before_fixture_creation": true,
+  "start_check_before_mono_ns": 16565404902737,
+  "start_check_after_mono_ns": 16565587700936
+ },
+ "mission_timing": {
+  "interval_ns": [
+   4751000000,
+   94751000000
+  ],
+  "start_source": "post_verification_check",
+  "ros_clock_decreases": 0,
+  "advisory_sessions": [
+   1
+  ],
+  "check_time_decreased": false,
+  "status": "monotonic"
+ },
+ "ros": {
+  "clock": {
+   "receipts": 86939,
+   "first_ns": 4658000000,
+   "last_ns": 95286000000,
+   "decreases": 0,
+   "largest_receipt_gap_ms": 600.550304,
+   "largest_receipt_gap_in_interval_ms": 422.388477
+  },
+  "advisory": {
+   "full_capture": {
+    "messages": 6048,
+    "events": 2016,
+    "sessions": [
+     1
+    ],
+    "by_kind": {
+     "finalized": 907,
+     "tick": 1109
+    },
+    "unexplained_sequence_gaps": 0,
+    "incomplete_event_groups": 0,
+    "duplicated_mode_groups": 0,
+    "redelivered_events": 0,
+    "by_mode": {
+     "detection": {
+      "messages": 2016,
+      "onset_flags": 1,
+      "recommendations": {
+       "no_request": 1951,
+       "monitor": 2,
+       "request_reassessment": 63
+      }
+     },
+     "motion": {
+      "messages": 2016,
+      "onset_flags": 1,
+      "recommendations": {
+       "no_request": 1951,
+       "monitor": 63,
+       "request_reassessment": 2
+      }
+     },
+     "motion_direction": {
+      "messages": 2016,
+      "onset_flags": 0,
+      "recommendations": {
+       "no_request": 1951,
+       "monitor": 65
+      }
+     }
+    }
+   },
+   "window_by_decision_time": {
+    "messages": 6003,
+    "events": 2001,
+    "sessions": [
+     1
+    ],
+    "by_kind": {
+     "tick": 1101,
+     "finalized": 900
+    },
+    "unexplained_sequence_gaps": 0,
+    "incomplete_event_groups": 0,
+    "duplicated_mode_groups": 0,
+    "redelivered_events": 0,
+    "by_mode": {
+     "detection": {
+      "messages": 2001,
+      "onset_flags": 1,
+      "recommendations": {
+       "no_request": 1936,
+       "monitor": 2,
+       "request_reassessment": 63
+      }
+     },
+     "motion": {
+      "messages": 2001,
+      "onset_flags": 1,
+      "recommendations": {
+       "no_request": 1936,
+       "monitor": 63,
+       "request_reassessment": 2
+      }
+     },
+     "motion_direction": {
+      "messages": 2001,
+      "onset_flags": 0,
+      "recommendations": {
+       "no_request": 1936,
+       "monitor": 65
+      }
+     }
+    }
+   }
+  },
+  "observation": {
+   "messages": 907,
+   "thresholds": [
+    155
+   ],
+   "with_regions": 24
+  },
+  "ended_cleanly": true
+ },
+ "settings": {
+  "thermal_threshold": {
+   "requested": 155,
+   "observed": [
+    155
+   ],
+   "status": "verified"
+  },
+  "random_hazards": {
+   "requested": false,
+   "node_seen": false,
+   "status": "verified"
+  },
+  "hazard_discovery": {
+   "requested": false,
+   "node_seen": false,
+   "status": "verified"
+  },
+  "box_discovery": {
+   "requested": false,
+   "node_seen": false,
+   "status": "verified"
+  },
+  "thermal_shadow_supervisor": {
+   "requested": true,
+   "node_seen": true,
+   "status": "verified"
+  },
+  "robot_start": {
+   "status": "verified"
+  },
+  "world": {
+   "status": "verified"
+  },
+  "observer_publishers": {
+   "own": [
+    "/parameter_events",
+    "/rosout"
+   ],
+   "status": "verified"
+  }
+ },
+ "metric_conventions": {
+  "version": 1,
+  "time": "integer simulation ns; half-open interval [start_ns, end_ns)",
+  "interpolation": "linear between samples; no extrapolation; max_gap_ns bound",
+  "duplicates": "equal t and equal (x, y) merged; equal t with other (x, y) invalid",
+  "reset": "any decreasing timestamp invalidates the input",
+  "zone": "open disc (strict interior) of zone_radius_m around one thermal centre",
+  "entries": "outside-to-inside transitions after start_ns; tangents and window start excluded; contiguous exposure through shared vertices merged (1 ns)",
+  "stationary": "segments with mean translational speed <= speed_tolerance_mps",
+  "zone_radius_is_safety_distance": false
+ }
+}
