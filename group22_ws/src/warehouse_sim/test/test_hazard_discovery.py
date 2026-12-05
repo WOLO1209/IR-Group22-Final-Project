@@ -219,7 +219,7 @@ def test_names_are_one_based_spawn_order_and_reported_once():
     for stamp in (1, 2, 3):
         node.observation_callback(_observation_message(_centred_hot_image(), stamp))
     assert node.discovery_publisher.published == ['fire_hazard_002']
-    assert node.logger.records == [('warning', 'FIRE HAZARD DISCOVERED: fire_hazard_002')]
+    assert node.logger.records == [('warning', 'Fire hazard detected! Extinguishing fire: fire_hazard_002')]
 
 
 def test_nearest_of_several_bearing_matches_is_chosen():
