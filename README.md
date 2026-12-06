@@ -2,6 +2,21 @@
 
 Intelligent Robotics Final Project, Group 22: a robot that explores an unknown warehouse.
 
+## Examiner starting point
+
+The [integrated submission and examiner guide](https://github.com/WOLO1209/IR-Group22-Final-Project/tree/integration/group22-final#readme) contains the fresh-checkout build, mixed-hazard and fixed-S1 demonstrations, automated tests and final results. Start there to run the assessed system.
+
+| Branch | Purpose |
+|---|---|
+| `integration/group22-final` | Complete integrated system. The [evaluated production revision](https://github.com/WOLO1209/IR-Group22-Final-Project/tree/a10dfe7e174a7fdada5a0cf760edc3c26252ef18) predates the examiner documentation and results publication. |
+| `main` | Shared project entry point and the team's component documentation below. |
+| `integration/r72-warehouse-a` | Earlier Warehouse A integration retained for preliminary experimental provenance. |
+| `buffer`, `integration/thermal-nav2` | Development history. The examiner can build and demonstrate the submission directly from the final integration branch. |
+
+The [completed 90-mission analysis archive](https://github.com/WOLO1209/IR-Group22-Final-Project/blob/integration/group22-final/results/Warehouse_A_90_Mission_Results.zip) and [corrected recovery accounting](https://github.com/WOLO1209/IR-Group22-Final-Project/blob/integration/group22-final/results/recovery_accounting.csv) accompany the final report. Pilot and component evaluations remain available as preliminary evidence.
+
+---
+
 Part 1 (simulation and robot, Yichen Wang) is the `warehouse_sim` package: two warehouse worlds, the robot model and one launch file.
 
 What Part 1 built:
