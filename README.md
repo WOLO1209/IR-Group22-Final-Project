@@ -4,9 +4,16 @@ Intelligent Robotics Final Project, Group 22: a robot that explores an unknown w
 
 Part 1 (simulation and robot, Yichen Wang) is the `warehouse_sim` package: two warehouse worlds, the robot model and one launch file.
 
+What Part 1 built:
+- Two warehouse worlds (`worlds/warehouse_a.sdf`, `warehouse_b.sdf`) with walls, racks, pallets and narrow gaps for testing navigation.
+- The robot (`models/warehouse_robot/model.sdf`): differential drive with a 2D lidar, an RGB camera and a thermal camera.
+- One launch file that starts Gazebo, spawns the robot at any start pose, bridges all topics to ROS 2 and publishes the sensor TFs.
+- Ground-truth obstacle positions and start poses for both worlds (`config/`), used for evaluation.
+- `safe_spawn.py`: random fires and boxes are placed only on free floor, never on obstacles or the robot.
+
 ## Run
 
-Tested on ROS 2 Lyrical / Gazebo Jetty; files are kept compatible with ROS 2 Jazzy / Gazebo Harmonic. Needs `ros-<distro>-ros-gz`.
+Needs `ros-<distro>-ros-gz`.
 
 ```bash
 cd group22_ws
@@ -25,6 +32,8 @@ Build from a path with only ASCII characters (rosidl fails otherwise). Re-run `c
 ```bash
 ros2 launch warehouse_sim warehouse_robot.launch.py world:=warehouse_b.sdf x:=-2.0 y:=-2.0 yaw:=0.0
 ```
+
+Add `random_hazards:=false` to start without random fires and boxes.
 
 Drive by keyboard: `ros2 run teleop_twist_keyboard teleop_twist_keyboard`.
 
@@ -60,6 +69,14 @@ from ament_index_python.packages import get_package_share_directory
 path = os.path.join(get_package_share_directory('warehouse_sim'), 'config', 'ground_truth_a.yaml')
 truth = yaml.safe_load(open(path))
 ```
+
+## Tests
+
+```bash
+cd group22_ws/src/warehouse_sim && python3 -m pytest test/test_safe_spawn.py
+```
+
+Checks that random fires and boxes never spawn on an obstacle or the robot start.
 
 ## Rules for editing the simulation files
 
