@@ -29,7 +29,7 @@ ros2 pkg prefix warehouse_sim
 ros2 pkg prefix warehouse_hazards
 ```
 
-The last two paths should point into the new workspace's `install/` directory. A clean build from the evaluated tree alone is also possible by cloning the repository into a separate directory and checking out the production hash above before building. Use the submission branch to access the examiner materials.
+The last two paths should point into the new workspace's `install/` directory. A clean build from the evaluated tree alone is also possible by cloning the repository into a separate directory and checking out the production hash above before building. The production code on this branch is unchanged from the evaluated revision identified above.
 
 ### Demonstrate the integrated robot
 
